@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pan de Amerikana Bakery &amp; Restaurant — Marikina City</title>
+  <meta name="description" content="Concept preview for Pan de Amerikana Bakery &amp; Restaurant in Marikina City. Sample menu, hours, and photography are illustrative.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="site-chrome">
+    <div class="concept-bar" role="note">
+      <p>Concept preview · Sample prices, hours, and placeholder photography are illustrative only.</p>
+    </div>
+
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">PdA</span>
+          <span class="brand-text">
+            <span class="brand-name">Pan de Amerikana</span>
+            <span class="brand-sub">Bakery &amp; Restaurant · Marikina</span>
+          </span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary">
+          <a href="#menu">Menu &amp; Breads</a>
+          <a href="#heritage">Our Heritage</a>
+          <a href="#preorder">Pasalubong Pre-Order</a>
+          <a href="#visit">Marikina Branch &amp; Hours</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="tray-link" href="#preorder" id="tray-link">
+            Tray <span id="tray-count" aria-live="polite">0</span>
+          </a>
+          <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" hidden aria-hidden="true">
+    <div class="drawer-head">
+      <p class="drawer-kicker">Marikina City</p>
+      <button class="drawer-close" type="button" id="drawer-close" aria-label="Close menu">Close</button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="#menu">Menu &amp; Breads</a>
+      <a href="#heritage">Our Heritage</a>
+      <a href="#preorder">Pasalubong Pre-Order</a>
+      <a href="#visit">Marikina Branch &amp; Hours</a>
+    </nav>
+    <p class="drawer-note">Neighborhood bakery and family dining house. This page is a concept preview.</p>
+  </aside>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Marikina City · Neighborhood bakery &amp; dining house</p>
+          <h1 id="hero-title">Warm bread in the morning.<br>A family table by noon.</h1>
+          <p class="hero-deck">Pan de Amerikana is a beloved Marikina bakery and restaurant: wheat pandesal for the walk home, pastry boxes for pasalubong, and Filipino comfort dishes served for sharing.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#menu">Browse Fresh Bakes</a>
+            <a class="btn btn-ghost" href="#preorder">Pasalubong / Bulk Pre-Order</a>
+          </div>
+          <p class="hero-note">Sample menu prices below are in PHP and labeled illustrative for this concept preview.</p>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative bakery display case with loaves and pastries" width="1400" height="1750">
+          <figcaption>Placeholder photography · Illustrative bakery case, not the Marikina branch interior.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ribbon" aria-label="House notes">
+      <div class="wrap ribbon-grid">
+        <article>
+          <p class="ribbon-label">Daily bakes</p>
+          <p>Morning breads and pastries, packed for the neighborhood and for pasalubong.</p>
+        </article>
+        <article>
+          <p class="ribbon-label">Family dining</p>
+          <p>Comfort dishes, coffee, and a table meant for sharing after the bakery counter.</p>
+        </article>
+        <article>
+          <p class="ribbon-label">Pickup requests</p>
+          <p>Build a sample pre-order tray for boxes, gatherings, or office trays.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section catalog" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">01 · Menu &amp; Breads</p>
+          <h2 id="menu-title">From the counter and the dining room</h2>
+          <p class="section-lead">Filter the sample catalog, then add packs, boxes, or plates to the pasalubong tray. Prices are sample PHP amounts for this concept preview.</p>
+        </div>
+
+        <div class="filter-row" role="tablist" aria-label="Catalog categories">
+          <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="breads">Pandesal &amp; Morning Breads</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="pastries">Pastries &amp; Pasalubong</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="dining">Restaurant Dishes &amp; Coffee</button>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <article class="menu-card" data-category="breads" data-id="pandesal">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Illustrative basket of fresh bread rolls" width="900" height="675" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <p class="card-kicker">Pandesal &amp; Morning Breads</p>
+              <h3>Wheat Pandesal Pack</h3>
+              <p>Soft morning rolls, packed twelve to a bag. Best warm, with coffee or a simple breakfast plate.</p>
+              <p class="sample-price">Sample price · ₱120 <span>illustrative</span></p>
+              <button class="btn btn-add" type="button" data-add="pandesal">+ Add to Pre-Order</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="breads" data-id="morning-loaf">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Illustrative round rustic loaf with a flour-dusted crust" width="900" height="675" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <p class="card-kicker">Pandesal &amp; Morning Breads</p>
+              <h3>Classic Morning Loaf</h3>
+              <p>A round country loaf for slicing at the table. Crust first, then a tender crumb for merienda or supper.</p>
+              <p class="sample-price">Sample price · ₱85 <span>illustrative</span></p>
+              <button class="btn btn-add" type="button" data-add="morning-loaf">+ Add to Pre-Order</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="breads" data-id="seeded-loaf">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Illustrative seeded rustic loaves on a dark board" width="900" height="675" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <p class="card-kicker">Pandesal &amp; Morning Breads</p>
+              <h3>Seeded Country Loaf</h3>
+              <p>A darker, seeded loaf with a toasted crust. Slice thick for sandwiches or a shared bread board.</p>
+              <p class="sample-price">Sample price · ₱95 <span>illustrative</span></p>
+              <button class="btn btn-add" type="button" data-add="seeded-loaf">+ Add to Pre-Order</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="breads" data-id="wheat-loaf">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Illustrative sliced sandwich loaf on a wooden board" width="900" height="675" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <p class="card-kicker">Pandesal &amp; Morning Breads</p>
+              <h3>Sliced Wheat Bread</h3>
+              <p>A soft wheat loaf, sliced for toast, packed lunches, and the breakfast table.</p>
+              <p class="sample-price">Sample price · ₱75 <span>illustrative</span></p>
+              <button class="btn btn-add" type="button" data-add="wheat-loaf">+ Add to Pre-Order</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="pastries" data-id="ensaymada">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Illustrative spiral pastries dusted with sugar, used as a stand-in for ensaymada" width="900" height="675" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <p class="card-kicker">Pastries &amp; Pasalubong</p>
+              <h3>Giant Ensaymada</h3>
+              <p>A rich, buttery spiral pastry for sharing. A familiar Marikina pasalubong when boxed for the trip home.</p>
+              <p class="sample-price">Sample price · ₱180 <span>illustrative</span></p>
+              <button class="btn btn-add" type="button" data-add="ensaymada">+ Add to Pre-Order</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="pastries" data-id="croissant-box">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Illustrative tray of butter croissants" width="900" height="675" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <p class="card-kicker">Pastries &amp; Pasalubong</p>
+              <h3>Butter Croissant Box</h3>
+              <p>Six laminated pastries, boxed for the office pantry or a weekend table.</p>
+              <p class="sample-price">Sample price · ₱240 <span>illustrative</span></p>
+              <button class="btn btn-add" type="button" data-add="croissant-box">+ Add to Pre-Order</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="pastries" data-id="pasalubong-box">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Illustrative pastry tray with croissants and small bakes" width="900" height="675" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <p class="card-kicker">Pastries &amp; Pasalubong</p>
+              <h3>Pasalubong Pastry Box</h3>
+              <p>An assortment box for visitors leaving Marikina: rolls, pastries, and a note for the people waiting at home.</p>
+              <p class="sample-price">Sample price · ₱450 <span>illustrative</span></p>
+              <button class="btn btn-add" type="button" data-add="pasalubong-box">+ Add to Pre-Order</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="pastries" data-id="cookie-tin">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Illustrative bowl of chocolate chip cookies" width="900" height="675" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <p class="card-kicker">Pastries &amp; Pasalubong</p>
+              <h3>Cookie Tin</h3>
+              <p>A tin of bakery cookies for merienda, gifts, and the last stop before a long drive.</p>
+              <p class="sample-price">Sample price · ₱280 <span>illustrative</span></p>
+              <button class="btn btn-add" type="button" data-add="cookie-tin">+ Add to Pre-Order</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="dining" data-id="pancit">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Illustrative plate of stir-fried noodles with shrimp" width="900" height="675" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <p class="card-kicker">Restaurant Dishes &amp; Coffee</p>
+              <h3>Pancit Canton</h3>
+              <p>A sharing plate of stir-fried noodles for the family table. Sample restaurant dish for this preview.</p>
+              <p class="sample-price">Sample price · ₱220 <span>illustrative</span></p>
+              <button class="btn btn-add" type="button" data-add="pancit">+ Add to Pre-Order</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="dining" data-id="sisig">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1604908177453-7462950a6a3b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Illustrative skillet of chopped meat and peppers" width="900" height="675" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <p class="card-kicker">Restaurant Dishes &amp; Coffee</p>
+              <h3>Sisig Skillet</h3>
+              <p>A sizzling skillet meant for rice and a crowded table. Illustrative stand-in photography.</p>
+              <p class="sample-price">Sample price · ₱280 <span>illustrative</span></p>
+              <button class="btn btn-add" type="button" data-add="sisig">+ Add to Pre-Order</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="dining" data-id="breakfast">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Illustrative breakfast plate with eggs and toast" width="900" height="675" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <p class="card-kicker">Restaurant Dishes &amp; Coffee</p>
+              <h3>Morning Breakfast Plate</h3>
+              <p>Eggs, toast, and a simple side for the first sitting of the day.</p>
+              <p class="sample-price">Sample price · ₱195 <span>illustrative</span></p>
+              <button class="btn btn-add" type="button" data-add="breakfast">+ Add to Pre-Order</button>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="dining" data-id="coffee">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Illustrative cups of coffee on a wooden cafe table" width="900" height="675" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <p class="card-kicker">Restaurant Dishes &amp; Coffee</p>
+              <h3>House Brewed Coffee</h3>
+              <p>A warm cup to go with pandesal, pastry, or a late breakfast at the dining house.</p>
+              <p class="sample-price">Sample price · ₱90 <span>illustrative</span></p>
+              <button class="btn btn-add" type="button" data-add="coffee">+ Add to Pre-Order</button>
+            </div>
+          </article>
+        </div>
+        <p class="photo-disclaimer">Placeholder photography from Unsplash. Images are illustrative concept-preview stand-ins, not photographs of the Marikina branch.</p>
+      </div>
+    </section>
+
+    <section class="section heritage" id="heritage" aria-labelledby="heritage-title">
+      <div class="wrap heritage-grid">
+        <div class="heritage-copy">
+          <p class="kicker">02 · Our Heritage</p>
+          <h2 id="heritage-title">A neighborhood bakery that still feels like a dining house</h2>
+          <p>In Marikina, a bakery is often the first stop of the day and the last errand before going home. Pan de Amerikana keeps that rhythm: bread for the morning, pastry for pasalubong, and a restaurant table for families who want to sit, share, and stay a while.</p>
+          <p>The counter is for daily bakes. The dining room is for Filipino comfort food served family-style. Together they make the kind of neighborhood house people return to for ordinary Tuesdays and for visitors who need a box to carry home.</p>
+          <blockquote>
+            <p>Fresh bread, a warm table, and a box tied for the road. That is the Marikina bakery experience this preview is built around.</p>
+          </blockquote>
+        </div>
+        <div class="heritage-photos">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Illustrative hands kneading bread dough on a floured board" width="1000" height="750" loading="lazy">
+            <figcaption>Placeholder photography · Dough work, illustrative.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Illustrative overhead view of a shared breakfast table" width="1000" height="750" loading="lazy">
+            <figcaption>Placeholder photography · Shared table, illustrative.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section preorder" id="preorder" aria-labelledby="preorder-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">03 · Pasalubong &amp; Bulk Pre-Order</p>
+          <h2 id="preorder-title">Build a sample pickup tray</h2>
+          <p class="section-lead">Add items from the catalog, adjust quantities, and send a concept inquiry. This form does not place a real order or collect payment.</p>
+        </div>
+
+        <div class="preorder-grid">
+          <div class="tray-panel">
+            <div class="tray-head">
+              <h3>Pre-order tray</h3>
+              <p id="tray-empty-note">The tray is empty. Use “+ Add to Pre-Order” on any menu card.</p>
+            </div>
+            <ul class="tray-list" id="tray-list"></ul>
+            <div class="tray-total">
+              <span>Illustrative subtotal</span>
+              <strong id="tray-subtotal">₱0</strong>
+            </div>
+            <p class="tray-fineprint">Sample PHP prices only. Final bakery pricing would be confirmed by the branch.</p>
+          </div>
+
+          <form class="preorder-form" id="preorder-form" novalidate>
+            <div class="form-row two">
+              <label>
+                Pickup date
+                <input type="date" id="pickup-date" name="pickupDate" required>
+              </label>
+              <label>
+                Pickup time window
+                <select id="pickup-time" name="pickupTime" required>
+                  <option value="">Select a window</option>
+                  <option value="7:00–9:00 AM">7:00–9:00 AM</option>
+                  <option value="9:00–11:00 AM">9:00–11:00 AM</option>
+                  <option value="11:00 AM–1:00 PM">11:00 AM–1:00 PM</option>
+                  <option value="1:00–3:00 PM">1:00–3:00 PM</option>
+                  <option value="3:00–5:00 PM">3:00–5:00 PM</option>
+                  <option value="5:00–7:00 PM">5:00–7:00 PM</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset class="order-type">
+              <legend>Order type</legend>
+              <label class="choice"><input type="radio" name="orderType" value="Pasalubong Box" required> Pasalubong Box</label>
+              <label class="choice"><input type="radio" name="orderType" value="Family Gathering"> Family Gathering</label>
+              <label class="choice"><input type="radio" name="orderType" value="Office &amp; Event Bulk"> Office &amp; Event Bulk</label>
+            </fieldset>
+
+            <div class="form-row two">
+              <label>
+                Customer name
+                <input type="text" id="customer-name" name="customerName" autocomplete="name" required>
+              </label>
+              <label>
+                Mobile number
+                <input type="tel" id="mobile-number" name="mobileNumber" inputmode="tel" placeholder="09XXXXXXXXX" required>
+              </label>
+            </div>
+
+            <label>
+              Notes
+              <textarea id="order-notes" name="notes" rows="4" placeholder="Allergies, extra bags, pickup name, or bulk tray notes"></textarea>
+            </label>
+
+            <p class="form-error" id="form-error" hidden></p>
+            <button class="btn btn-primary btn-block" type="submit">Send concept pre-order inquiry</button>
+            <p class="form-fineprint">Concept demo only. Submitting shows an on-page summary. No real payment or order is placed.</p>
+          </form>
+        </div>
+
+        <div class="confirm-panel" id="confirm-panel" hidden>
+          <p class="kicker">Concept demo confirmation</p>
+          <h3>Pre-order inquiry summary</h3>
+          <p class="confirm-banner">This is a concept demo. No real payment was taken and no order was placed with Pan de Amerikana.</p>
+          <dl class="confirm-list" id="confirm-list"></dl>
+          <button class="btn btn-ghost" type="button" id="confirm-reset">Start another sample inquiry</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit-grid">
+        <div>
+          <p class="kicker">04 · Marikina Branch &amp; Hours</p>
+          <h2 id="visit-title">Find the neighborhood house</h2>
+          <figure class="visit-photo">
+            <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative warm dining room with set tables" width="1200" height="800" loading="lazy">
+            <figcaption>Placeholder photography · Illustrative dining room, not the Marikina branch.</figcaption>
+          </figure>
+          <div class="info-card">
+            <h3>Marikina City</h3>
+            <p>General Ordoñez corner Maroon Street<br>Concepcion Dos, Marikina City</p>
+            <p>From the city center, head toward Concepcion Dos and look for the bakery and restaurant at the corner of General Ordoñez and Maroon. Street parking is typical for the neighborhood; allow a few extra minutes at peak breakfast hours.</p>
+            <p><a href="https://www.facebook.com/PandeAmerikana" target="_blank" rel="noopener noreferrer">Official Facebook page</a></p>
+          </div>
+          <div class="info-card">
+            <h3>Sample hours</h3>
+            <p class="hours-note">Illustrative sample hours for this concept preview. Confirm current hours with the branch.</p>
+            <table class="hours-table">
+              <tbody>
+                <tr><th>Monday</th><td>Closed</td></tr>
+                <tr><th>Tuesday–Sunday</th><td>6:00 AM – 9:00 PM</td></tr>
+                <tr><th>Bakery counter</th><td>Opens with the first morning bake</td></tr>
+                <tr><th>Dining room</th><td>Breakfast through evening service</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="faq-title">Practical questions</h3>
+          <div class="faq" id="faq">
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">How far ahead should a bulk or pasalubong tray be requested?</button>
+              <div class="faq-a" id="faq-a1" hidden>
+                <p>For this concept preview, plan at least one day ahead for pastry boxes and two days ahead for office or event bulk trays. The branch would confirm actual lead time.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">How should pandesal and loaves be reheated?</button>
+              <div class="faq-a" id="faq-a2" hidden>
+                <p>Warm pandesal in a dry pan or a low oven for a few minutes. Refresh a loaf with a short bake so the crust returns. Avoid a microwave if you want the crust to stay crisp.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">How does pickup work in this preview?</button>
+              <div class="faq-a" id="faq-a3" hidden>
+                <p>Choose a pickup date and time window, add a name and mobile number, and review the on-page summary. In a live site, the branch would confirm the tray before pickup. This demo does not send a real request.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">Can restaurant dishes be added to a pickup tray?</button>
+              <div class="faq-a" id="faq-a4" hidden>
+                <p>Yes, in this sample catalog. Restaurant plates and coffee can sit beside bread packs and pastry boxes so a family gathering tray can include both bakery and dining items.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Are the prices and hours on this page final?</button>
+              <div class="faq-a" id="faq-a5" hidden>
+                <p>No. Sample menu prices, hours, and placeholder photography are illustrative only. Check the official Facebook page or visit the Marikina branch for current details.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">Pan de Amerikana</p>
+        <p>Bakery &amp; Restaurant · Marikina City</p>
+      </div>
+      <div>
+        <p><a href="#menu">Menu &amp; Breads</a></p>
+        <p><a href="#preorder">Pasalubong Pre-Order</a></p>
+        <p><a href="https://www.facebook.com/PandeAmerikana" target="_blank" rel="noopener noreferrer">Facebook</a></p>
+      </div>
+      <p class="footer-disclaimer">Concept preview built by Rebienald Khei Carpio — rebienald.me. Sample menu prices, hours, and placeholder photography are illustrative only.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
