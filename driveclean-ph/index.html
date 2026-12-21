@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>drivecleanPH — High-End Detailing, Ceramic Coating &amp; PPF · Parañaque</title>
+  <meta name="description" content="Concept preview of a custom website for drivecleanPH, a high-end auto detailing studio on Aguirre Avenue, Parañaque. Sample packages, PHP rates, hours, and photography are illustrative.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101214'/%3E%3Cpath d='M12 40h40v4H12z' fill='%23A78452'/%3E%3Cpath d='M18 28h28l-4-10H22z' fill='%23F2EEE6'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="concept-bar" role="note">
+    <p>Concept preview · Custom website prepared for drivecleanPH · Parañaque studio currently on Facebook · Sample packages, PHP rates, hours, and photography are illustrative</p>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="drivecleanPH home">
+        <span class="brand-mark" aria-hidden="true">DC</span>
+        <span class="brand-text">
+          <span class="brand-name">drivecleanPH</span>
+          <span class="brand-meta">Detailing studio · Parañaque</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#packages">Packages</a>
+        <a href="#gallery">Studio Craft</a>
+        <a href="#process">Process</a>
+        <a href="#studio">Parañaque</a>
+        <a href="#booking">Book a Bay</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-solid btn-sm" href="#booking">Book a Detailing Bay</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" id="nav-toggle" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="drawer-head">
+      <p>Navigate</p>
+      <button class="drawer-close" type="button" id="drawer-close" aria-label="Close menu">Close</button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="#packages">Service Tiers &amp; Pricing</a>
+      <a href="#gallery">Before / After Gallery</a>
+      <a href="#process">Studio Process</a>
+      <a href="#studio">Location, Hours &amp; FAQ</a>
+      <a href="#booking">Book a Detailing Bay</a>
+    </nav>
+    <p class="drawer-note">132 Aguirre Avenue · Parañaque City · Concept preview</p>
+  </aside>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img
+        class="hero-photo"
+        src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=2200&amp;q=80"
+        alt="Illustrative dark studio bay with a white performance car under overhead lighting"
+        width="2200"
+        height="1467"
+        fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Parañaque City · Aguirre Avenue studio</p>
+        <h1 id="hero-title">Paint correction, ceramic coating, and PPF — finished in a dedicated detailing bay.</h1>
+        <p class="hero-lead">drivecleanPH is a high-craft automotive studio for owners who want the paint read properly, corrected with patience, and protected for Metro Manila roads. This concept site gives the Facebook audience a clear path from package comparison to a bay request.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#booking">Book a Detailing Bay</a>
+          <a class="btn btn-ghost" href="#packages">Compare Packages</a>
+        </div>
+        <dl class="hero-facts">
+          <div>
+            <dt>Studio</dt>
+            <dd>132 Aguirre Avenue, Parañaque</dd>
+          </div>
+          <div>
+            <dt>Craft</dt>
+            <dd>Detailing · Gyeon ceramic · PPF</dd>
+          </div>
+          <div>
+            <dt>Audience</dt>
+            <dd>21K Facebook followers</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Studio highlights">
+      <div class="wrap trust-grid">
+        <article>
+          <p class="trust-kicker">01</p>
+          <h2>Paint is read before it is polished</h2>
+          <p>Inspection lighting, panel mapping, and a written plan come before any machine touches the clear coat.</p>
+        </article>
+        <article>
+          <p class="trust-kicker">02</p>
+          <h2>Protection matched to the car</h2>
+          <p>Ceramic coating and Gyeon PPF packages are quoted by vehicle size, paint condition, and how the car is driven.</p>
+        </article>
+        <article>
+          <p class="trust-kicker">03</p>
+          <h2>A quieter booking path</h2>
+          <p>Owners can compare sample tiers, choose a vehicle class, and send a bay request without waiting on a Messenger thread.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="packages wrap" id="packages" aria-labelledby="packages-title">
+      <div class="section-head">
+        <p class="eyebrow">Service tiers &amp; pricing</p>
+        <h2 id="packages-title">Choose the vehicle class, then compare the bay work.</h2>
+        <p class="section-lead">Sample PHP rates below are illustrative concept pricing for this preview. Final quotations depend on paint condition, panel count, and the studio’s inspection. Select a size to refresh every package.</p>
+      </div>
+
+      <div class="package-controls">
+        <div class="size-toggle" role="group" aria-label="Vehicle size">
+          <button class="size-btn is-active" type="button" data-size="sedan" aria-pressed="true">Sedan</button>
+          <button class="size-btn" type="button" data-size="crossover" aria-pressed="false">Crossover / SUV</button>
+          <button class="size-btn" type="button" data-size="large" aria-pressed="false">Large SUV / Van</button>
+        </div>
+        <p class="size-note" id="size-note">Showing sample rates for sedan-class vehicles.</p>
+      </div>
+
+      <div class="category-tabs" role="tablist" aria-label="Package categories">
+        <button class="tab-btn is-active" type="button" role="tab" id="tab-detailing" aria-selected="true" aria-controls="panel-detailing" data-category="detailing">Exterior &amp; Interior</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-ceramic" aria-selected="false" aria-controls="panel-ceramic" data-category="ceramic">Ceramic Coating</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-ppf" aria-selected="false" aria-controls="panel-ppf" data-category="ppf">Paint Protection Film</button>
+      </div>
+
+      <div class="package-panel is-active" id="panel-detailing" role="tabpanel" aria-labelledby="tab-detailing" data-category="detailing">
+        <div class="package-grid">
+          <article class="package-card" data-base="6500" data-package="Signature Exterior &amp; Interior Detail" data-tier="Signature Exterior & Interior Detail">
+            <p class="package-label">Detailing</p>
+            <h3>Signature Exterior &amp; Interior</h3>
+            <p>Maintenance-grade wash, iron and tar decontamination, clay, interior vacuum and wipe-down, glass, and a finishing sealant.</p>
+            <ul>
+              <li>Two-bucket wash and wheel faces</li>
+              <li>Cabin vacuum, plastics, and glass</li>
+              <li>Spray sealant for short-term gloss</li>
+            </ul>
+            <p class="package-price"><span class="price-value">₱6,500</span> <span class="price-meta">sample rate</span></p>
+            <button class="btn btn-solid book-package" type="button">Book This Package</button>
+          </article>
+          <article class="package-card" data-base="4800" data-package="Interior Deep Restoration" data-tier="Interior Deep Restoration">
+            <p class="package-label">Detailing</p>
+            <h3>Interior Deep Restoration</h3>
+            <p>A cabin reset for daily drivers: steam, extraction, leather or fabric care, headliner attention, and odor-neutral finishing.</p>
+            <ul>
+              <li>Seat and carpet extraction</li>
+              <li>Leather clean and condition</li>
+              <li>Vents, jambs, and trunk refresh</li>
+            </ul>
+            <p class="package-price"><span class="price-value">₱4,800</span> <span class="price-meta">sample rate</span></p>
+            <button class="btn btn-solid book-package" type="button">Book This Package</button>
+          </article>
+          <article class="package-card package-card-featured" data-base="12500" data-package="Paint Correction Detail" data-tier="Paint Correction Detail">
+            <p class="package-label">Detailing</p>
+            <h3>Paint Correction Detail</h3>
+            <p>Machine polishing to reduce swirls, haze, and wash marring, then a refined exterior and interior finish ready for coating.</p>
+            <ul>
+              <li>Paint reading under inspection light</li>
+              <li>Single or multi-stage correction</li>
+              <li>Ideal prep before ceramic or PPF</li>
+            </ul>
+            <p class="package-price"><span class="price-value">₱12,500</span> <span class="price-meta">sample rate</span></p>
+            <button class="btn btn-solid book-package" type="button">Book This Package</button>
+          </article>
+        </div>
+      </div>
+
+      <div class="package-panel" id="panel-ceramic" role="tabpanel" aria-labelledby="tab-ceramic" data-category="ceramic" hidden>
+        <div class="package-grid">
+          <article class="package-card" data-base="18500" data-package="Ceramic Essential · 2-year" data-tier="Ceramic Essential · 2-year">
+            <p class="package-label">Ceramic coating</p>
+            <h3>Ceramic Essential · 2-year</h3>
+            <p>Decontamination, light paint enhancement, then a Gyeon-style ceramic layer on paint, with glass and wheel faces coated.</p>
+            <ul>
+              <li>2-year sample protection window</li>
+              <li>Easier maintenance washes</li>
+              <li>Hydrophobic gloss finish</li>
+            </ul>
+            <p class="package-price"><span class="price-value">₱18,500</span> <span class="price-meta">sample rate</span></p>
+            <button class="btn btn-solid book-package" type="button">Book This Package</button>
+          </article>
+          <article class="package-card package-card-featured" data-base="32000" data-package="Ceramic Performance · 5-year" data-tier="Ceramic Performance · 5-year">
+            <p class="package-label">Ceramic coating</p>
+            <h3>Ceramic Performance · 5-year</h3>
+            <p>Single-stage correction, coating on paint, glass, trim, and wheels, plus a documented cure and aftercare briefing.</p>
+            <ul>
+              <li>5-year sample protection window</li>
+              <li>Correction included before coating</li>
+              <li>Wheels, glass, and exterior plastics</li>
+            </ul>
+            <p class="package-price"><span class="price-value">₱32,000</span> <span class="price-meta">sample rate</span></p>
+            <button class="btn btn-solid book-package" type="button">Book This Package</button>
+          </article>
+          <article class="package-card" data-base="48000" data-package="Ceramic Ultimate · 7-year" data-tier="Ceramic Ultimate · 7-year">
+            <p class="package-label">Ceramic coating</p>
+            <h3>Ceramic Ultimate · 7-year</h3>
+            <p>Multi-stage correction and a fuller coating map, including engine bay wipe, leather protection, and a longer studio warranty note.</p>
+            <ul>
+              <li>7-year sample protection window</li>
+              <li>Deeper correction on tired paint</li>
+              <li>Cabin leather and glass coating</li>
+            </ul>
+            <p class="package-price"><span class="price-value">₱48,000</span> <span class="price-meta">sample rate</span></p>
+            <button class="btn btn-solid book-package" type="button">Book This Package</button>
+          </article>
+        </div>
+      </div>
+
+      <div class="package-panel" id="panel-ppf" role="tabpanel" aria-labelledby="tab-ppf" data-category="ppf" hidden>
+        <div class="package-grid">
+          <article class="package-card" data-base="42000" data-package="Frontal PPF" data-tier="Frontal PPF">
+            <p class="package-label">Paint protection film</p>
+            <h3>Frontal PPF</h3>
+            <p>Clear film on the high-impact front clip: bumper, hood leading edge, mirrors, and headlamp faces, after paint prep.</p>
+            <ul>
+              <li>Stone-chip defense on the nose</li>
+              <li>Self-healing clear film sample</li>
+              <li>Edges wrapped where panels allow</li>
+            </ul>
+            <p class="package-price"><span class="price-value">₱42,000</span> <span class="price-meta">sample rate</span></p>
+            <button class="btn btn-solid book-package" type="button">Book This Package</button>
+          </article>
+          <article class="package-card" data-base="78000" data-package="High-Impact PPF" data-tier="High-Impact PPF">
+            <p class="package-label">Paint protection film</p>
+            <h3>High-Impact PPF</h3>
+            <p>Frontal coverage plus rocker panels, door cups, luggage-strip, and rear bumper corners for daily Metro Manila driving.</p>
+            <ul>
+              <li>Front clip and lower body zones</li>
+              <li>Door-edge and handle cups</li>
+              <li>Paint correction on filmed panels</li>
+            </ul>
+            <p class="package-price"><span class="price-value">₱78,000</span> <span class="price-meta">sample rate</span></p>
+            <button class="btn btn-solid book-package" type="button">Book This Package</button>
+          </article>
+          <article class="package-card package-card-featured" data-base="185000" data-package="Full-Body PPF Ultimate" data-tier="Full-Body PPF Ultimate">
+            <p class="package-label">Paint protection film</p>
+            <h3>Full-Body PPF Ultimate</h3>
+            <p>Full painted-panel film, correction beforehand, and ceramic on glass, trim, wheels, and leather — the studio’s most complete protection path.</p>
+            <ul>
+              <li>Full-body clear film sample</li>
+              <li>Correction before installation</li>
+              <li>Ceramic on unfilmed surfaces</li>
+            </ul>
+            <p class="package-price"><span class="price-value">₱185,000</span> <span class="price-meta">sample rate</span></p>
+            <button class="btn btn-solid book-package" type="button">Book This Package</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Before / after gallery &amp; studio craft</p>
+          <h2 id="gallery-title">See the difference a measured correction makes.</h2>
+          <p class="section-lead">Drag the comparison handle, or switch the showcase cards. Photography is illustrative Unsplash imagery for this concept, not the studio’s own archive.</p>
+        </div>
+
+        <div class="compare" id="compare">
+          <div class="compare-stage" id="compare-stage">
+            <img
+              class="compare-after"
+              src="https://images.unsplash.com/photo-1611821064430-0d40291d0f0b?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"
+              alt="Illustrative after finish: black sports coupe with deep reflections on a wet city street"
+              width="1800"
+              height="2400">
+            <div class="compare-before-wrap" id="compare-before-wrap">
+              <img
+                class="compare-before"
+                src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"
+                alt="Illustrative before wash: dark sports car covered in foam during a decontamination wash"
+                width="1800"
+                height="1200">
+            </div>
+            <div class="compare-handle" id="compare-handle" aria-hidden="true">
+              <span></span>
+            </div>
+            <label class="visually-hidden" for="compare-range">Before and after comparison</label>
+            <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="52" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52">
+            <p class="compare-tag compare-tag-before">Before</p>
+            <p class="compare-tag compare-tag-after">After</p>
+          </div>
+          <div class="compare-copy">
+            <p class="eyebrow">Paint correction</p>
+            <h3>From road film to a readable reflection.</h3>
+            <p>The featured slider pairs a decontamination wash with a finished gloss frame. In the studio, correction sits between those two moments: lighting, compounding, and a jeweling pass that leaves the clear coat even.</p>
+          </div>
+        </div>
+
+        <div class="craft-grid">
+          <article class="craft-card">
+            <div class="craft-media">
+              <img class="craft-before" src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative swirl-removal before: rear of a dark sports car under wash spray" width="1400" height="933">
+              <img class="craft-after" src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative swirl-removal after: close view of glossy red paint and a clean wheel" width="1400" height="1750" hidden>
+            </div>
+            <div class="craft-body">
+              <p class="package-label">Swirl removal</p>
+              <h3>Wash marring lifted from daily paint</h3>
+              <p>Toggle the card to compare a wash-stage frame with a finished close-up of even, reflective paint.</p>
+              <button class="btn btn-ghost craft-toggle" type="button" aria-pressed="false">Show after finish</button>
+            </div>
+          </article>
+          <article class="craft-card">
+            <div class="craft-media">
+              <img class="craft-before" src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative interior restoration before: driver cabin in evening traffic before a deep clean" width="1400" height="933">
+              <img class="craft-after craft-after-cabin" src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative interior restoration after: the same cabin presented as a cleaned, settled cockpit" width="1400" height="933" hidden>
+            </div>
+            <div class="craft-body">
+              <p class="package-label">Interior deep restoration</p>
+              <h3>Cabin reset after daily use</h3>
+              <p>The after frame shows a settled cabin. The studio’s interior work covers extraction, leather care, and a quieter, cleaner cockpit.</p>
+              <button class="btn btn-ghost craft-toggle" type="button" aria-pressed="false">Show after finish</button>
+            </div>
+          </article>
+          <article class="craft-card">
+            <div class="craft-media">
+              <img class="craft-before" src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative ceramic gloss before: dark wagon with a muted, dusty stance" width="1400" height="1867">
+              <img class="craft-after" src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative ceramic gloss after: silver coupe with sharp reflections and a finished stance" width="1400" height="933" hidden>
+            </div>
+            <div class="craft-body">
+              <p class="package-label">Ceramic gloss</p>
+              <h3>Coating that holds the light</h3>
+              <p>After correction, ceramic coating is laid to lock gloss and make later maintenance washes faster and safer.</p>
+              <button class="btn btn-ghost craft-toggle" type="button" aria-pressed="false">Show after finish</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process wrap" id="process" aria-labelledby="process-title">
+      <div class="section-head">
+        <p class="eyebrow">Why drivecleanPH · Process</p>
+        <h2 id="process-title">Four studio steps, in the order the paint needs them.</h2>
+        <p class="section-lead">High-end detailing is a sequence. Skipping a step is how swirls return and coatings fail early. This concept page makes that sequence visible before a bay is booked.</p>
+      </div>
+      <ol class="process-list">
+        <li>
+          <p class="process-num">01</p>
+          <h3>Inspection &amp; Paint Reading</h3>
+          <p>The car is washed enough to see the surface, then read under dedicated lighting. Defects, previous repairs, and film or coating remnants are noted before a package is confirmed.</p>
+        </li>
+        <li>
+          <p class="process-num">02</p>
+          <h3>Decontamination</h3>
+          <p>Iron fallout, tar, and bonded grit are removed chemically and mechanically so polishing pads work on paint, not on contamination sitting above it.</p>
+        </li>
+        <li>
+          <p class="process-num">03</p>
+          <h3>Paint Correction</h3>
+          <p>Machine polishing levels swirls, haze, and wash marring. The goal is an even reflection, not a rushed shine that disappears after the first wash.</p>
+        </li>
+        <li>
+          <p class="process-num">04</p>
+          <h3>Protection &amp; Final Cure</h3>
+          <p>Ceramic coating or PPF is installed on prepared paint. The car rests for the coating’s initial cure, then leaves with written aftercare for the first washes.</p>
+        </li>
+      </ol>
+      <div class="why-grid">
+        <article>
+          <h3>Studio, not a sidewalk wash</h3>
+          <p>Work happens in a dedicated bay with controlled lighting, so correction and film edges can be judged properly.</p>
+        </article>
+        <article>
+          <h3>Protection with a product language</h3>
+          <p>Public studio notes already point to Gyeon ceramic and PPF packages. This concept site organizes those offers for owners comparing tiers.</p>
+        </article>
+        <article>
+          <h3>Built for a Facebook-first audience</h3>
+          <p>With 21K followers and no dedicated site today, the page turns posts and messages into a structured package and booking flow.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="studio" id="studio" aria-labelledby="studio-title">
+      <div class="wrap studio-grid">
+        <div>
+          <p class="eyebrow">Parañaque location, hours &amp; FAQ</p>
+          <h2 id="studio-title">Drop the car on Aguirre Avenue, then collect a finished bay.</h2>
+          <p class="section-lead">The studio sits on Aguirre Avenue in Parañaque City. Hours, phones, and visit notes below are illustrative for this concept and should be confirmed with the studio before a live launch.</p>
+          <figure class="studio-photo">
+            <img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative dark studio portrait of a black sedan in profile" width="1400" height="933">
+            <figcaption>Illustrative concept photography — not the Aguirre Avenue bay.</figcaption>
+          </figure>
+        </div>
+        <div class="studio-aside">
+          <div class="info-card">
+            <p class="package-label">Studio</p>
+            <h3>drivecleanPH</h3>
+            <p>132 Aguirre Avenue<br>Parañaque City, Metro Manila 1720</p>
+            <p>Public listings also note +63 2 7910 0206 and +63 998 571 7268. Facebook remains the live channel: <a href="https://www.facebook.com/drivecleanph/" rel="noopener noreferrer">facebook.com/drivecleanph</a>.</p>
+          </div>
+          <div class="info-card">
+            <p class="package-label">Illustrative hours</p>
+            <dl class="hours-list">
+              <div><dt>Monday – Saturday</dt><dd>10:00 – 18:00</dd></div>
+              <div><dt>Sunday</dt><dd>Closed</dd></div>
+            </dl>
+            <p>Drop-off is by appointment. Ceramic and PPF stays often run longer than a same-day detail; the studio confirms collection timing after inspection.</p>
+          </div>
+          <div class="info-card">
+            <p class="package-label">Directions &amp; booking notes</p>
+            <ul class="note-list">
+              <li>Use Aguirre Avenue as the arrival corridor in Parañaque City.</li>
+              <li>Send the vehicle class and preferred package before drop-off.</li>
+              <li>Leave the cabin reasonably clear; child seats can stay if noted in the inquiry.</li>
+              <li>This form is a concept demo and does not reserve a live bay.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap faq" id="faq">
+        <h3>Studio FAQ</h3>
+        <div class="faq-item">
+          <h4>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-cure">How long does ceramic coating need to cure?</button>
+          </h4>
+          <div class="faq-panel" id="faq-cure" hidden>
+            <p>Initial cure is typically 24 hours in the bay before the car is released, with a longer full-cure window of about 7 days. During that first week, avoid washing and keep the paint dry where possible. Exact timing is confirmed at collection.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h4>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-wash">How should a coated or filmed car be washed?</button>
+          </h4>
+          <div class="faq-panel" id="faq-wash" hidden>
+            <p>Use a pH-neutral shampoo, clean mitts, and a two-bucket method. Skip automatic brush washes. Coated cars still need regular maintenance washes; the coating makes that work safer and faster, it does not replace it.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h4>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-warranty">What does a sample warranty cover?</button>
+          </h4>
+          <div class="faq-panel" id="faq-warranty" hidden>
+            <p>Illustrative ceramic windows on this page are 2, 5, and 7 years, tied to documented aftercare. PPF sample coverage focuses on film defects and lifting, not stone impacts that the film is meant to absorb. Live warranty terms would be issued by the studio.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h4>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-dropoff">Can I wait while the car is detailed?</button>
+          </h4>
+          <div class="faq-panel" id="faq-dropoff" hidden>
+            <p>Signature details may be same-day depending on the bay schedule. Correction, ceramic, and PPF usually need a drop-off. Share a preferred date in the inquiry form; the studio confirms timing after it sees the car.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking wrap" id="booking" aria-labelledby="booking-title">
+      <div class="booking-grid">
+        <div>
+          <p class="eyebrow">Appointment booking inquiry</p>
+          <h2 id="booking-title">Request a detailing bay.</h2>
+          <p class="section-lead">Choose the vehicle class, package, and a preferred weekday slot. Package cards above can prefill this form. Submission stays on this page as a concept-demo confirmation.</p>
+          <ul class="booking-points">
+            <li>Sedan, crossover/SUV, or large SUV/van</li>
+            <li>Detailing, ceramic, or PPF tiers</li>
+            <li>Monday to Saturday, 10:00–18:00 sample hours</li>
+          </ul>
+        </div>
+
+        <div class="booking-panel">
+          <form class="booking-form" id="booking-form" novalidate>
+            <div class="form-row">
+              <label for="guest-name">Full name</label>
+              <input id="guest-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-row">
+              <label for="guest-contact">Mobile or email</label>
+              <input id="guest-contact" name="contact" type="text" autocomplete="tel" required>
+            </div>
+            <div class="form-split">
+              <div class="form-row">
+                <label for="vehicle-type">Vehicle type</label>
+                <select id="vehicle-type" name="vehicle" required>
+                  <option value="">Select vehicle class</option>
+                  <option value="Sedan">Sedan</option>
+                  <option value="Crossover / SUV">Crossover / SUV</option>
+                  <option value="Large SUV / Van">Large SUV / Van</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="service-tier">Service tier</label>
+                <select id="service-tier" name="tier" required>
+                  <option value="">Select a package</option>
+                  <optgroup label="Exterior &amp; Interior Detailing">
+                    <option>Signature Exterior &amp; Interior Detail</option>
+                    <option>Interior Deep Restoration</option>
+                    <option>Paint Correction Detail</option>
+                  </optgroup>
+                  <optgroup label="Ceramic Coating">
+                    <option>Ceramic Essential · 2-year</option>
+                    <option>Ceramic Performance · 5-year</option>
+                    <option>Ceramic Ultimate · 7-year</option>
+                  </optgroup>
+                  <optgroup label="Paint Protection Film">
+                    <option>Frontal PPF</option>
+                    <option>High-Impact PPF</option>
+                    <option>Full-Body PPF Ultimate</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+            <div class="form-split">
+              <div class="form-row">
+                <label for="preferred-date">Preferred date</label>
+                <input id="preferred-date" name="date" type="date" required>
+              </div>
+              <div class="form-row">
+                <label for="preferred-time">Preferred time</label>
+                <select id="preferred-time" name="time" required>
+                  <option value="">Select a time</option>
+                  <option>10:00</option>
+                  <option>11:00</option>
+                  <option>12:00</option>
+                  <option>13:00</option>
+                  <option>14:00</option>
+                  <option>15:00</option>
+                  <option>16:00</option>
+                  <option>17:00</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="guest-notes">Notes</label>
+              <textarea id="guest-notes" name="notes" rows="4" placeholder="Paint condition, film or coating already on the car, child seats, or collection timing."></textarea>
+            </div>
+            <p class="form-error" id="form-error" hidden></p>
+            <button class="btn btn-solid" type="submit">Send Bay Inquiry</button>
+            <p class="form-disclaimer">Concept demo only. This form does not send a live booking to drivecleanPH.</p>
+          </form>
+
+          <div class="confirm-card" id="confirm-card" hidden>
+            <p class="package-label">Concept demo confirmation</p>
+            <h3>Bay inquiry recorded on this page.</h3>
+            <p>This summary is a front-end preview. No appointment was sent to the studio.</p>
+            <dl id="confirm-summary"></dl>
+            <button class="btn btn-ghost" type="button" id="book-another">Send another inquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="brand-name footer-brand">drivecleanPH</p>
+        <p>132 Aguirre Avenue</p>
+        <p>Parañaque City, Metro Manila</p>
+      </div>
+      <div>
+        <p class="footer-label">Visit</p>
+        <a href="#packages">Packages</a>
+        <a href="#gallery">Studio Craft</a>
+        <a href="#process">Process</a>
+        <a href="#booking">Book a Bay</a>
+      </div>
+      <div>
+        <p class="footer-label">Studio</p>
+        <p>High-end detailing · Ceramic · PPF</p>
+        <p>Illustrative hours: Mon–Sat 10:00–18:00</p>
+        <p>facebook.com/drivecleanph</p>
+      </div>
+    </div>
+    <div class="wrap footer-legal">
+      <p>Website concept designed &amp; developed by Rebienald Khei Carpio — Software &amp; Web Developer (<a href="https://www.rebienald.me/">https://www.rebienald.me/</a>). Sample packages, PHP rates, hours, and photography are illustrative only.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
