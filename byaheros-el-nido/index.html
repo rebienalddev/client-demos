@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Byahero's Travel and Tours — El Nido Island Hopping Concept Preview</title>
+  <meta name="description" content="Concept preview of a replacement website for Byahero's Travel and Tours in El Nido, Palawan. Sample island-hopping tours, illustrative PHP rates, and placeholder photography.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%230F2B36' width='64' height='64'/%3E%3Cpath d='M8 40c8-10 16-10 24 0s16 10 24 0' fill='none' stroke='%23D45D34' stroke-width='4'/%3E%3Cpath d='M14 28h36l-6 10H20z' fill='%231B7F85'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="concept-bar" role="note">
+    <p>Concept preview · Replacement website study for <span>byaherostravelandtours.com</span> in El Nido, Palawan · Sample tours, rates, and photography are illustrative</p>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Byahero's Travel and Tours home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" focusable="false">
+            <path d="M4 23c5-6 9-6 14 0s9 6 14 0" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M8 16.5h20l-3.2 6.2H11.2z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M18 16.5V9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Byahero's</span>
+          <span class="brand-place">Travel and Tours · El Nido</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#tours">Island Hopping A–D</a>
+        <a href="#tours" data-filter-link="private">Combo &amp; Private Tours</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#book">Book a Tour</a>
+        <a href="#faq">El Nido FAQs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-solid btn-sm" href="#book">Reserve a Tour</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" hidden aria-hidden="true">
+    <div class="drawer-head">
+      <p>Navigate</p>
+      <button class="drawer-close" type="button" aria-label="Close menu">Close</button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="#tours">Island Hopping A–D</a>
+      <a href="#tours" data-filter-link="private">Combo &amp; Private Tours</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#book">Book a Tour</a>
+      <a href="#faq">El Nido FAQs</a>
+    </nav>
+    <p class="drawer-note">Island hopping · Calle Hama, Brgy. Masagana · El Nido, Palawan</p>
+  </aside>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">El Nido · Bacuit Bay island hopping</p>
+        <h1 id="hero-title">Big Lagoon, Secret Beach, and Snake Island — without the booking scramble.</h1>
+        <p class="hero-lede">Byahero's Travel and Tours runs El Nido day boats from town: limestone lagoons, hidden coves, and a beach lunch on the water. This page is a concept preview of a clearer catalog, sample PHP rates, and a direct reservation form.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-solid" href="#book">Reserve a Tour</a>
+          <a class="btn btn-ghost" href="#tours">Compare Tours A, B, C &amp; D</a>
+        </div>
+        <ul class="hero-stops" aria-label="Signature El Nido stops">
+          <li>Big Lagoon</li>
+          <li>Secret Beach</li>
+          <li>Snake Island</li>
+          <li>Hassle-free hopping</li>
+        </ul>
+        <dl class="hero-meta">
+          <div>
+            <dt>Jump-off</dt>
+            <dd>El Nido town beach, after coast-guard briefing</dd>
+          </div>
+          <div>
+            <dt>Sample window</dt>
+            <dd>Hotel pick-up 8:30 AM · return late afternoon</dd>
+          </div>
+          <div>
+            <dt>Office</dt>
+            <dd>Calle Hama, Brgy. Masagana, El Nido</dd>
+          </div>
+        </dl>
+        <p class="hero-note">Schedules, pick-up times, and stop lists on this page are illustrative for the concept preview. Confirm the day’s itinerary with the operator.</p>
+      </div>
+      <figure class="hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1583685173048-342a162bb888?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"
+          alt="Illustrative aerial view of El Nido limestone lagoons and turquoise water with tour boats"
+          width="1800"
+          height="1200"
+          fetchpriority="high">
+        <figcaption>Placeholder photography · Illustrative El Nido lagoon aerial, not a Byahero's boat photo.</figcaption>
+      </figure>
+    </section>
+
+    <section class="intro wrap">
+      <div class="intro-copy">
+        <p class="eyebrow">The El Nido day boat</p>
+        <h2>Four lettered tours, one town jump-off, and a quieter private option.</h2>
+        <p>Public listings for Byahero's Travel and Tours describe joiner island-hopping Tours A, B, C, and D, plus private boats for families and barkadas who want their own pace. This concept preview organizes those routes, sample inclusions, and a reservation form that stays on the page.</p>
+      </div>
+      <figure class="intro-photo">
+        <img
+          src="https://images.unsplash.com/photo-1531761535209-180857e963b9?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"
+          alt="Illustrative aerial view of El Nido town bay with bangka boats and limestone hills"
+          width="1600"
+          height="1067"
+          loading="lazy">
+        <figcaption>El Nido town bay · illustrative concept photography.</figcaption>
+      </figure>
+      <ul class="intro-points">
+        <li>
+          <span>01</span>
+          <h3>Joiner or private</h3>
+          <p>Share a bangka on a lettered tour, or hold the boat for a private departure with the same lagoon and beach stops.</p>
+        </li>
+        <li>
+          <span>02</span>
+          <h3>Lunch on the sand</h3>
+          <p>Sample inclusions list a buffet beach lunch, licensed guide, life vest, and boat transfers from the town jump-off.</p>
+        </li>
+        <li>
+          <span>03</span>
+          <h3>Fees stay visible</h3>
+          <p>Eco-Tourism Development Fee and lagoon environmental fees are paid separately. The form notes them beside the sample total.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="tours wrap" id="tours" aria-labelledby="tours-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Catalog</p>
+          <h2 id="tours-title">Tours A, B, C &amp; D</h2>
+        </div>
+        <p class="section-note">Sample rates in PHP, illustrative only. Photography is conceptual and does not depict Byahero's boats or crew.</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filter-bar" role="toolbar" aria-label="Filter tours">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="a" aria-pressed="false">Tour A — Lagoons</button>
+          <button class="filter-btn" type="button" data-filter="b" aria-pressed="false">Tour B — Caves &amp; Sandbars</button>
+          <button class="filter-btn" type="button" data-filter="c" aria-pressed="false">Tour C — Hidden Beaches</button>
+          <button class="filter-btn" type="button" data-filter="d" aria-pressed="false">Tour D — Calm Coves</button>
+          <button class="filter-btn" type="button" data-filter="private" aria-pressed="false">Private Boat &amp; Multi-Day Packages</button>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Joiner or private boat sample rates">
+          <span class="mode-label">Sample boat type</span>
+          <button class="mode-btn is-active" type="button" data-mode="joiner" aria-pressed="true">Joiner</button>
+          <button class="mode-btn" type="button" data-mode="private" aria-pressed="false">Private Boat</button>
+        </div>
+      </div>
+      <p class="mode-help" id="mode-help">Joiner sample rates are per person. Private sample rates are per boat. Combo and multi-day packages stay private. All figures are illustrative.</p>
+
+      <div class="tour-grid" id="tour-grid">
+        <article class="tour-card" data-category="a" data-tour="tour-a" data-private-only="false">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1758782552293-bbc834452bf3?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative aerial lagoons and limestone islands near El Nido" width="1400" height="933" loading="lazy">
+            <figcaption>Illustrative</figcaption>
+          </figure>
+          <div class="tour-body">
+            <p class="tour-kicker">Tour A · Lagoons · about 7 hours sample</p>
+            <h3>Tour A — Lagoons</h3>
+            <p>The classic lagoon day: paddle or boat into Miniloc’s enclosed water, then finish on a wide town-facing beach.</p>
+            <ul class="stop-list">
+              <li>Big Lagoon</li>
+              <li>Secret Lagoon</li>
+              <li>Shimizu Island</li>
+              <li>7 Commando Beach</li>
+            </ul>
+            <ul class="amenity-list">
+              <li>Buffet beach lunch</li>
+              <li>Licensed guide</li>
+              <li>Life vest</li>
+              <li>Boat transfers</li>
+            </ul>
+            <div class="tour-foot">
+              <p class="rate"><span data-rate>₱1,500</span> <em data-rate-unit>/ pax · sample</em></p>
+              <button class="btn btn-line select-tour" type="button" data-tour="tour-a">Select Tour</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tour-card" data-category="b" data-tour="tour-b" data-private-only="false">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1760548759043-44de2ad650c5?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative aerial sandbar with bangka boats in Bacuit Bay" width="1400" height="933" loading="lazy">
+            <figcaption>Illustrative</figcaption>
+          </figure>
+          <div class="tour-body">
+            <p class="tour-kicker">Tour B · Caves &amp; sandbars · about 7 hours sample</p>
+            <h3>Tour B — Caves &amp; Sandbars</h3>
+            <p>A drier, walk-and-wade route: a long sandbar at low tide, cathedral-like caves, and a quieter island beach.</p>
+            <ul class="stop-list">
+              <li>Snake Island</li>
+              <li>Cathedral Cave</li>
+              <li>Entalula Island</li>
+              <li>Cudugnon Cave</li>
+            </ul>
+            <ul class="amenity-list">
+              <li>Buffet beach lunch</li>
+              <li>Licensed guide</li>
+              <li>Life vest</li>
+              <li>Boat transfers</li>
+            </ul>
+            <div class="tour-foot">
+              <p class="rate"><span data-rate>₱1,600</span> <em data-rate-unit>/ pax · sample</em></p>
+              <button class="btn btn-line select-tour" type="button" data-tour="tour-b">Select Tour</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tour-card" data-category="c" data-tour="tour-c" data-private-only="false">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative white-sand cove enclosed by limestone cliffs" width="1400" height="933" loading="lazy">
+            <figcaption>Illustrative</figcaption>
+          </figure>
+          <div class="tour-body">
+            <p class="tour-kicker">Tour C · Hidden beaches · about 7 hours sample</p>
+            <h3>Tour C — Hidden Beaches</h3>
+            <p>The swim-through day: pocket beaches behind karst walls, a shrine stop, and snorkeling on the outer reef.</p>
+            <ul class="stop-list">
+              <li>Hidden Beach</li>
+              <li>Secret Beach</li>
+              <li>Matinloc Shrine</li>
+              <li>Helicopter Island</li>
+            </ul>
+            <ul class="amenity-list">
+              <li>Buffet beach lunch</li>
+              <li>Licensed guide</li>
+              <li>Life vest</li>
+              <li>Boat transfers</li>
+            </ul>
+            <div class="tour-foot">
+              <p class="rate"><span data-rate>₱1,700</span> <em data-rate-unit>/ pax · sample</em></p>
+              <button class="btn btn-line select-tour" type="button" data-tour="tour-c">Select Tour</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tour-card" data-category="d" data-tour="tour-d" data-private-only="false">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1504619679259-7db48eb87a0b?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative kayakers in a calm limestone lagoon with clear water" width="1400" height="933" loading="lazy">
+            <figcaption>Illustrative</figcaption>
+          </figure>
+          <div class="tour-body">
+            <p class="tour-kicker">Tour D · Calm coves · about 7 hours sample</p>
+            <h3>Tour D — Calm Coves</h3>
+            <p>A slower lagoon circuit closer to Cadlao: kayak water, a quiet beach, and fewer open-sea crossings.</p>
+            <ul class="stop-list">
+              <li>Small Lagoon</li>
+              <li>Cadlao Lagoon</li>
+              <li>Paradise Beach</li>
+              <li>Pasandigan Beach</li>
+            </ul>
+            <ul class="amenity-list">
+              <li>Buffet beach lunch</li>
+              <li>Licensed guide</li>
+              <li>Life vest</li>
+              <li>Boat transfers</li>
+            </ul>
+            <div class="tour-foot">
+              <p class="rate"><span data-rate>₱1,500</span> <em data-rate-unit>/ pax · sample</em></p>
+              <button class="btn btn-line select-tour" type="button" data-tour="tour-d">Select Tour</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tour-card" data-category="private" data-tour="private-highlights" data-private-only="true">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1714707839215-23b307338d1a?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative bangka boat on clear water below El Nido limestone cliffs" width="1400" height="933" loading="lazy">
+            <figcaption>Illustrative</figcaption>
+          </figure>
+          <div class="tour-body">
+            <p class="tour-kicker">Private combo · up to 10 guests sample</p>
+            <h3>Private Highlights Tour</h3>
+            <p>A private boat that stitches the postcard stops from more than one lettered route into a single day.</p>
+            <ul class="stop-list">
+              <li>Big Lagoon</li>
+              <li>Secret Lagoon</li>
+              <li>Hidden Beach</li>
+              <li>7 Commando Beach</li>
+            </ul>
+            <ul class="amenity-list">
+              <li>Buffet beach lunch</li>
+              <li>Licensed guide</li>
+              <li>Life vest</li>
+              <li>Private boat transfers</li>
+            </ul>
+            <div class="tour-foot">
+              <p class="rate"><span data-rate>₱14,000</span> <em data-rate-unit>/ boat · sample</em></p>
+              <button class="btn btn-line select-tour" type="button" data-tour="private-highlights">Select Tour</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tour-card" data-category="private" data-tour="multiday-ac" data-private-only="true">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1764100521012-8610e9877ed3?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative outrigger boat on clear turquoise Palawan water" width="1400" height="933" loading="lazy">
+            <figcaption>Illustrative</figcaption>
+          </figure>
+          <div class="tour-body">
+            <p class="tour-kicker">Multi-day private · 2 days sample</p>
+            <h3>Private Tour A + C Weekend</h3>
+            <p>Two private days: lagoons first, hidden beaches second, with the same crew and a slower lunch hour.</p>
+            <ul class="stop-list">
+              <li>Day 1 · Tour A lagoons</li>
+              <li>Day 2 · Tour C beaches</li>
+              <li>Hotel pick-up both mornings</li>
+              <li>Up to 10 guests sample</li>
+            </ul>
+            <ul class="amenity-list">
+              <li>Buffet beach lunch both days</li>
+              <li>Licensed guide</li>
+              <li>Life vest</li>
+              <li>Boat transfers</li>
+            </ul>
+            <div class="tour-foot">
+              <p class="rate"><span data-rate>₱22,000</span> <em data-rate-unit>/ boat · sample</em></p>
+              <button class="btn btn-line select-tour" type="button" data-tour="multiday-ac">Select Tour</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tour-card" data-category="private" data-tour="speedboat-combo" data-private-only="true">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1763750648027-243eef41a986?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Illustrative tour boat beside limestone cliffs in a Palawan cove" width="1400" height="933" loading="lazy">
+            <figcaption>Illustrative</figcaption>
+          </figure>
+          <div class="tour-body">
+            <p class="tour-kicker">Private speedboat · combo day sample</p>
+            <h3>Speedboat Combo A + C</h3>
+            <p>A faster private hull for guests who want lagoon time and hidden-beach time without a full second day.</p>
+            <ul class="stop-list">
+              <li>Big Lagoon</li>
+              <li>Secret Beach</li>
+              <li>Hidden Beach</li>
+              <li>Helicopter Island</li>
+            </ul>
+            <ul class="amenity-list">
+              <li>Buffet beach lunch</li>
+              <li>Licensed guide</li>
+              <li>Life vest</li>
+              <li>Speedboat transfers</li>
+            </ul>
+            <div class="tour-foot">
+              <p class="rate"><span data-rate>₱20,000</span> <em data-rate-unit>/ boat · sample</em></p>
+              <button class="btn btn-line select-tour" type="button" data-tour="speedboat-combo">Select Tour</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="filter-empty" id="filter-empty" hidden>No tours match this filter.</p>
+    </section>
+
+    <section class="gallery wrap" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Lookbook</p>
+          <h2 id="gallery-title">El Nido photo gallery</h2>
+        </div>
+        <p class="section-note">Illustrative concept photography from Unsplash. These images are placeholder stand-ins, not photographs of Byahero's boats.</p>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <button class="gallery-item gallery-item--wide" type="button" data-index="0">
+          <img src="https://images.unsplash.com/photo-1583685173048-342a162bb888?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Illustrative aerial El Nido lagoons with tour boats" width="1600" height="1067" loading="lazy">
+          <span>Lagoon aerial</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="1">
+          <img src="https://images.unsplash.com/photo-1714707839215-23b307338d1a?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative bangka below limestone cliffs" width="1200" height="800" loading="lazy">
+          <span>Cliffside bangka</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="2">
+          <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative white-sand tropical beach cove" width="1200" height="800" loading="lazy">
+          <span>Hidden cove</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="3">
+          <img src="https://images.unsplash.com/photo-1504619679259-7db48eb87a0b?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Illustrative kayaking in crystal lagoon water" width="1000" height="1333" loading="lazy">
+          <span>Lagoon kayak</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="4">
+          <img src="https://images.unsplash.com/photo-1760548759043-44de2ad650c5?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative sandbar with island-hopping boats" width="1200" height="800" loading="lazy">
+          <span>Sandbar stop</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="5">
+          <img src="https://images.unsplash.com/photo-1531761535209-180857e963b9?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative El Nido town bay from above" width="1200" height="800" loading="lazy">
+          <span>Town bay</span>
+        </button>
+        <button class="gallery-item gallery-item--wide" type="button" data-index="6">
+          <img src="https://images.unsplash.com/photo-1758782552293-bbc834452bf3?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Illustrative aerial Bacuit Bay lagoons" width="1600" height="1067" loading="lazy">
+          <span>Bacuit lagoons</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="7">
+          <img src="https://images.unsplash.com/photo-1764100521012-8610e9877ed3?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative outrigger boat on clear water" width="1200" height="800" loading="lazy">
+          <span>Outrigger boat</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="8">
+          <img src="https://images.unsplash.com/photo-1521650559166-6b588715bc62?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative bangka beside a pale Palawan sandbar" width="1200" height="800" loading="lazy">
+          <span>Sandbar bangka</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="9">
+          <img src="https://images.unsplash.com/photo-1489710020360-66e504159b43?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative Filipino beach lunch laid on banana leaves" width="1200" height="800" loading="lazy">
+          <span>Beach lunch</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="10">
+          <img src="https://images.unsplash.com/photo-1538132787915-ff0a2f7e3c4a?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative palm-lined white-sand Palawan beach" width="1200" height="800" loading="lazy">
+          <span>Palm beach</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="11">
+          <img src="https://images.unsplash.com/photo-1505370632420-d1e987d5c75c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative limestone overhang above clear turquoise water" width="1200" height="800" loading="lazy">
+          <span>Clear shallows</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="book" id="book" aria-labelledby="book-title">
+      <div class="wrap book-grid">
+        <div class="book-copy">
+          <p class="eyebrow">Direct reservation concept</p>
+          <h2 id="book-title">Choose a tour. See a sample total before you inquire.</h2>
+          <p>This form prepares a tour reservation on the page. It does not charge a card, send a message, or confirm a real boat. Sample totals are illustrative.</p>
+          <ul class="policy-mini">
+            <li>Sample hotel pick-up around El Nido town proper</li>
+            <li>Sample departure after the beach briefing</li>
+            <li>Joiner rates per person · private rates per boat</li>
+            <li>Preferred date must be today or later</li>
+          </ul>
+          <aside class="fee-callout">
+            <p class="sample-label">Eco fees, paid separately</p>
+            <p>El Nido island hopping usually adds an Eco-Tourism Development Fee and, on lagoon tours, a lagoon environmental fee. This preview treats those as illustrative amounts collected by local offices, not by this form. Confirm current figures before a real trip.</p>
+          </aside>
+        </div>
+
+        <div class="book-panel">
+          <form id="booking-form" novalidate>
+            <div class="form-row">
+              <label for="tour-select">Tour</label>
+              <select id="tour-select" name="tour" required>
+                <option value="">Select a tour</option>
+                <option value="tour-a">Tour A — Lagoons</option>
+                <option value="tour-b">Tour B — Caves &amp; Sandbars</option>
+                <option value="tour-c">Tour C — Hidden Beaches</option>
+                <option value="tour-d">Tour D — Calm Coves</option>
+                <option value="private-highlights">Private Highlights Tour</option>
+                <option value="multiday-ac">Private Tour A + C Weekend</option>
+                <option value="speedboat-combo">Speedboat Combo A + C</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <span class="field-label" id="boat-type-label">Boat type</span>
+              <div class="mode-toggle form-mode" role="group" aria-labelledby="boat-type-label">
+                <button class="mode-btn is-active" type="button" data-form-mode="joiner" aria-pressed="true">Joiner</button>
+                <button class="mode-btn" type="button" data-form-mode="private" aria-pressed="false">Private Boat</button>
+              </div>
+              <p class="field-help" id="boat-type-help">Joiner sample rates are per person. Private A–D rates are per boat.</p>
+            </div>
+
+            <div class="form-split">
+              <div class="form-row">
+                <label for="tour-date">Preferred tour date</label>
+                <input id="tour-date" name="tour-date" type="date" required>
+              </div>
+              <div class="form-row">
+                <label for="guests">Number of guests</label>
+                <input id="guests" name="guests" type="number" min="1" max="20" value="2" required>
+              </div>
+            </div>
+
+            <fieldset class="addon-set">
+              <legend>Optional add-ons <span>illustrative</span></legend>
+              <label class="addon">
+                <input type="checkbox" name="addon" value="clear-kayak" data-addon="clear-kayak">
+                <span>
+                  <strong>Clear Kayak Rental</strong>
+                  <em>₱450 per guest, sample</em>
+                </span>
+              </label>
+              <label class="addon">
+                <input type="checkbox" name="addon" value="snorkel-shoes" data-addon="snorkel-shoes">
+                <span>
+                  <strong>Snorkel &amp; Aqua Shoes</strong>
+                  <em>₱250 per guest, sample</em>
+                </span>
+              </label>
+              <label class="addon">
+                <input type="checkbox" name="addon" value="van-transfer" data-addon="van-transfer">
+                <span>
+                  <strong>Puerto Princesa / Lio Van Transfer</strong>
+                  <em>₱1,800 per guest, sample</em>
+                </span>
+              </label>
+            </fieldset>
+
+            <div class="form-row">
+              <label for="pickup">Hotel pick-up area</label>
+              <select id="pickup" name="pickup" required>
+                <option value="">Select a pick-up area</option>
+                <option value="town">El Nido town proper</option>
+                <option value="corong">Corong-Corong</option>
+                <option value="las-cabanas">Las Cabañas</option>
+                <option value="lio">Lio / airport area</option>
+                <option value="nacpan">Nacpan / inland north</option>
+                <option value="meet">Meet at the town beach jump-off</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="guest-name">Traveler name</label>
+              <input id="guest-name" name="guest-name" type="text" autocomplete="name" required>
+            </div>
+
+            <div class="form-row">
+              <label for="contact">Email or WhatsApp</label>
+              <input id="contact" name="contact" type="text" autocomplete="email" required>
+            </div>
+
+            <div class="form-row">
+              <label for="notes">Notes <span class="optional">optional</span></label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Dietary needs, kayak interest, or Lio arrival time"></textarea>
+            </div>
+
+            <div class="estimate" aria-live="polite">
+              <div>
+                <p class="estimate-label">Guests</p>
+                <p class="estimate-value" id="guest-count-value">2</p>
+              </div>
+              <div>
+                <p class="estimate-label">Illustrative estimated total (PHP)</p>
+                <p class="estimate-value" id="total-value">Select a tour</p>
+              </div>
+              <p class="estimate-save" id="fee-note">Eco-Tourism Development Fee and lagoon fees are noted after a tour is selected. They are not included in the sample total.</p>
+            </div>
+
+            <p class="form-error" id="form-error" hidden></p>
+            <button class="btn btn-solid btn-block" type="submit">Send tour reservation</button>
+            <p class="form-note">Concept demo only. No real payment and no server submission.</p>
+          </form>
+
+          <div class="confirm-card" id="confirm-card" hidden>
+            <p class="eyebrow">Reservation recorded on this page</p>
+            <h3>Tour reservation summary</h3>
+            <p class="confirm-lead">This is a concept demo. No payment was taken and nothing was sent to Byahero's Travel and Tours.</p>
+            <dl class="confirm-details" id="confirm-details"></dl>
+            <button class="btn btn-ghost" type="button" id="reset-form">Start another reservation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Before you board</p>
+            <h2 id="guide-title">El Nido travel guide</h2>
+          </div>
+          <p class="section-note">Packing notes, airport times, and weather advice are illustrative for this concept preview. Confirm current conditions locally.</p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative limestone cove used as a packing-guide visual" width="1200" height="800" loading="lazy">
+            </figure>
+            <div>
+              <p class="guide-kicker">What to pack</p>
+              <h3>Dry bag, reef shoes, and cash</h3>
+              <p>Bring a dry bag, reef-safe sunscreen, a hat, aqua shoes, and small bills for lagoon kayaks and eco fees. A light rash guard helps on long boat hours. Leave large luggage at the hotel.</p>
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1505370632420-d1e987d5c75c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative calm turquoise water under a limestone cliff" width="1200" height="800" loading="lazy">
+            </figure>
+            <div>
+              <p class="guide-kicker">Weather &amp; coast guard</p>
+              <h3>Tours follow the day’s sea condition</h3>
+              <p>El Nido boats wait on the coast-guard briefing. Habagat months can cancel or reroute a tour. This preview treats weather holds as a local safety call, with sample rebooking rather than a guaranteed departure.</p>
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1531761535209-180857e963b9?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative El Nido town shoreline and boats" width="1200" height="800" loading="lazy">
+            </figure>
+            <div>
+              <p class="guide-kicker">El Nido town</p>
+              <h3>Walkable jump-off, busy mornings</h3>
+              <p>Most lettered tours leave from the town beach after pick-up around the poblacion. Calle Hama and Brgy. Masagana sit close to that jump-off. Allow extra minutes in peak months when the beach road fills with bangka crews.</p>
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1763839774143-f43f41bbd1fb?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Illustrative Palawan road transfer vehicle" width="1200" height="800" loading="lazy">
+            </figure>
+            <div>
+              <p class="guide-kicker">Arrival · Lio or Puerto Princesa</p>
+              <h3>Lio Airport is the closer gate</h3>
+              <p>Lio Airport sits north of El Nido town; a sample van is often under an hour, traffic depending. Puerto Princesa is the longer overland arrival, commonly five to six hours. Add the illustrative van transfer on the form if you want the desk to note it.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Good to know</p>
+          <h2 id="faq-title">El Nido FAQs</h2>
+        </div>
+        <p class="section-note">Answers below describe this concept preview. Confirm tour rules with Byahero's Travel and Tours before a real booking.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">How do I request a tour on this page?</button>
+          </h3>
+          <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1" hidden>
+            <p>Choose a tour from the catalog or the reservation form, add a future date and guest details, then send the request. The summary stays on this page. Because this is a concept preview, the form does not reach the operator.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h3>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">Are the rates on this page final?</button>
+          </h3>
+          <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden>
+            <p>No. Every peso amount is a sample rate for this concept preview. Joiner figures are per person; private figures are per boat. Confirm current El Nido tour rates with Byahero's Travel and Tours before booking.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h3>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">What is the difference between Tours A, B, C, and D?</button>
+          </h3>
+          <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden>
+            <p>Tour A is the lagoon day, Tour B focuses on caves and sandbars such as Snake Island, Tour C covers hidden beaches including Secret Beach, and Tour D stays closer to calmer coves and Small Lagoon. Stop lists can change with tide, permits, and weather.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h3>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">Are eco fees included in the sample total?</button>
+          </h3>
+          <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden>
+            <p>No. The live estimate covers the sample tour rate and any add-ons you tick. The Eco-Tourism Development Fee and lagoon environmental fees are listed as a separate illustrative note because local offices usually collect them apart from the boat fare.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h3>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">What is included in the sample tours?</button>
+          </h3>
+          <div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5" hidden>
+            <p>Sample inclusions are a buffet beach lunch, licensed guide, life vest, and boat transfers. Hotel pick-up is listed for El Nido town proper. Kayaks, extra snorkel sets, and Lio or Puerto Princesa vans are optional sample add-ons.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h3>
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-btn-6">Is this the official Byahero's website?</button>
+          </h3>
+          <div class="faq-panel" id="faq-6" role="region" aria-labelledby="faq-btn-6" hidden>
+            <p>No. This is a concept preview of a replacement website for byaherostravelandtours.com in El Nido, Palawan. Sample tours, pricing, and placeholder photography are illustrative only.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Byahero's Travel and Tours</p>
+        <p>Calle Hama, Brgy. Masagana</p>
+        <p>El Nido, Palawan, Philippines</p>
+        <p>Sample desk hours: 7:00 AM – 10:00 PM</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#tours">Island Hopping A–D</a>
+        <a href="#tours" data-filter-link="private">Combo &amp; Private Tours</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#book">Book a Tour</a>
+        <a href="#faq">El Nido FAQs</a>
+      </nav>
+    </div>
+    <p class="footer-disclaimer">Concept preview built by Rebienald Khei Carpio — <a href="https://rebienald.me">rebienald.me</a>. Sample tours, pricing, and placeholder photography are illustrative only.</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Gallery photograph">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Close gallery">Close</button>
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photograph">Prev</button>
+      <figure>
+        <img id="lightbox-image" src="https://images.unsplash.com/photo-1583685173048-342a162bb888?auto=format&amp;fit=crop&amp;w=2000&amp;q=80" alt="Illustrative aerial El Nido lagoons with tour boats">
+        <figcaption id="lightbox-caption">Lagoon aerial — illustrative concept photography</figcaption>
+      </figure>
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photograph">Next</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
