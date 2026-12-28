@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pine &amp; Ember — Cabin, Glamping &amp; Eco-Resort</title>
+  <meta name="description" content="Pine &amp; Ember is a one-page website for cabin resorts, glamping sites, and eco-lodges, with room filters, a photo gallery, and a direct-booking inquiry form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%231C2B24' width='64' height='64'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23F7F6F2'%3EPE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Pine and Ember home">
+        <span class="brand-mark" aria-hidden="true">PE</span>
+        <span class="brand-text">
+          <span class="brand-name">Pine &amp; Ember</span>
+          <span class="brand-place">Cabin Resort · [Town]</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#rooms">Rooms &amp; Cabins</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#booking">Direct Booking</a>
+        <a href="#guide">Area Guide</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-solid btn-sm" href="#booking">Book Direct</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="drawer-head">
+      <p>Navigate</p>
+      <button class="drawer-close" type="button" aria-label="Close menu">Close</button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="#rooms">Rooms &amp; Cabins</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#booking">Direct Booking</a>
+      <a href="#guide">Area Guide</a>
+    </nav>
+    <p class="drawer-note">[Main Road] · [Town], [Region]</p>
+  </aside>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Cool ridge · [Town], [Region]</p>
+        <h1 id="hero-title">Timber cabins and hotel comfort above the pine ridge.</h1>
+        <p class="hero-lede">Pine &amp; Ember sits along [Main Road], where cool breezes, private timber cabins, and hotel suites make a quiet staycation from [City]. Book a cabin, suite, or family villa directly with the host.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-solid" href="#booking">Book Direct</a>
+          <a class="btn btn-line" href="#rooms">View Rooms &amp; Cabins</a>
+        </div>
+        <dl class="hero-meta">
+          <div>
+            <dt>Climate</dt>
+            <dd>Cool ridge air, often in the low twenties after dusk</dd>
+          </div>
+          <div>
+            <dt>Stay</dt>
+            <dd>Check-in 2:00 PM · check-out 12:00 NN</dd>
+          </div>
+          <div>
+            <dt>From [City]</dt>
+            <dd>About 1½–2½ hours via the highway and ridge road</dd>
+          </div>
+        </dl>
+      </div>
+      <figure class="hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"
+          alt="Timber cabin on a pine ridge at dusk"
+          width="1800"
+          height="1200"
+          fetchpriority="high">
+        <figcaption>Ridge cabin at dusk.</figcaption>
+      </figure>
+    </section>
+
+    <section class="intro wrap">
+      <p class="eyebrow">A stay on the ridge</p>
+      <div class="intro-grid">
+        <h2>Leave the lowland heat. Keep the cabin lights on.</h2>
+        <div>
+          <p>Pine &amp; Ember is a cabin resort and hotel on [Main Road] in [Town]: air-conditioned rooms, heated showers, breakfast, Wi-Fi, and pool access, with cabins and villas sized for couples through large family groups.</p>
+          <p>Choose a private cabin for two, a hotel suite after a day on the ridge, or a villa that holds a reunion around one long table. Nightly rates, occupancy, and add-ons are listed with the catalog below.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rooms wrap" id="rooms" aria-labelledby="rooms-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Stay</p>
+          <h2 id="rooms-title">Rooms &amp; cabins</h2>
+        </div>
+        <p class="section-note">Nightly rates in PHP. Breakfast and pool access are included with every stay.</p>
+      </div>
+
+      <div class="filter-bar" role="toolbar" aria-label="Filter rooms and cabins">
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="cabin" aria-pressed="false">Private Cabins</button>
+        <button class="filter-btn" type="button" data-filter="suite" aria-pressed="false">Hotel Suites</button>
+        <button class="filter-btn" type="button" data-filter="villa" aria-pressed="false">Family &amp; Group Villas</button>
+      </div>
+
+      <div class="room-grid" id="room-grid">
+        <article class="room-card" data-category="cabin" data-room="pine-cabin">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Timber cabin among tall pines" width="1400" height="933" loading="lazy">
+            <figcaption>Pine Cabin</figcaption>
+          </figure>
+          <div class="room-body">
+            <p class="room-kicker">Private cabin · 2 guests</p>
+            <h3>Pine Cabin</h3>
+            <p>A quiet timber cabin for two, with a queen bed and a small balcony for cool evening air.</p>
+            <ul class="spec-list">
+              <li>Queen bed</li>
+              <li>Breakfast</li>
+              <li>Heated shower</li>
+              <li>Balcony</li>
+              <li>Wi-Fi</li>
+              <li>Pool access</li>
+            </ul>
+            <div class="room-foot">
+              <p class="rate"><span>₱4,800</span> / night</p>
+              <button class="btn btn-line select-room" type="button" data-room="pine-cabin">Select Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-category="cabin" data-room="cedar-cabin">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Boutique suite with wooden accents and garden doors" width="1400" height="933" loading="lazy">
+            <figcaption>Cedar Cabin</figcaption>
+          </figure>
+          <div class="room-body">
+            <p class="room-kicker">Private cabin · 4 guests</p>
+            <h3>Cedar Cabin</h3>
+            <p>Wood-lined sleeping for a small family or barkada, with two queen beds and garden-facing doors.</p>
+            <ul class="spec-list">
+              <li>Two queen beds</li>
+              <li>Breakfast</li>
+              <li>Heated shower</li>
+              <li>Balcony</li>
+              <li>Wi-Fi</li>
+              <li>Pool access</li>
+            </ul>
+            <div class="room-foot">
+              <p class="rate"><span>₱6,400</span> / night</p>
+              <button class="btn btn-line select-room" type="button" data-room="cedar-cabin">Select Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-category="cabin" data-room="ridge-cabin">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Bedroom opening onto a timber balcony" width="1400" height="933" loading="lazy">
+            <figcaption>Ridge Cabin</figcaption>
+          </figure>
+          <div class="room-body">
+            <p class="room-kicker">Private cabin · 4 guests</p>
+            <h3>Ridge Cabin</h3>
+            <p>A brighter cabin with a queen bed, daybed, and balcony seating for slower ridge mornings.</p>
+            <ul class="spec-list">
+              <li>Queen bed + daybed</li>
+              <li>Breakfast</li>
+              <li>Heated shower</li>
+              <li>Balcony</li>
+              <li>Wi-Fi</li>
+              <li>Pool access</li>
+            </ul>
+            <div class="room-foot">
+              <p class="rate"><span>₱6,900</span> / night</p>
+              <button class="btn btn-line select-room" type="button" data-room="ridge-cabin">Select Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-category="suite" data-room="studio-suite">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Hotel suite with a neatly made queen bed" width="1400" height="933" loading="lazy">
+            <figcaption>Studio Suite</figcaption>
+          </figure>
+          <div class="room-body">
+            <p class="room-kicker">Hotel suite · 2 guests</p>
+            <h3>Studio Suite</h3>
+            <p>A compact hotel room with queen bedding, air-conditioning, and the same breakfast and pool inclusions.</p>
+            <ul class="spec-list">
+              <li>Queen bed</li>
+              <li>Breakfast</li>
+              <li>Heated shower</li>
+              <li>Wi-Fi</li>
+              <li>Pool access</li>
+            </ul>
+            <div class="room-foot">
+              <p class="rate"><span>₱3,900</span> / night</p>
+              <button class="btn btn-line select-room" type="button" data-room="studio-suite">Select Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-category="suite" data-room="garden-suite">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1631049552057-403cdb8f0658?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Hotel suite with a sofa and large windows" width="1400" height="933" loading="lazy">
+            <figcaption>Garden Suite</figcaption>
+          </figure>
+          <div class="room-body">
+            <p class="room-kicker">Hotel suite · 3 guests</p>
+            <h3>Garden Suite</h3>
+            <p>A hotel suite with a queen bed, sofa bed, and a quieter sitting area after a day on the ridge.</p>
+            <ul class="spec-list">
+              <li>Queen bed + sofa</li>
+              <li>Breakfast</li>
+              <li>Heated shower</li>
+              <li>Wi-Fi</li>
+              <li>Pool access</li>
+            </ul>
+            <div class="room-foot">
+              <p class="rate"><span>₱4,900</span> / night</p>
+              <button class="btn btn-line select-room" type="button" data-room="garden-suite">Select Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-category="suite" data-room="superior-suite">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Hotel room with wooden headboard and warm lamps" width="1400" height="933" loading="lazy">
+            <figcaption>Superior Suite</figcaption>
+          </figure>
+          <div class="room-body">
+            <p class="room-kicker">Hotel suite · 4 guests</p>
+            <h3>Superior Suite</h3>
+            <p>A larger hotel suite with two queen beds, a sitting corner, and easy access to the garden and pool.</p>
+            <ul class="spec-list">
+              <li>Two queen beds</li>
+              <li>Breakfast</li>
+              <li>Heated shower</li>
+              <li>Wi-Fi</li>
+              <li>Pool access</li>
+            </ul>
+            <div class="room-foot">
+              <p class="rate"><span>₱5,600</span> / night</p>
+              <button class="btn btn-line select-room" type="button" data-room="superior-suite">Select Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-category="villa" data-room="garden-family">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Suite with a platform bed and lounge seating" width="1400" height="933" loading="lazy">
+            <figcaption>Garden Family Room</figcaption>
+          </figure>
+          <div class="room-body">
+            <p class="room-kicker">Family villa · 8 guests</p>
+            <h3>Garden Family Room</h3>
+            <p>Shared living space and multiple beds for a family weekend, with the pool a short walk from the door.</p>
+            <ul class="spec-list">
+              <li>Mixed queen and twin beds</li>
+              <li>Breakfast</li>
+              <li>Heated shower</li>
+              <li>Balcony</li>
+              <li>Wi-Fi</li>
+              <li>Pool access</li>
+            </ul>
+            <div class="room-foot">
+              <p class="rate"><span>₱10,200</span> / night</p>
+              <button class="btn btn-line select-room" type="button" data-room="garden-family">Select Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-category="villa" data-room="barkada-villa">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Villa living room with timber wall and lounge seating" width="1400" height="933" loading="lazy">
+            <figcaption>Barkada Villa</figcaption>
+          </figure>
+          <div class="room-body">
+            <p class="room-kicker">Group villa · 10 guests</p>
+            <h3>Barkada Villa</h3>
+            <p>A shared lounge and several sleeping rooms for friends who want the cabin quiet with hotel services nearby.</p>
+            <ul class="spec-list">
+              <li>Multiple bedrooms</li>
+              <li>Breakfast</li>
+              <li>Heated shower</li>
+              <li>Balcony</li>
+              <li>Wi-Fi</li>
+              <li>Pool access</li>
+            </ul>
+            <div class="room-foot">
+              <p class="rate"><span>₱14,600</span> / night</p>
+              <button class="btn btn-line select-room" type="button" data-room="barkada-villa">Select Room</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card" data-category="villa" data-room="ember-villa">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Contemporary villa with timber cladding at dusk" width="1400" height="933" loading="lazy">
+            <figcaption>Ember Family Villa</figcaption>
+          </figure>
+          <div class="room-body">
+            <p class="room-kicker">Group villa · 14 guests</p>
+            <h3>Ember Family Villa</h3>
+            <p>A whole-villa stay for reunions: several bedrooms, a shared lounge, and room for a long table after the ridge cools.</p>
+            <ul class="spec-list">
+              <li>Multiple bedrooms</li>
+              <li>Breakfast</li>
+              <li>Heated shower</li>
+              <li>Balcony</li>
+              <li>Wi-Fi</li>
+              <li>Pool access</li>
+            </ul>
+            <div class="room-foot">
+              <p class="rate"><span>₱18,800</span> / night</p>
+              <button class="btn btn-line select-room" type="button" data-room="ember-villa">Select Room</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="filter-empty" id="filter-empty" hidden>No rooms match this filter.</p>
+    </section>
+
+    <section class="amenities" id="amenities" aria-labelledby="amenities-title">
+      <div class="wrap amenities-grid">
+        <div class="amenities-copy">
+          <p class="eyebrow">On property</p>
+          <h2 id="amenities-title">Hotel ease, cabin quiet.</h2>
+          <p class="amenities-lede">Breakfast, pool use, Wi-Fi, air-conditioned rooms, and heated showers set the stay rhythm from arrival to checkout.</p>
+          <ol class="amenity-list">
+            <li>
+              <span>01</span>
+              <div>
+                <h3>Set breakfast</h3>
+                <p>Mornings begin with a simple plated breakfast. Extra breakfast for two can be added on the inquiry form.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <h3>Pool and garden lounge</h3>
+                <p>A swim after the drive up, then lounge chairs while the ridge air cools. Pool access is included with every room.</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <h3>Heated showers and Wi-Fi</h3>
+                <p>Each room includes a heated shower, towels, and Wi-Fi suitable for messages and light work between outings.</p>
+              </div>
+            </li>
+            <li>
+              <span>04</span>
+              <div>
+                <h3>Cabins, suites, and villas</h3>
+                <p>Choose a private cabin, a hotel suite, or a family villa. Occupancy limits are listed with each room on the booking form.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="amenities-photos">
+          <figure class="photo-tall">
+            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Garden pool with lounge chairs and cypress trees" width="1200" height="800" loading="lazy">
+            <figcaption>Pool lounge</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1493770348161-369560ae357d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Breakfast table with fruit, waffles, and coffee" width="900" height="600" loading="lazy">
+            <figcaption>Breakfast</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Open terrace dining with a distant ridge view" width="900" height="600" loading="lazy">
+            <figcaption>Ridge terrace</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery wrap" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Lookbook</p>
+          <h2 id="gallery-title">Gallery</h2>
+        </div>
+        <p class="section-note">Select a photograph to zoom. Use Escape to close and the arrow keys to move.</p>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <button class="gallery-item gallery-item--wide" type="button" data-index="0">
+          <img src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Timber cabin on a pine ridge" width="1600" height="1067" loading="lazy">
+          <span>Ridge cabin at dusk</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="1">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Mist moving through a pine forest" width="1200" height="800" loading="lazy">
+          <span>Mist in the pines</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="2">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Wooden suite with garden doors" width="1200" height="800" loading="lazy">
+          <span>Wooden suite</span>
+        </button>
+        <button class="gallery-item gallery-item--tall" type="button" data-index="3">
+          <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Pine ridge and mountain path at sunrise" width="1000" height="1500" loading="lazy">
+          <span>Cool ridge path</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="4">
+          <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Garden pool lounge" width="1200" height="800" loading="lazy">
+          <span>Pool lounge</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="5">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Bedroom with balcony doors" width="1200" height="800" loading="lazy">
+          <span>Balcony room</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="6">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Terrace dining" width="1200" height="800" loading="lazy">
+          <span>Terrace hour</span>
+        </button>
+        <button class="gallery-item gallery-item--wide" type="button" data-index="7">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Villa exterior at dusk" width="1600" height="1067" loading="lazy">
+          <span>Family villa</span>
+        </button>
+        <button class="gallery-item" type="button" data-index="8">
+          <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cabin in the woods" width="1200" height="800" loading="lazy">
+          <span>Timber cabin</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="booking" id="booking" aria-labelledby="booking-title">
+      <div class="wrap booking-grid">
+        <div class="booking-copy">
+          <p class="eyebrow">Direct booking</p>
+          <h2 id="booking-title">Ask for dates without a third-party platform fee.</h2>
+          <p>This form prepares a booking inquiry on the page and shows an estimated total. Connect it to your email service to receive requests. It does not charge a card.</p>
+          <aside class="advantage">
+            <p class="advantage-label">Direct-Booking Advantage</p>
+            <p>Inquiring here keeps the conversation with the property. There are no third-party platform fees, and the estimated total stays on the page for you to review.</p>
+          </aside>
+          <ul class="policy-mini">
+            <li>Check-in from 2:00 PM</li>
+            <li>Check-out by 12:00 NN</li>
+            <li>Add-ons below are optional extras</li>
+          </ul>
+        </div>
+
+        <div class="booking-panel">
+          <form id="booking-form" novalidate>
+            <div class="form-row">
+              <label for="room-select">Room or cabin</label>
+              <select id="room-select" name="room" required>
+                <option value="">Select a room or cabin</option>
+                <option value="pine-cabin">Pine Cabin — ₱4,800 / night</option>
+                <option value="cedar-cabin">Cedar Cabin — ₱6,400 / night</option>
+                <option value="ridge-cabin">Ridge Cabin — ₱6,900 / night</option>
+                <option value="studio-suite">Studio Suite — ₱3,900 / night</option>
+                <option value="garden-suite">Garden Suite — ₱4,900 / night</option>
+                <option value="superior-suite">Superior Suite — ₱5,600 / night</option>
+                <option value="garden-family">Garden Family Room — ₱10,200 / night</option>
+                <option value="barkada-villa">Barkada Villa — ₱14,600 / night</option>
+                <option value="ember-villa">Ember Family Villa — ₱18,800 / night</option>
+              </select>
+            </div>
+
+            <div class="form-split">
+              <div class="form-row">
+                <label for="check-in">Check-in</label>
+                <input type="date" id="check-in" name="checkIn" required>
+              </div>
+              <div class="form-row">
+                <label for="check-out">Check-out</label>
+                <input type="date" id="check-out" name="checkOut" required>
+              </div>
+            </div>
+
+            <div class="form-split">
+              <div class="form-row">
+                <label for="adults">Adults</label>
+                <input type="number" id="adults" name="adults" min="1" max="14" value="2" required>
+              </div>
+              <div class="form-row">
+                <label for="kids">Kids</label>
+                <input type="number" id="kids" name="kids" min="0" max="12" value="0" required>
+              </div>
+            </div>
+
+            <fieldset class="addons">
+              <legend>Optional add-ons</legend>
+              <label class="check">
+                <input type="checkbox" id="addon-bed" name="addonBed">
+                <span>Extra bed · ₱900 / night</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="addon-breakfast" name="addonBreakfast">
+                <span>Breakfast for two · ₱700 / night</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="addon-transfer" name="addonTransfer">
+                <span>[Airport] / city transfer · ₱2,200, one way</span>
+              </label>
+            </fieldset>
+
+            <div class="form-split">
+              <div class="form-row">
+                <label for="guest-name">Guest name</label>
+                <input type="text" id="guest-name" name="guestName" autocomplete="name" required>
+              </div>
+              <div class="form-row">
+                <label for="contact">Mobile or email</label>
+                <input type="text" id="contact" name="contact" autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="requests">Special requests <span>(optional)</span></label>
+              <textarea id="requests" name="requests" rows="3" placeholder="Late arrival, extra pillows, pet notes…"></textarea>
+            </div>
+
+            <div class="estimate" id="estimate" aria-live="polite">
+              <div>
+                <p class="estimate-label">Nights</p>
+                <p class="estimate-value" id="nights-value">—</p>
+              </div>
+              <div>
+                <p class="estimate-label">Estimated total</p>
+                <p class="estimate-value" id="total-value">Select dates and a room</p>
+              </div>
+            </div>
+            <p class="estimate-note">The estimate uses the nightly rates on this page. The host confirms availability after you send the inquiry.</p>
+
+            <p class="form-error" id="form-error" hidden></p>
+            <button class="btn btn-solid btn-block" type="submit">Send booking inquiry</button>
+          </form>
+
+          <div class="confirm-card" id="confirm-card" hidden>
+            <p class="eyebrow">Inquiry received</p>
+            <h3>Booking inquiry summary</h3>
+            <p>Thank you. Your booking inquiry is recorded below. The host will follow up with availability.</p>
+            <dl id="confirm-details"></dl>
+            <button class="btn btn-line" type="button" id="reset-form">Start another inquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide wrap" id="guide" aria-labelledby="guide-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Find the ridge</p>
+          <h2 id="guide-title">Area Guide</h2>
+        </div>
+        <p class="section-note">Along [Main Road], [Town], [Region].</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-copy">
+          <h3>Driving from [City]</h3>
+          <ol class="route-list">
+            <li>Take the highway south toward [City], then the ridge road up to [Town]. Weekend traffic thickens near the town rotunda.</li>
+            <li>A connecting expressway can shorten the approach on weekdays. Follow signs toward [Town] once you leave the highway.</li>
+            <li>From towns farther west, the inland highway through the ridge towns is the usual climb. Allow extra time on holidays.</li>
+            <li>The property sits along [Main Road] in [Town]. Confirm the exact pin with the host after you send an inquiry.</li>
+          </ol>
+          <p class="travel-note"><strong>Travel time.</strong> Allow about 1½ hours in light traffic and up to 2½ hours on Friday evenings. The last stretch is a cool climb; jackets are useful after dusk.</p>
+
+          <div class="policy-box">
+            <h3>Check-in &amp; check-out</h3>
+            <p>Check-in is from 2:00 PM and check-out is by 12:00 NN. Early arrival or late departure can be confirmed by the property on a live booking.</p>
+          </div>
+
+          <div class="spots">
+            <h3>Nearby ridge spots</h3>
+            <ul>
+              <li><strong>Ridge lawns</strong> — picnic lawns and open grass a short drive from the resort.</li>
+              <li><strong>View deck</strong> — family lookout and a wide ridge view on clear days.</li>
+              <li><strong>Town market</strong> — produce, coffee, and local snacks before the drive home.</li>
+              <li><strong>Forest trail</strong> — a shaded walk through the pines above [Town].</li>
+              <li><strong>Ridge market</strong> — a compact stop for local snacks along [Main Road].</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq" id="faq">
+          <h3>Questions guests usually ask</h3>
+
+          <div class="faq-item">
+            <h4>
+              <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">Where is the resort?</button>
+            </h4>
+            <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1" hidden>
+              <p>Pine &amp; Ember sits along [Main Road], [Town], [Region]. Use the Area Guide for driving notes, or contact the host at [Phone] or hello@example.com for a pin.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h4>
+              <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">Is breakfast included?</button>
+            </h4>
+            <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>Rooms on this catalog include breakfast. The optional Breakfast for Two add-on is an extra plated breakfast for the estimate.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h4>
+              <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">What time is check-in?</button>
+            </h4>
+            <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>Check-in is from 2:00 PM and check-out is by 12:00 NN. Note a late arrival in Special Requests so the host can hold the room.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h4>
+              <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">Can children join the stay?</button>
+            </h4>
+            <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>The inquiry form counts adults and kids separately. Occupancy limits are listed with each room. Confirm current house rules with the host if you are traveling with young children.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h4>
+              <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">Are pets allowed?</button>
+            </h4>
+            <div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5" hidden>
+              <p>Note any pet plans in Special Requests. The host will confirm whether pets can join the stay and whether a pet fee applies.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h4>
+              <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-btn-6">How do I reach the resort?</button>
+            </h4>
+            <div class="faq-panel" id="faq-6" role="region" aria-labelledby="faq-btn-6" hidden>
+              <p>Use the booking form on this page, or contact Pine &amp; Ember at [Phone] or hello@example.com. The address is [Street Address, City]. An [Airport] / city transfer can be added on the inquiry form.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="brand-name footer-brand">Pine &amp; Ember</p>
+        <p>[Street Address, City]</p>
+        <p>[Town], [Region]</p>
+        <p>[Phone]</p>
+      </div>
+      <div>
+        <p class="footer-label">Visit</p>
+        <a href="#rooms">Rooms &amp; Cabins</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#booking">Direct Booking</a>
+        <a href="#guide">Area Guide</a>
+      </div>
+      <div>
+        <p class="footer-label">Contact</p>
+        <a href="https://www.facebook.com/[yourpage]" rel="noopener noreferrer" target="_blank">facebook.com/[yourpage]</a>
+        <p>hello@example.com</p>
+      </div>
+    </div>
+    <div class="wrap footer-legal">
+      <p>© [Year] [Business Name] · hello@example.com</p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Gallery photograph">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Close gallery">Close</button>
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photograph">Prev</button>
+      <figure>
+        <img id="lightbox-image" src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&amp;fit=crop&amp;w=2000&amp;q=80" alt="Timber cabin on a pine ridge">
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photograph">Next</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
