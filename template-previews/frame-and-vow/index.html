@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame &amp; Vow — Wedding &amp; Portrait Photography Studio</title>
+  <meta name="description" content="Frame &amp; Vow is a one-page website for wedding and portrait photography studios, with a filterable portfolio, same-day-edit films, packages, and a date-inquiry form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231F1D1B'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23A9824D'%3EFV%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Frame &amp; Vow home">
+        <span class="brand-mark" aria-hidden="true">FV</span>
+        <span class="brand-text">
+          <span class="brand-name">Frame &amp; Vow</span>
+          <span class="brand-meta">[City] · Wedding Photography &amp; Film</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#films">Films</a>
+        <a href="#packages">Packages</a>
+        <a href="#process">Process</a>
+        <a href="#inquire">Check Date</a>
+      </nav>
+
+      <a class="btn btn-solid btn-sm header-cta" href="#inquire">Check Wedding Date</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="drawer-head">
+      <p>Menu</p>
+      <button class="drawer-close" type="button" aria-label="Close menu">Close</button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#films">Films</a>
+      <a href="#packages">Packages</a>
+      <a href="#process">Process</a>
+      <a href="#inquire">Check Date</a>
+    </nav>
+    <p class="drawer-note">[City] · [Region] · [Destination]</p>
+  </aside>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">[City] · Fine-art wedding studio</p>
+        <h1 id="hero-title">Candid wedding photographs and cinematic same-day-edit films, kept with a quiet editorial eye.</h1>
+        <p class="hero-lead">Frame &amp; Vow is a wedding photography and film studio in [City], covering [Region], nearby provinces, and destination venues. Browse the portfolio, compare packages, and check a wedding date in one place.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#inquire">Check Wedding Date</a>
+          <a class="btn btn-ghost" href="#portfolio">View Portfolio</a>
+        </div>
+        <dl class="hero-facts">
+          <div>
+            <dt>Coverage</dt>
+            <dd>Photo, film, and same-day edits</dd>
+          </div>
+          <div>
+            <dt>Home studio</dt>
+            <dd>[City], [Region]</dd>
+          </div>
+          <div>
+            <dt>Travel</dt>
+            <dd>[Region], nearby provinces, and destination</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-media">
+        <figure class="hero-primary">
+          <img
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"
+            alt="Sunlit wedding portrait of a couple holding a bouquet"
+            width="1600"
+            height="1067"
+            fetchpriority="high"
+          >
+          <figcaption>Sunlit portrait after the ceremony.</figcaption>
+        </figure>
+        <figure class="hero-secondary">
+          <img
+            src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            alt="Golden-hour wedding couple portrait beside a lake"
+            width="900"
+            height="1200"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <section class="intro-strip" aria-label="Studio notes">
+      <article>
+        <p class="kicker">01</p>
+        <h2>Documentary first</h2>
+        <p>The day is followed as it unfolds: vows, family glances, the walk back down the aisle, and the unposed rooms in between.</p>
+      </article>
+      <article>
+        <p class="kicker">02</p>
+        <h2>Editorial portraits</h2>
+        <p>A short, guided portrait window is planned around light and venue, so the couple still has time to be present with guests.</p>
+      </article>
+      <article>
+        <p class="kicker">03</p>
+        <h2>Film as a companion</h2>
+        <p>Same-day-edit films are cut as a quiet companion to the gallery — ceremony sound, first look, and the reception in motion.</p>
+      </article>
+    </section>
+
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="section-head">
+        <p class="eyebrow">Portfolio</p>
+        <h2 id="portfolio-title">An editorial gallery of wedding stills.</h2>
+        <p class="section-lead">Filter by coverage type, then open any frame in the gallery lightbox.</p>
+      </div>
+
+      <div class="filter-row" role="tablist" aria-label="Portfolio categories">
+        <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="weddings">Weddings</button>
+        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="prenup">Prenup / Engagement</button>
+        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="films">Same-Day Edit Films</button>
+        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="intimate">Intimate &amp; Destination</button>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <button class="gallery-item" type="button" data-category="weddings" data-index="0">
+          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Wedding recessional kiss with flower petals" width="1200" height="1600">
+          <span>Wedding · Recessional light</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="weddings" data-index="1">
+          <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Close-up of wedding rings and a peach rose bouquet" width="1200" height="800">
+          <span>Wedding · Rings and bouquet</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="prenup" data-index="2">
+          <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Engagement portrait of a couple by a lake at golden hour" width="1200" height="1600">
+          <span>Prenup · Lakeside hour</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="films" data-index="3">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Film clapperboard held on a dry lake bed" width="1200" height="800">
+          <span>Film · Same-day edit slate</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="intimate" data-index="4">
+          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Destination wedding couple standing on a pebble beach" width="1200" height="1600">
+          <span>Destination · Shoreline vows</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="weddings" data-index="5">
+          <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Sunlit wedding aisle with floral stands and wooden chairs" width="1200" height="800">
+          <span>Wedding · Ceremony aisle</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="prenup" data-index="6">
+          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Close-up of a couple holding hands after the ceremony" width="1200" height="800">
+          <span>Prenup · Held hands</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="films" data-index="7">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Vintage film projector casting a beam of light" width="1200" height="800">
+          <span>Film · Projection still</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="intimate" data-index="8">
+          <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Intimate wedding couple walking across a hillside" width="1200" height="800">
+          <span>Intimate · Hillside walk</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="weddings" data-index="9">
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Outdoor wedding reception table with wildflower centerpieces" width="1200" height="800">
+          <span>Wedding · Reception table</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="prenup" data-index="10">
+          <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Wedding couple walking beneath palm trees" width="1200" height="1600">
+          <span>Prenup · Palm walk</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="films" data-index="11">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cinema camera body and prime lenses on a dark table" width="1200" height="1600">
+          <span>Film · Camera kit</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="intimate" data-index="12">
+          <img src="https://images.unsplash.com/photo-1460978812857-470ed1c77af0?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Black and white wedding couple under a veil on the shore" width="1200" height="800">
+          <span>Destination · Veil and tide</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="weddings" data-index="13">
+          <img src="https://images.unsplash.com/photo-1583939411023-14783179e581?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Wedding couple walking back down the aisle among guests" width="1200" height="800">
+          <span>Wedding · Aisle return</span>
+        </button>
+        <button class="gallery-item" type="button" data-category="intimate" data-index="14">
+          <img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Close-up of wedding rings resting on a bouquet" width="1200" height="800">
+          <span>Intimate · Ring detail</span>
+        </button>
+      </div>
+      <p class="gallery-note">Wedding, prenup, film, and destination stills from the studio gallery.</p>
+    </section>
+
+    <section class="films" id="films" aria-labelledby="films-title">
+      <div class="section-head">
+        <p class="eyebrow">Same-day edit films</p>
+        <h2 id="films-title">Film-reel previews, cut for the reception room.</h2>
+        <p class="section-lead">Open a same-day-edit card to view the matching still in the gallery lightbox.</p>
+      </div>
+
+      <div class="film-grid">
+        <article class="film-card">
+          <button class="film-open" type="button" data-gallery-index="3">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Film slate still for a same-day-edit preview" width="1400" height="933">
+            <span class="film-play" aria-hidden="true"></span>
+          </button>
+          <div class="film-copy">
+            <p class="kicker">SDE 01</p>
+            <h3>Ceremony light</h3>
+            <p>A four-minute same-day edit built around vows, the aisle walk, and the first look — ready to play before the reception program ends.</p>
+          </div>
+        </article>
+        <article class="film-card">
+          <button class="film-open" type="button" data-gallery-index="7">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Projector still for a wedding film preview" width="1400" height="933">
+            <span class="film-play" aria-hidden="true"></span>
+          </button>
+          <div class="film-copy">
+            <p class="kicker">SDE 02</p>
+            <h3>Reception reel</h3>
+            <p>Speeches, first dance, and the room after dark. Runtime and delivery notes are listed with the Full-Day package.</p>
+          </div>
+        </article>
+        <article class="film-card">
+          <button class="film-open" type="button" data-gallery-index="11">
+            <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Vintage film camera and printed photographs" width="1400" height="933">
+            <span class="film-play" aria-hidden="true"></span>
+          </button>
+          <div class="film-copy">
+            <p class="kicker">SDE 03</p>
+            <h3>Destination chapter</h3>
+            <p>A slower film chapter for [Region] ridges or a shoreline venue, with room for landscape, weather, and the quiet hour after portraits.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="packages" id="packages" aria-labelledby="packages-title">
+      <div class="section-head">
+        <p class="eyebrow">Wedding photo and film packages</p>
+        <h2 id="packages-title">Coverage, crew, and studio rates.</h2>
+        <p class="section-lead">Rates are listed in PHP. Select a package to start a date inquiry and review the estimate.</p>
+      </div>
+
+      <div class="package-grid">
+        <article class="package-card">
+          <p class="package-label">Wedding package</p>
+          <h3>Intimate Elopement</h3>
+          <p class="package-rate"><span>₱68,000</span> studio rate (PHP)</p>
+          <ul>
+            <li>Crew of 2 · photographer and assistant</li>
+            <li>4 hours of coverage</li>
+            <li>Online gallery of edited photographs</li>
+            <li>Best for civil rites, garden vows, or a small guest list</li>
+          </ul>
+          <button class="btn btn-ghost select-package" type="button" data-package="Intimate Elopement">Select Package</button>
+        </article>
+
+        <article class="package-card is-featured">
+          <p class="package-label">Most requested</p>
+          <h3>Signature Photo + Film</h3>
+          <p class="package-rate"><span>₱135,000</span> studio rate (PHP)</p>
+          <ul>
+            <li>Crew of 4 · photo and film</li>
+            <li>10 hours of coverage</li>
+            <li>Online gallery and same-day-edit film</li>
+            <li>Fine-art album consultation</li>
+          </ul>
+          <button class="btn btn-solid select-package" type="button" data-package="Signature Photo + Film">Select Package</button>
+        </article>
+
+        <article class="package-card">
+          <p class="package-label">Wedding package</p>
+          <h3>Full-Day Documentary + SDE</h3>
+          <p class="package-rate"><span>₱185,000</span> studio rate (PHP)</p>
+          <ul>
+            <li>Crew of 5 · lead photo, second photo, film team</li>
+            <li>12 hours of coverage</li>
+            <li>Online gallery, same-day-edit film, and highlight film</li>
+            <li>Fine-art linen album included</li>
+          </ul>
+          <button class="btn btn-ghost select-package" type="button" data-package="Full-Day Documentary + SDE">Select Package</button>
+        </article>
+
+        <article class="package-card">
+          <p class="package-label">Portrait package</p>
+          <h3>Prenup &amp; Engagement Session</h3>
+          <p class="package-rate"><span>₱28,000</span> studio rate (PHP)</p>
+          <ul>
+            <li>Crew of 2 · photographer and assistant</li>
+            <li>3 hours of coverage</li>
+            <li>Online gallery of edited photographs</li>
+            <li>Moodboard conversation before the session</li>
+          </ul>
+          <button class="btn btn-ghost select-package" type="button" data-package="Prenup &amp; Engagement Session">Select Package</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="section-head">
+        <p class="eyebrow">Our storytelling process</p>
+        <h2 id="process-title">Four quiet steps from first note to delivered gallery.</h2>
+      </div>
+      <ol class="process-list">
+        <li>
+          <p class="kicker">01</p>
+          <h3>Date Inquiry &amp; Discovery</h3>
+          <p>Share the wedding date, venues, and the kind of coverage you want. The inquiry form prepares an on-page summary so the studio can follow up.</p>
+        </li>
+        <li>
+          <p class="kicker">02</p>
+          <h3>Prenup &amp; Moodboard</h3>
+          <p>If a prenup is part of the plan, the session becomes a first look at posing, light, and how you prefer to be photographed before the wedding week.</p>
+        </li>
+        <li>
+          <p class="kicker">03</p>
+          <h3>Wedding Day Coverage</h3>
+          <p>The crew follows the timeline: preparation, ceremony, portraits, and reception. Film coverage is planned so the same-day edit can be assembled before the program ends.</p>
+        </li>
+        <li>
+          <p class="kicker">04</p>
+          <h3>Curated Gallery &amp; Film Delivery</h3>
+          <p>Edited photographs arrive in an online gallery. Same-day-edit films and albums follow the delivery notes listed with each package.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="approach" id="approach" aria-labelledby="approach-title">
+      <div class="approach-media">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Outdoor wedding reception table with wildflower centerpieces" width="1400" height="1867">
+      </div>
+      <div class="approach-copy">
+        <p class="eyebrow">Our editorial approach / client experience</p>
+        <h2 id="approach-title">A calm crew, a clear plan, and photographs that still feel like the day.</h2>
+        <p>The notes below describe how Frame &amp; Vow works with couples considering photo and film coverage.</p>
+        <div class="approach-grid">
+          <article>
+            <h3>Listen, then direct</h3>
+            <p>Posing is guided when it helps, and left alone when the room is already telling the story. Couples are briefed on timing so portraits do not consume the reception.</p>
+          </article>
+          <article>
+            <h3>One visual language</h3>
+            <p>Photographs and films are planned together: warm light, honest color, and frames that can sit in an album without looking like a template sequence.</p>
+          </article>
+          <article>
+            <h3>Travel with notice</h3>
+            <p>[City] is the home circuit. [Region], nearby provinces, and destination weddings are covered with travel discussed at inquiry.</p>
+          </article>
+          <article>
+            <h3>Delivery you can follow</h3>
+            <p>Same-day-edit film on the wedding night for qualifying packages, online gallery in the weeks after, and album design after the gallery is approved.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="inquire" id="inquire" aria-labelledby="inquire-title">
+      <div class="section-head">
+        <p class="eyebrow">Wedding-date availability</p>
+        <h2 id="inquire-title">Check a date and review the estimated investment.</h2>
+        <p class="section-lead">Share a package, date, venue, and contact details. The form shows an on-page confirmation and a running PHP estimate.</p>
+      </div>
+
+      <div class="inquire-layout">
+        <form class="inquiry-form" id="inquiry-form" novalidate>
+          <div class="field">
+            <label for="package-select">Coverage package</label>
+            <select id="package-select" name="package" required>
+              <option value="">Select a package</option>
+              <option value="Intimate Elopement">Intimate Elopement</option>
+              <option value="Signature Photo + Film">Signature Photo + Film</option>
+              <option value="Full-Day Documentary + SDE">Full-Day Documentary + SDE</option>
+              <option value="Prenup &amp; Engagement Session">Prenup &amp; Engagement Session</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="wedding-date">Wedding date</label>
+            <input id="wedding-date" name="wedding-date" type="date" required>
+            <p class="field-hint">Please choose a future date. Past dates and today cannot be submitted.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Ceremony and reception venue / city</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="venue" value="[City]" checked> [City]</label>
+              <label class="choice"><input type="radio" name="venue" value="[Region]"> [Region]</label>
+              <label class="choice"><input type="radio" name="venue" value="Destination"> Destination</label>
+            </div>
+            <label class="sr-only" for="venue-detail">Venue name or city detail</label>
+            <input id="venue-detail" name="venue-detail" type="text" placeholder="Venue name or city, e.g. garden chapel" required>
+          </fieldset>
+
+          <div class="field-pair">
+            <div class="field">
+              <label for="couple-names">Couple’s names</label>
+              <input id="couple-names" name="couple-names" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="couple-email">Email</label>
+              <input id="couple-email" name="couple-email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="couple-mobile">Mobile</label>
+            <input id="couple-mobile" name="couple-mobile" type="tel" autocomplete="tel" required>
+          </div>
+
+          <fieldset class="field">
+            <legend>Optional add-ons <span class="addon-note">PHP rates</span></legend>
+            <label class="choice"><input type="checkbox" name="addon" value="Prenup Session" data-rate="22000"> Prenup Session · ₱22,000</label>
+            <label class="choice"><input type="checkbox" name="addon" value="Drone Aerials" data-rate="12000"> Drone Aerials · ₱12,000</label>
+            <label class="choice"><input type="checkbox" name="addon" value="Raw Footage Drive" data-rate="8000"> Raw Footage Drive · ₱8,000</label>
+            <label class="choice"><input type="checkbox" name="addon" value="Fine-Art Linen Album" data-rate="18000"> Fine-Art Linen Album · ₱18,000</label>
+          </fieldset>
+
+          <div class="field">
+            <label for="love-story">Love story / notes</label>
+            <textarea id="love-story" name="love-story" rows="4" placeholder="How you met, ceremony style, film preferences, or anything the crew should know."></textarea>
+          </div>
+
+          <p class="form-error" id="form-error" hidden></p>
+          <button class="btn btn-solid" type="submit">Review date inquiry</button>
+        </form>
+
+        <aside class="estimate-card" aria-live="polite">
+          <p class="eyebrow">Package estimate</p>
+          <h3>Estimated investment</h3>
+          <p class="estimate-value" id="estimate-value">₱0</p>
+          <p class="estimate-note" id="estimate-note">Select a package to see a PHP total.</p>
+          <dl class="estimate-breakdown" id="estimate-breakdown"></dl>
+          <p class="estimate-disclaimer">Studio rates in PHP. Travel lines for [Region] and destination coverage are added when those venues are selected.</p>
+        </aside>
+      </div>
+
+      <div class="confirm-panel" id="confirm-panel" hidden>
+        <p class="eyebrow">Inquiry received</p>
+        <h3>Your date inquiry is ready to review.</h3>
+        <p class="confirm-note">Thank you. Your date inquiry is recorded below. Frame &amp; Vow will follow up at [Phone] or hello@example.com to confirm availability.</p>
+        <dl class="confirm-summary" id="confirm-summary"></dl>
+        <button class="btn btn-ghost" type="button" id="reset-inquiry">Make another inquiry</button>
+      </div>
+    </section>
+
+    <section class="studio" id="studio" aria-labelledby="studio-title">
+      <div class="section-head">
+        <p class="eyebrow">[City] studio</p>
+        <h2 id="studio-title">Consultations in [City], coverage across [Country].</h2>
+      </div>
+
+      <div class="studio-grid">
+        <article class="studio-card">
+          <h3>Studio consultations</h3>
+          <p>Frame &amp; Vow is based in [City], [Region]. Discovery conversations take place at [Street Address, City], by appointment, before a wedding date is held.</p>
+          <p>Reach the studio at [Phone] or hello@example.com to confirm consultation hours.</p>
+        </article>
+        <article class="studio-card">
+          <h3>Travel coverage</h3>
+          <p>Coverage includes [City] churches and hotels, [Region] garden and ridge venues, nearby provinces, and destination weddings in [Country].</p>
+          <p>Travel, crew lodging, and call times are confirmed after the inquiry. Package and travel figures on this page update in the estimate card.</p>
+        </article>
+        <article class="studio-card studio-photo">
+          <img src="https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Wedding reception table with candlelight and glassware" width="1200" height="1600">
+          <p>Candlelit reception table after the program.</p>
+        </article>
+      </div>
+
+      <div class="faq" id="faq">
+        <h3>Studio questions</h3>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h4>
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">How do I check a wedding date?</button>
+            </h4>
+            <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1" hidden>
+              <p>Use the inquiry form on this page to outline a package, date, venue, and contact details. The form shows an on-page confirmation. Frame &amp; Vow will follow up at [Phone] or hello@example.com to confirm availability.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h4>
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">How do we confirm a package and rate?</button>
+            </h4>
+            <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>Select a package on this page or in the inquiry form to see the PHP estimate, including travel and add-ons. Frame &amp; Vow will follow up to confirm crew, deliverables, and the quotation before a date is held.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h4>
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">Do you cover [Region] and destination weddings?</button>
+            </h4>
+            <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>Yes. Travel coverage includes [City], [Region], nearby provinces, and destination venues in [Country]. Travel arrangements are confirmed with the studio after the inquiry.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h4>
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">What is a same-day-edit film?</button>
+            </h4>
+            <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>A same-day-edit film is a short wedding film assembled during the reception so it can be shown that evening. Packages that include an SDE list it among the deliverables. Open a film card to view the matching still in the gallery.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h4>
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">When is the online gallery delivered?</button>
+            </h4>
+            <div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5" hidden>
+              <p>Edited photographs arrive in an online gallery in the weeks after the wedding. Same-day-edit films are shown on the wedding night for qualifying packages, and album design begins after the gallery is approved.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Frame &amp; Vow</p>
+        <p>[City] · Wedding Photography &amp; Film</p>
+        <p>[City] · [Region] · [Destination]</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#films">Films</a>
+        <a href="#packages">Packages</a>
+        <a href="#process">Process</a>
+        <a href="#inquire">Check Date</a>
+      </nav>
+    </div>
+    <p class="footer-disclaimer">© [Year] [Business Name] · [Phone] · hello@example.com</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close gallery">Close</button>
+      <button class="lightbox-nav prev" type="button" id="lightbox-prev" aria-label="Previous image">Prev</button>
+      <figure>
+        <img id="lightbox-image" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Wedding recessional kiss with flower petals">
+        <figcaption id="lightbox-caption">Wedding · Recessional light</figcaption>
+      </figure>
+      <button class="lightbox-nav next" type="button" id="lightbox-next" aria-label="Next image">Next</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+Commercial Template License
+
+This license applies to the HTML, CSS, JavaScript, and documentation files
+included with this website template.
+
+1. Single-Site License
+You may use this template on one (1) personal or commercial website, for your
+own business or for one client. You may modify the files freely for that site.
+
+2. Agency / Extended License
+You may use this template on unlimited personal websites and unlimited client
+websites. You may modify the files freely for those sites.
+
+3. Restrictions
+You may not resell, redistribute, sub-license, share, or publish the template
+source files. You may not offer the source files as a competing template,
+theme, or starter kit, whether free or paid. You may not include the source
+files in another product for redistribution.
+
+4. End product
+The finished website you build with this template may be delivered to a client
+or published for your own business. The restriction above applies to the
+template source files, not to the live website that visitors see.
+
+5. Photography
+Placeholder photographs are loaded from Unsplash and remain subject to the
+Unsplash License (https://unsplash.com/license). Replace them with your own
+images for production use when you prefer.
+
+6. No warranty
+The template is provided as-is, without warranty of any kind. You are
+responsible for the content, legal notices, and booking flow on the live site.
+
+Questions about licensing should be directed to the seller of this template.
