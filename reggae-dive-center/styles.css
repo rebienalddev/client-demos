@@ -178,7 +178,8 @@ input, select, textarea { width: 100%; min-height: 44px; border: 1px solid #444;
   .side-nav nav, .side-cta { display: none; }
   .nav-toggle { display: block; }
   .brand small { display: block; }
-  .page { margin-left: 0; padding-top: 72px; }
+  .page { margin-left: 0; padding-top: 124px; }
+  .concept-bar { font-size: 0.72rem; padding: 8px 12px; }
   .hero, .estimator, .package-grid, .safety-grid, .gallery-grid, .booking-layout, .pair, .steps {
     grid-template-columns: 1fr;
   }

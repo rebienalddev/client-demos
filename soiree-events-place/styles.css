@@ -104,6 +104,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0 0 14px; }
   display: grid;
   align-items: end;
   overflow: hidden;
+  padding-top: 96px;
 }
 .hero-photo {
   position: absolute; inset: 0;
@@ -137,7 +138,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0 0 14px; }
 }
 .hero h1 {
   margin: 0 0 16px;
-  font-size: clamp(3.2rem, 7.4vw, 6.4rem);
+  font-size: clamp(2.8rem, 5.8vw, 5.1rem);
   letter-spacing: 0.02em;
 }
 .hero-lede { max-width: 38rem; color: #efe4d0; margin: 0 0 22px; }
@@ -276,9 +277,15 @@ input, select, textarea {
   }
   .gallery-item.tall { grid-row: auto; }
   .gallery-item.tall img, .gallery-item img { height: 240px; min-height: 0; }
-  .hero-copy { padding: 0 20px 64px; }
+  .site-header {
+    position: sticky;
+    top: 0;
+    background: rgba(11, 10, 9, 0.94);
+    padding: 12px 16px;
+  }
+  .hero { min-height: calc(100vh - 120px); padding-top: 24px; }
+  .hero-copy { padding: 24px 20px 64px; }
   .hero h1 { font-size: clamp(2.6rem, 12vw, 4.2rem); }
-  .site-header { padding: 14px 16px; }
   .hero-caption { left: 20px; right: auto; }
 }
 

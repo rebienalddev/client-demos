@@ -131,8 +131,11 @@ input, select, textarea { width: 100%; min-height: 44px; border: 1px solid #3a41
 @media (max-width: 980px) {
   .nav-desktop, .header-cta { display: none; }
   .hero, .calc-board, .package-grid, .gallery-grid, .pair { grid-template-columns: 1fr; }
-  .hero-cut { clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%); }
-  .hero-cut img { min-height: 280px; height: 42vh; }
+  .hero { min-height: auto; display: flex; flex-direction: column-reverse; }
+  .hero-copy { padding: 20px 20px 12px; }
+  .hero h1 { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+  .hero-cut { clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%); }
+  .hero-cut img { min-height: 260px; height: 42vh; }
   .dock {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
