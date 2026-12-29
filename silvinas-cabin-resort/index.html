@@ -18,28 +18,27 @@
     <p>Concept preview · Direct-booking study for Silvina's Cabin Resort &amp; Hotel in Tagaytay City. Sample rooms, rates, availability, and photography are illustrative.</p>
   </div>
 
-  <header class="site-header" id="top">
+  <header class="site-header is-overlay" id="top">
     <div class="header-inner">
+      <nav class="nav-desktop nav-left" aria-label="Primary left">
+        <a href="#rooms">Rooms</a>
+        <a href="#availability">Availability</a>
+        <a href="#amenities">Amenities</a>
+      </nav>
       <a class="brand" href="#top" aria-label="Silvina's Cabin Resort and Hotel home">
         <span class="brand-mark" aria-hidden="true">S</span>
         <span>
           <strong>Silvina's</strong>
-          <small>Cabin Resort &amp; Hotel · Tagaytay</small>
+          <small>Cabin Resort &amp; Hotel</small>
         </span>
       </a>
-      <nav class="nav-desktop" aria-label="Primary">
-        <a href="#rooms">Rooms &amp; Cabins</a>
-        <a href="#availability">Availability</a>
-        <a href="#amenities">Amenities</a>
+      <nav class="nav-desktop nav-right" aria-label="Primary right">
         <a href="#booking">Direct Booking</a>
         <a href="#guide">Tagaytay Guide</a>
       </nav>
-      <div class="header-actions">
-        <a class="btn btn-solid btn-sm" href="#booking">Book Direct</a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
-          <span></span><span></span>
-        </button>
-      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
 
@@ -61,38 +60,38 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
+      <img
+        class="hero-photo"
+        src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&amp;fit=crop&amp;w=1600&amp;q=70"
+        alt="Illustrative concept photograph of a timber cabin on a pine ridge at dusk"
+        width="1600"
+        height="1067"
+        fetchpriority="high">
+      <div class="hero-shade"></div>
       <div class="hero-copy">
         <p class="eyebrow">Cool ridge · Tagaytay City, Cavite</p>
         <h1 id="hero-title">Timber cabins and hotel comfort above the Tagaytay ridge.</h1>
         <p class="hero-lede">Silvina's Cabin Resort &amp; Hotel sits along Tagaytay–Sta. Rosa Road, where cool breezes, private timber cabins, and hotel suites make a quiet staycation from Manila. This page is a direct-booking concept preview.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-solid" href="#booking">Book Direct</a>
-          <a class="btn btn-line" href="#rooms">View Rooms &amp; Cabins</a>
-        </div>
-        <dl class="hero-meta">
-          <div>
-            <dt>Climate</dt>
-            <dd>Cool Tagaytay ridge air, often in the low twenties after dusk</dd>
-          </div>
-          <div>
-            <dt>Stay</dt>
-            <dd>Illustrative check-in 2:00 PM · check-out 12:00 NN</dd>
-          </div>
-          <div>
-            <dt>From Manila</dt>
-            <dd>About 1½–2½ hours via SLEX / CALAX or Aguinaldo Highway</dd>
-          </div>
-        </dl>
       </div>
-      <figure class="hero-visual">
-        <img
-          src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&amp;fit=crop&amp;w=1600&amp;q=70"
-          alt="Illustrative concept photograph of a timber cabin on a pine ridge at dusk"
-          width="1600"
-          height="1067"
-          fetchpriority="high">
-        <figcaption>Placeholder photography · ridge cabin mood, illustrative only.</figcaption>
-      </figure>
+      <form class="hero-book" id="hero-book">
+        <label>Check-in <input type="date" id="hero-check-in"></label>
+        <label>Guests <input type="number" id="hero-guests" min="1" max="14" value="2"></label>
+        <label>Cabin
+          <select id="hero-cabin">
+            <option value="pine-cabin">Pine Cabin</option>
+            <option value="cedar-cabin">Cedar Cabin</option>
+            <option value="ridge-cabin">Ridge Cabin</option>
+            <option value="studio-suite">Studio Suite</option>
+            <option value="garden-suite">Garden Suite</option>
+            <option value="superior-suite">Superior Suite</option>
+            <option value="garden-family">Garden Family Room</option>
+            <option value="barkada-villa">Barkada Villa</option>
+            <option value="silvina-villa">Silvina Family Villa</option>
+          </select>
+        </label>
+        <button class="btn btn-solid" type="submit">Check sample stay</button>
+      </form>
+      <p class="hero-caption">Placeholder photography · ridge cabin mood, illustrative only.</p>
     </section>
 
     <section class="intro wrap">

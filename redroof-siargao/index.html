@@ -7,9 +7,7 @@
   <meta name="description" content="Concept preview of a direct-booking site for Redroof Resort Siargao in General Luna. Sample villas, seasonal rates, and placeholder photography are illustrative.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Outfit:wght@400;700&amp;display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Outfit:wght@400;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Outfit:wght@400;700&amp;display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Outfit:wght@400;700&amp;display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&amp;fit=crop&amp;w=800&amp;q=70" imagesrcset="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%2312202A' width='64' height='64'/%3E%3Cpath d='M8 30 L32 12 L56 30' fill='none' stroke='%23E85D4C' stroke-width='4'/%3E%3Crect x='18' y='30' width='28' height='20' fill='%23F3E6D0'/%3E%3C/svg%3E">
@@ -22,25 +20,15 @@
 
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="Redroof Resort Siargao home">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="26" height="26" focusable="false">
-          <path d="M4 16 L16 6 L28 16" fill="none" stroke="currentColor" stroke-width="1.7"/>
-          <path d="M8 16 V26 H24 V16" fill="none" stroke="currentColor" stroke-width="1.7"/>
-        </svg>
-      </span>
-      <span>
-        <strong>Redroof</strong>
-        <small>Siargao · General Luna</small>
-      </span>
+      <strong>REDROOF</strong>
     </a>
-    <nav class="nav-desktop" aria-label="Primary">
+    <nav class="nav-pills" aria-label="Primary">
       <a href="#surf">Surf desk</a>
-      <a href="#villas">Villas &amp; Rates</a>
+      <a href="#villas">Villas</a>
       <a href="#gallery">Gallery</a>
       <a href="#guide">Guide</a>
-      <a href="#book">Book Direct</a>
+      <a class="pill-cta" href="#book">Book Direct</a>
     </nav>
-    <a class="btn btn-solid btn-sm header-cta" href="#book">Book Direct</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu"><span></span><span></span></button>
   </header>
 
@@ -63,32 +51,17 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-photo" src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&amp;fit=crop&amp;w=800&amp;q=70" srcset="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w, https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="100vw" alt="Illustrative surfer inside a turquoise barrel wave" width="1600" height="1067" fetchpriority="high">
-      <div class="hero-shade"></div>
-      <div class="hero-copy">
-        <p class="eyebrow">General Luna · Siargao island stay</p>
-        <h1 id="hero-title">Island villas.<br>Palm pools.<br>Unhurried surf days.</h1>
-        <p class="hero-lede">Redroof Resort Siargao is a laid-back General Luna stay for couples, families, and barkadas — air-conditioned rooms, a shared pool, and easy days between Tourism Road, Cloud 9, and the island-hopping boats.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-solid" href="#book">Book Direct</a>
-          <a class="btn btn-ghost" href="#villas">Explore Villas</a>
-        </div>
-        <p class="hero-note">Hours, transfer times, and villa names on this page are illustrative for the concept preview.</p>
+      <p class="eyebrow">General Luna · Siargao island stay</p>
+      <h1 id="hero-title">ISLAND VILLAS PALM POOLS UNHURRIED SURF DAYS</h1>
+      <p class="hero-lede">Redroof Resort Siargao is a laid-back General Luna stay for couples, families, and barkadas — air-conditioned rooms, a shared pool, and easy days between Tourism Road, Cloud 9, and the island-hopping boats.</p>
+      <div class="surf-strip" aria-label="Illustrative surf photographs">
+        <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Illustrative surfer inside a turquoise barrel wave" width="800" height="533" fetchpriority="high">
+        <img src="https://images.unsplash.com/photo-1530870110042-98b2cb110834?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Illustrative surfer riding a tropical wave" width="800" height="533">
+        <img src="https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Illustrative palm trees on a pale tropical beach" width="800" height="533">
+        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Illustrative aerial view of boats in clear island water" width="800" height="533">
+        <img src="https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Illustrative tropical shoreline with palm fronds" width="800" height="533">
       </div>
-      <dl class="hero-meta">
-        <div><dt>Stay</dt><dd>Check-in 2:00 PM · Check-out 12:00 NN</dd></div>
-        <div><dt>Setting</dt><dd>Tourism Road</dd></div>
-        <div><dt>From Sayak</dt><dd>About 45 minutes</dd></div>
-      </dl>
-    </section>
-
-    <section class="surf wrap" id="surf" aria-labelledby="surf-title">
-      <div class="surf-copy">
-        <p class="eyebrow">Mock tide &amp; swell desk</p>
-        <h2 id="surf-title">Check a sample Cloud 9 window before you paddle out.</h2>
-        <p>This widget is a concept mock. Tide times, swell height, and wind are illustrative sample readings for design preview, not a live marine forecast.</p>
-      </div>
-      <div class="surf-widget" id="surf-widget">
+      <div class="surf-widget hero-widget" id="surf">
         <div class="surf-tabs" role="tablist" aria-label="Sample forecast day">
           <button class="surf-tab is-active" type="button" role="tab" aria-selected="true" data-day="today">Today</button>
           <button class="surf-tab" type="button" role="tab" aria-selected="false" data-day="tomorrow">Tomorrow</button>

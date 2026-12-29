@@ -46,7 +46,6 @@
 
   function fillService(name) {
     document.getElementById("service").value = name;
-    document.getElementById("hero-service").value = name;
     document.getElementById("appointment").scrollIntoView({ behavior: "smooth" });
   }
 
@@ -91,12 +90,6 @@
   });
   document.querySelectorAll(".book-service").forEach((btn) => btn.addEventListener("click", () => fillService(btn.dataset.service)));
 
-  document.getElementById("hero-book").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const value = document.getElementById("hero-service").value;
-    if (value) document.getElementById("service").value = value;
-    document.getElementById("appointment").scrollIntoView({ behavior: "smooth" });
-  });
 
   const form = document.getElementById("booking-form");
   function setError(id, message) {

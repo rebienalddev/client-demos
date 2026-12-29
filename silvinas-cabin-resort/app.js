@@ -37,6 +37,17 @@
   backdrop.addEventListener("click", () => setDrawer(false));
   drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
 
+  document.getElementById("hero-book").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const cabin = document.getElementById("hero-cabin").value;
+    const guests = document.getElementById("hero-guests").value;
+    const checkIn = document.getElementById("hero-check-in").value;
+    document.getElementById("room-select").value = cabin;
+    document.getElementById("adults").value = guests;
+    if (checkIn) document.getElementById("check-in").value = checkIn;
+    document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+  });
+
   const filterBtns = document.querySelectorAll(".filter-btn");
   const cards = document.querySelectorAll(".room-card");
   const empty = document.getElementById("filter-empty");
