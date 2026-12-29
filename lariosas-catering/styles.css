@@ -1,7 +1,7 @@
 :root {
-  --burgundy: #6b1d3a;
+  --burgundy: #3f4a3a;
   --gold: #c9a227;
-  --ivory: #fbf6ee;
+  --ivory: #f4f1e8;
   --ink: #1f1a17;
   --muted: #6d6258;
   --line: rgba(31, 26, 23, 0.14);
@@ -21,7 +21,8 @@ a { color: inherit; }
 .wrap { width: var(--wrap); margin-inline: auto; }
 .concept-bar { background: var(--burgundy); color: #f3e2b8; text-align: center; padding: 8px 14px; font-size: 0.82rem; }
 .concept-bar p { margin: 0; }
-.site-header { display: flex; align-items: center; gap: 16px; padding: 14px 18px; position: sticky; top: 0; background: rgba(251,246,238,.95); z-index: 30; border-bottom: 1px solid var(--gold); }
+.site-header { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 18px; position: sticky; top: 0; background: rgba(244,241,232,.95); z-index: 30; border-bottom: 1px solid var(--gold); }
+.site-header .desktop-nav { margin: 0; }
 .brand { display: flex; gap: 10px; align-items: center; text-decoration: none; }
 .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; background: var(--burgundy); color: var(--gold); font-family: var(--display); }
 .brand small { display: block; color: var(--muted); }
@@ -36,7 +37,11 @@ a { color: inherit; }
 h1, h2, h3, h4, .footer-brand { font-family: var(--display); line-height: 1.15; }
 h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); margin: 0 0 12px; }
 .hero, .intro-strip, .section { padding: 36px 0; }
-.hero, .venue-layout, .inquire-layout, .location-layout, .calculator { display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px; }
+.hero { text-align: center; width: min(860px, calc(100% - 36px)); margin: 0 auto; }
+.event-select { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.event-btn { min-height: 44px; padding: 0 18px; border: 1px solid var(--burgundy); background: #fff; cursor: pointer; }
+.event-btn.is-active { background: var(--burgundy); color: #fff; }
+.venue-layout, .inquire-layout, .location-layout, .calculator { display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
 .hero-meta { display: grid; gap: 8px; }
 .hero-meta dt { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }

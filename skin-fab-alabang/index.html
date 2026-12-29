@@ -17,7 +17,7 @@
     <p>Concept preview · Replacement website study for Skin Fab Aesthetic Lounge - Alabang · <span>skinfabaestheticlounge.com</span> · Sample treatments, rates, and photography are illustrative</p>
   </div>
 
-  <header class="site-header" id="top">
+  <aside class="side-rail" id="top">
     <a class="brand" href="#top" aria-label="Skin Fab Aesthetic Lounge home">
       <span>SF</span>
       <strong>Skin Fab</strong>
@@ -31,7 +31,7 @@
     </nav>
     <a class="btn btn-solid btn-sm header-cta" href="#booking">Book a Consultation</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu"><span></span><span></span></button>
-  </header>
+  </aside>
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
   <aside class="mobile-drawer" id="mobile-drawer" hidden>
     <div class="drawer-head"><p>Menu</p><button class="drawer-close" type="button" aria-label="Close menu">Close</button></div>
@@ -46,20 +46,34 @@
   </aside>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Alabang, Muntinlupa · Personalized skin lounge</p>
-        <h1 id="hero-title">Skin,<br>paced<br>quietly.</h1>
-        <p>Skin Fab Aesthetic Lounge - Alabang is presented here as a calm neighborhood lounge for personalized facials, light-based skin work, and unhurried consultation along the Montillano Street corridor. This page is a concept preview of a clearer booking experience.</p>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="#booking">Book a Consultation</a>
-          <a class="btn btn-ghost" href="#treatments">Explore Treatment Menu</a>
+    <section class="hero magazine" aria-labelledby="hero-title">
+      <p class="cover-kicker">Alabang · Aesthetic Lounge</p>
+      <figure class="hero-portrait">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" alt="Illustrative facial treatment with a clay mask being applied in a calm studio" width="1200" height="1600" fetchpriority="high">
+      </figure>
+      <h1 id="hero-title">Skin Fab</h1>
+      <p class="cover-deck">Serene facial care and non-invasive rejuvenation, paced for your skin.</p>
+      <p class="cover-note">Placeholder photography — not a photograph of the Alabang lounge. This page is a concept preview.</p>
+    </section>
+
+    <section class="showcase wrap first-scroll" id="showcase" aria-labelledby="showcase-title">
+      <div class="ba-panel">
+        <div>
+          <p class="eyebrow">Illustrative comparison</p>
+          <h2 id="showcase-title">Before-and-after slider</h2>
+          <p>Drag the handle to compare two placeholder photographs. This is a design interaction only. It does not show a Skin Fab client, a treatment result, or a promised outcome.</p>
+        </div>
+        <div class="ba-slider" id="ba-slider">
+          <img class="ba-after" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" alt="Illustrative cream mask application used as the after frame" width="1200" height="800">
+          <div class="ba-before-wrap" id="ba-before-wrap">
+            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" alt="Illustrative facial massage used as the before frame" width="1200" height="800">
+          </div>
+          <label class="ba-label" for="ba-range">Comparison position</label>
+          <input id="ba-range" type="range" min="0" max="100" value="50" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <span class="ba-tag ba-tag-before">Before · illustrative</span>
+          <span class="ba-tag ba-tag-after">After · illustrative</span>
         </div>
       </div>
-      <figure class="hero-portrait duotone">
-        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=1400&amp;q=70" alt="Illustrative facial treatment with a clay mask being applied in a calm studio" width="1400" height="1750" fetchpriority="high">
-        <figcaption>Placeholder photography — not a photograph of the Alabang lounge.</figcaption>
-      </figure>
     </section>
 
     <section class="intro-strip wrap" aria-label="Lounge notes">
@@ -97,28 +111,10 @@
       <p class="filter-empty" id="filter-empty" hidden>No treatments match this filter.</p>
     </section>
 
-    <section class="showcase wrap" id="showcase" aria-labelledby="showcase-title">
+    <section class="showcase wrap" id="journeys" aria-labelledby="journeys-title">
       <div class="section-head">
-        <div><p class="eyebrow">Care showcase</p><h2 id="showcase-title">Illustrative treatment journeys, told honestly.</h2></div>
+        <div><p class="eyebrow">Care showcase</p><h2 id="journeys-title">Illustrative treatment journeys, told honestly.</h2></div>
         <p class="section-note">These cards describe a typical multi-session rhythm and post-care guidance. They are <strong>illustrative treatment journeys</strong>, not client results or before-and-after claims.</p>
-      </div>
-
-      <div class="ba-panel">
-        <div>
-          <p class="eyebrow">Illustrative comparison</p>
-          <h3>Before-and-after slider</h3>
-          <p>Drag the handle to compare two placeholder photographs. This is a design interaction only. It does not show a Skin Fab client, a treatment result, or a promised outcome.</p>
-        </div>
-        <div class="ba-slider" id="ba-slider">
-          <img class="ba-after" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&amp;fit=crop&amp;w=1400&amp;q=70" alt="Illustrative cream mask application used as the after frame" width="1400" height="933" loading="lazy">
-          <div class="ba-before-wrap" id="ba-before-wrap">
-            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&amp;fit=crop&amp;w=1400&amp;q=70" alt="Illustrative facial massage used as the before frame" width="1400" height="933" loading="lazy">
-          </div>
-          <label class="ba-label" for="ba-range">Comparison position</label>
-          <input id="ba-range" type="range" min="0" max="100" value="50" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-          <span class="ba-tag ba-tag-before">Before · illustrative</span>
-          <span class="ba-tag ba-tag-after">After · illustrative</span>
-        </div>
       </div>
 
       <div class="journey-toggle" role="tablist" aria-label="Care showcase views">

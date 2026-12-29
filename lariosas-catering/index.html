@@ -17,7 +17,7 @@
     <p>Concept preview website for Lariosa's Catering Services &amp; Events Place in General Trias, Cavite. Sample packages, menus, rates, and photography are illustrative.</p>
   </div>
 
-  <header class="site-header" id="top">
+  <header class="site-header is-centered" id="top">
     <a class="brand" href="#top" aria-label="Lariosa's Catering home">
       <span class="brand-mark" aria-hidden="true">L</span>
       <span><strong>Lariosa's</strong><small>Catering &amp; Events Place</small></span>
@@ -45,32 +45,54 @@
   </aside>
 
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">General Trias, Cavite</p>
-        <h1 id="hero-title">Full-service catering and an events place for celebrations that feel considered.</h1>
-        <p>Lariosa's Catering Services &amp; Events Place prepares complete wedding, debut, family, and corporate gatherings — from plated menus and tablescaping to an alfresco venue in Brgy. Santiago.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#calculator">Check Event Date</a>
-          <a class="btn btn-ghost" href="#packages">Explore Packages</a>
-        </div>
-        <dl class="hero-meta">
-          <div><dt>Venue</dt><dd>Alfresco events place, up to 100 guests</dd></div>
-          <div><dt>Service area</dt><dd>Cavite and nearby Metro Manila</dd></div>
-          <div><dt>Office hours</dt><dd>Mon–Sat 8:00 AM–8:00 PM</dd></div>
-        </dl>
-      </div>
-      <div class="hero-visual">
-        <figure class="gold-frame"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" alt="Illustrative wedding reception banquet table with florals and glassware" width="1200" height="800" fetchpriority="high"></figure>
-        <figure class="gold-frame side"><img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Illustrative catering buffet with chafing dishes and fresh garnishes" width="800" height="533" loading="lazy"></figure>
-        <p class="photo-note">Placeholder photography for this concept preview.</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">General Trias, Cavite</p>
+      <h1 id="hero-title">Full-service catering and an events place for celebrations that feel considered.</h1>
+      <p>Lariosa's Catering Services &amp; Events Place prepares complete wedding, debut, family, and corporate gatherings — from plated menus and tablescaping to an alfresco venue in Brgy. Santiago.</p>
+      <div class="event-select" role="group" aria-label="Event type">
+        <button type="button" class="event-btn is-active" data-event="Wedding">Wedding</button>
+        <button type="button" class="event-btn" data-event="Debut">Debut</button>
+        <button type="button" class="event-btn" data-event="Corporate">Corporate</button>
+        <button type="button" class="event-btn" data-event="Kiddie Party">Party</button>
       </div>
     </section>
 
-    <section class="intro-strip wrap" aria-label="Service highlights">
-      <article><h2>Complete packages</h2><p>Wedding, debut, and kiddie packages that bring catering, styling, and coordination into one plan.</p></article>
-      <article><h2>Events place</h2><p>An alfresco venue in KPNP Village, General Trias, offered with complete packages or as a venue-only booking.</p></article>
-      <article><h2>Off-site catering</h2><p>Menus and service for celebrations across Cavite and nearby Metro Manila, including larger guest counts.</p></article>
+    <section class="section calculator wrap" id="calculator" aria-labelledby="calc-title">
+      <div>
+        <p class="eyebrow">Sample budget desk</p>
+        <h2 id="calc-title">Catering package calculator</h2>
+        <p>Choose an event type, guest tier, and venue preference. Totals use the sample package rates already listed on this page. Figures are illustrative only.</p>
+      </div>
+      <form class="calc-form" id="calc-form">
+        <label>Event type
+          <select id="calc-type">
+            <option value="Wedding">Wedding</option>
+            <option value="Debut">Debut</option>
+            <option value="Kiddie Party">Kiddie Party</option>
+            <option value="Corporate">Corporate</option>
+          </select>
+        </label>
+        <label>Guest tier
+          <select id="calc-tier">
+            <option value="50">50 guests</option>
+            <option value="100" selected>100 guests</option>
+            <option value="150">150 guests</option>
+            <option value="venue">Venue-only · up to 100 guests</option>
+          </select>
+        </label>
+        <label>Venue preference
+          <select id="calc-venue">
+            <option value="place">Lariosa's Events Place</option>
+            <option value="offsite">Off-site Catering</option>
+          </select>
+        </label>
+        <div class="calc-result" aria-live="polite">
+          <p>Illustrative estimated budget</p>
+          <strong id="calc-total">₱98,000</strong>
+          <p id="calc-note">Wedding · 100 guests · sample rate</p>
+        </div>
+        <button class="btn btn-primary" type="submit">Use this sample in the inquiry</button>
+      </form>
     </section>
 
     <section class="section wrap" id="packages" aria-labelledby="packages-title">
@@ -117,44 +139,6 @@
           <article class="tier-card"><p>Corporate</p><h4>150 guests</h4><p class="rate">₱68,000 <span>sample rate</span></p><ul><li>Off-site catering for larger halls</li><li>Buffet, beverages, and dessert</li><li>Banquet setup and service</li><li>Sound support for program</li><li>Extended meal window</li></ul><button class="btn btn-primary select-package" type="button" data-event-type="Corporate" data-package="Corporate · 150 pax" data-guests="150">Select Package</button></article>
         </div>
       </div>
-    </section>
-
-    <section class="section calculator wrap" id="calculator" aria-labelledby="calc-title">
-      <div>
-        <p class="eyebrow">Sample budget desk</p>
-        <h2 id="calc-title">Catering package calculator</h2>
-        <p>Choose an event type, guest tier, and venue preference. Totals use the sample package rates already listed on this page. Figures are illustrative only.</p>
-      </div>
-      <form class="calc-form" id="calc-form">
-        <label>Event type
-          <select id="calc-type">
-            <option value="Wedding">Wedding</option>
-            <option value="Debut">Debut</option>
-            <option value="Kiddie Party">Kiddie Party</option>
-            <option value="Corporate">Corporate</option>
-          </select>
-        </label>
-        <label>Guest tier
-          <select id="calc-tier">
-            <option value="50">50 guests</option>
-            <option value="100" selected>100 guests</option>
-            <option value="150">150 guests</option>
-            <option value="venue">Venue-only · up to 100 guests</option>
-          </select>
-        </label>
-        <label>Venue preference
-          <select id="calc-venue">
-            <option value="place">Lariosa's Events Place</option>
-            <option value="offsite">Off-site Catering</option>
-          </select>
-        </label>
-        <div class="calc-result" aria-live="polite">
-          <p>Illustrative estimated budget</p>
-          <strong id="calc-total">₱98,000</strong>
-          <p id="calc-note">Wedding · 100 guests · sample rate</p>
-        </div>
-        <button class="btn btn-primary" type="submit">Use this sample in the inquiry</button>
-      </form>
     </section>
 
     <section class="section wrap" id="menu" aria-labelledby="menu-title">

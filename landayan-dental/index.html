@@ -7,7 +7,7 @@
   <meta name="description" content="Concept preview of a modern redesign for Landayan Dental Clinic, a multi-specialty dental practice at 134 Rizal St., Calamba City, Laguna, serving families since 1983.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2316324F' width='32' height='32'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23F4F8FB' font-family='Arial,sans-serif' font-size='14'%3EL%3C/text%3E%3C/svg%3E">
 </head>
@@ -17,66 +17,29 @@
     <p>Concept preview · A modern redesign study for <span>landayandental.com</span> · Not the clinic’s live website</p>
   </div>
 
+  <header class="clinic-bar" id="top">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" id="nav-toggle">Menu</button>
+    <a class="brand" href="#top" aria-label="Landayan Dental Clinic home">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span><strong>Landayan Dental</strong><small>Calamba · Est. 1983</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="#specialties">Specialties</a>
+      <a href="#trust">Why families return</a>
+      <a href="#about">About Our Practice</a>
+      <a href="#appointment">Book Appointment</a>
+      <a href="#location">Location &amp; Hours</a>
+    </nav>
+  </header>
+  <a class="book-pill" href="#appointment">Book appointment</a>
+
   <div class="app-shell">
-    <aside class="side-nav" id="site-nav">
-      <a class="brand" href="#top" aria-label="Landayan Dental Clinic home">
-        <span class="brand-mark" aria-hidden="true">L</span>
-        <span><strong>Landayan Dental</strong><small>Calamba · Est. 1983</small></span>
-      </a>
-      <nav aria-label="Primary">
-        <a href="#specialties">Specialties</a>
-        <a href="#trust">Why families return</a>
-        <a href="#about">About Our Practice</a>
-        <a href="#appointment">Book Appointment</a>
-        <a href="#location">Location &amp; Hours</a>
-      </nav>
-      <a class="btn btn-primary" href="#appointment">Request an Appointment</a>
-      <p class="side-phone">Public telephone<br><strong>(049) 545-2439</strong></p>
-    </aside>
-
-    <div class="app-main" id="top">
-      <header class="mobile-bar">
-        <a class="brand" href="#top"><span class="brand-mark">L</span><strong>Landayan Dental</strong></a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" id="nav-toggle">Menu</button>
-      </header>
-
+    <div class="app-main">
       <main id="main">
         <section class="hero" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <p class="eyebrow">Serving Calamba since 1983</p>
-            <h1 id="hero-title">Forty years of careful, multi-specialty dental care.</h1>
-            <p>Landayan Dental Clinic has practiced at 134 Rizal St., Calamba City, Laguna since 1983. Ten dental disciplines sit under one roof, with a long-standing aim: conserve the natural tooth and the structures around it.</p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#appointment">Request an Appointment</a>
-              <a class="btn btn-secondary" href="#specialties">Explore Specialties</a>
-            </div>
-            <dl class="hero-facts">
-              <div><dt>Address</dt><dd>134 Rizal St., Calamba City</dd></div>
-              <div><dt>Practice</dt><dd>Multi-specialty dentistry</dd></div>
-              <div><dt>Established</dt><dd>1983</dd></div>
-            </dl>
-          </div>
-          <form class="hero-book" id="hero-book">
-            <p class="eyebrow">Booking first</p>
-            <h2>Start a sample visit request</h2>
-            <label>Specialty
-              <select id="hero-service">
-                <option value="">Select a specialty</option>
-                <option>Orthodontics</option>
-                <option>TMJ Disorder Management</option>
-                <option>Oral Implantology</option>
-                <option>Prosthodontics</option>
-                <option>Cosmetic Dentistry</option>
-                <option>Oral Surgery</option>
-                <option>Periodontics</option>
-                <option>Endodontics</option>
-                <option>Pedodontics</option>
-                <option>Restorative Dentistry</option>
-              </select>
-            </label>
-            <button class="btn btn-primary btn-block" type="submit">Continue to appointment form</button>
-            <p class="fine">Concept demo only. Nothing is sent to the clinic.</p>
-          </form>
+          <p class="eyebrow">Serving Calamba since 1983</p>
+          <h1 id="hero-title">Forty years of careful, multi-specialty dental care.</h1>
+          <p>Landayan Dental Clinic has practiced at 134 Rizal St., Calamba City, Laguna since 1983. Ten dental disciplines sit under one roof, with a long-standing aim: conserve the natural tooth and the structures around it.</p>
         </section>
 
         <section class="specialties" id="specialties" aria-labelledby="specialties-title">

@@ -117,6 +117,15 @@
     });
   });
 
+  document.querySelectorAll(".event-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".event-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+      document.getElementById("calc-type").value = btn.dataset.event;
+      updateCalc();
+      document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
   document.getElementById("calc-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const pack = updateCalc();

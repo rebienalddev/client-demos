@@ -7,7 +7,7 @@
   <meta name="description" content="Concept preview for Pan de Amerikana Bakery &amp; Restaurant in Marikina City. Sample menu, hours, and photography are illustrative.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Roboto+Slab:wght@500;700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,12 +20,6 @@
       <span class="brand-mark" aria-hidden="true">PdA</span>
       <span><strong>Pan de Amerikana</strong><small>Bakery &amp; Restaurant · Marikina</small></span>
     </a>
-    <nav class="nav-desktop" aria-label="Primary">
-      <a href="#menu">Menu &amp; Breads</a>
-      <a href="#preorder">Pasalubong Pre-Order</a>
-      <a href="#heritage">Our Heritage</a>
-      <a href="#visit">Marikina Branch</a>
-    </nav>
     <a class="tray-link" href="#preorder">Tray <span id="tray-count" aria-live="polite">0</span></a>
     <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu"><span></span><span></span></button>
   </header>
@@ -42,20 +36,17 @@
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <div>
+      <div class="hero-copy">
         <p class="hand">fresh from the Marikina counter</p>
         <h1 id="hero-title">Warm bread in the morning. A family table by noon.</h1>
         <p>Pan de Amerikana is a beloved Marikina bakery and restaurant: wheat pandesal for the walk home, pastry boxes for pasalubong, and Filipino comfort dishes served for sharing.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#menu">Browse Fresh Bakes</a>
-          <a class="btn btn-ghost" href="#preorder">Pasalubong / Bulk Pre-Order</a>
-        </div>
-        <p class="hero-note">Sample menu prices below are in PHP and labeled illustrative for this concept preview.</p>
       </div>
-      <figure class="hero-figure polaroid">
-        <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" alt="Illustrative bakery display case with loaves and pastries" width="1200" height="1500" fetchpriority="high">
-        <figcaption>Placeholder photography · Illustrative bakery case, not the Marikina branch interior.</figcaption>
-      </figure>
+      <div class="polaroid-collage">
+        <figure class="polaroid tilt-a"><img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Illustrative bakery display case with loaves and pastries" width="800" height="600" fetchpriority="high"><figcaption>Bakery case</figcaption></figure>
+        <figure class="polaroid tilt-b"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Illustrative seeded rustic loaves on a dark board" width="800" height="600"><figcaption>Morning loaves</figcaption></figure>
+        <figure class="polaroid tilt-c"><img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Illustrative spiral pastries dusted with sugar" width="800" height="600"><figcaption>Pasalubong sweets</figcaption></figure>
+      </div>
+      <p class="hero-note">Placeholder photography · illustrative only, not the Marikina branch interior. Sample menu prices are in PHP.</p>
     </section>
 
     <section class="section catalog" id="menu" aria-labelledby="menu-title">

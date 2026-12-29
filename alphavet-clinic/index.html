@@ -22,45 +22,51 @@
       <span class="brand-mark" aria-hidden="true">A</span>
       <span><strong>AlphaVet</strong><small>Tanza, Cavite · 24/7</small></span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" id="nav-toggle">Menu</button>
-    <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <a href="#services">Services</a>
-      <a href="#emergency">24/7 Emergency</a>
-      <a href="#pet-care">Pet Care Guide</a>
-      <a href="#appointment">Book Appointment</a>
-      <a href="#location">Location &amp; FAQ</a>
-    </nav>
   </header>
+  <nav class="dock-nav" id="site-nav" aria-label="Primary">
+    <a href="#services">Services</a>
+    <a href="#emergency">Emergency</a>
+    <a href="#appointment">Book</a>
+    <a href="#location">Visit</a>
+  </nav>
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">AlphaVet Veterinary Clinic Inc · Sanja Mayor, Tanza</p>
-        <h1 id="hero-title">24/7 emergency veterinary care, with complete small-animal medicine.</h1>
-        <p>A calm, capable clinic for dogs and cats along the Tanza–Trece Martires corridor. Emergency triage stays open through the night, while wellness visits, diagnostics, surgery, and dental care keep everyday medicine close to home.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#appointment">Book an Appointment</a>
+      <p class="eyebrow">AlphaVet Veterinary Clinic Inc · Sanja Mayor, Tanza</p>
+      <h1 id="hero-title">24/7 emergency veterinary care, with complete small-animal medicine.</h1>
+      <div class="bento-hero">
+        <figure class="bento-card photo-card">
+          <img src="https://images.unsplash.com/photo-1644675272883-0c4d582528d8?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" alt="Veterinarian in scrubs gently examining a corgi on a clinic table" width="1000" height="750" fetchpriority="high">
+          <figcaption>Illustrative concept photography — not a photograph of the Tanza clinic.</figcaption>
+        </figure>
+        <article class="bento-card">
+          <p class="eyebrow">Services</p>
+          <h2>Wellness, vaccines, diagnostics, surgery, dental</h2>
+          <a href="#services">See the care menu</a>
+        </article>
+        <article class="bento-card">
+          <p class="eyebrow">Hours</p>
+          <h2>Emergency open 24 hours</h2>
+          <p>Consultation sample hours 7:00 AM – 12:00 AM. Confirm current hours with the clinic.</p>
+        </article>
+        <article class="bento-card emergency-card">
+          <p class="eyebrow">Emergency line</p>
+          <h2>09XX XXX XXXX</h2>
+          <p>Sample hotline placeholder — not a live clinic number.</p>
           <a class="btn btn-emergency" href="#emergency">24/7 Emergency Guide</a>
-        </div>
+        </article>
+        <article class="bento-card pet-card-wrap">
+          <p class="eyebrow">Start with your pet</p>
+          <h2 id="pet-pick-title">Pet-type selector</h2>
+          <div class="pet-cards" role="radiogroup" aria-label="Pet species">
+            <button class="pet-card is-active" type="button" data-species="Dog" aria-pressed="true"><span>Dog</span></button>
+            <button class="pet-card" type="button" data-species="Cat" aria-pressed="false"><span>Cat</span></button>
+            <button class="pet-card" type="button" data-species="Other" aria-pressed="false"><span>Other</span></button>
+          </div>
+          <p class="pet-note" id="pet-note" aria-live="polite">Dog selected. Bring a leash and any vaccine card.</p>
+        </article>
       </div>
-      <div class="hero-collage">
-        <figure class="blob blob-a"><img src="https://images.unsplash.com/photo-1644675272883-0c4d582528d8?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" alt="Veterinarian in scrubs gently examining a corgi on a clinic table" width="1200" height="900" fetchpriority="high"></figure>
-        <figure class="blob blob-b"><img src="https://images.unsplash.com/photo-1733783489145-f3d3ee7a9ccf?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Gloved clinician gently holding a white cat during a checkup" width="800" height="1000" loading="lazy"></figure>
-        <p class="hero-badge">Tanza, Cavite · 24/7 emergency desk</p>
-      </div>
-      <p class="photo-note">Illustrative concept photography — not a photograph of the Tanza clinic.</p>
-    </section>
-
-    <section class="pet-pick wrap" aria-labelledby="pet-pick-title">
-      <p class="eyebrow">Start with your pet</p>
-      <h2 id="pet-pick-title">Pet-type appointment selector</h2>
-      <p>Choose who is coming in. The sample form below will keep that choice, and the care notes change with the patient type.</p>
-      <div class="pet-cards" role="radiogroup" aria-label="Pet species">
-        <button class="pet-card is-active" type="button" data-species="Dog" aria-pressed="true"><span>Dog</span><small>Leash, vaccine card, short walk-in notes</small></button>
-        <button class="pet-card" type="button" data-species="Cat" aria-pressed="false"><span>Cat</span><small>Secure carrier, quiet handling notes</small></button>
-        <button class="pet-card" type="button" data-species="Other" aria-pressed="false"><span>Other</span><small>Tell the desk the species on arrival</small></button>
-      </div>
-      <p class="pet-note" id="pet-note" aria-live="polite">Dog selected. Bring a leash and any vaccine card. Routine visits can be booked; urgent signs should go to the 24/7 desk.</p>
+      <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 80, 360 0, 540 40 C 720 80, 900 0, 1080 40 C 1260 80, 1350 20, 1440 40 L1440 80 L0 80 Z" fill="#fff9f0"/></svg>
     </section>
 
     <section class="trust wrap" aria-label="Clinic standards">

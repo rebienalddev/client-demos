@@ -5,13 +5,6 @@
     Other: "Other selected. Tell the desk the species on arrival so handling and housing can be planned.",
   };
 
-  const toggle = document.getElementById("nav-toggle");
-  const nav = document.getElementById("site-nav");
-  toggle.addEventListener("click", () => {
-    const open = !nav.classList.contains("is-open");
-    nav.classList.toggle("is-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-  });
 
   function setSpecies(value) {
     document.querySelectorAll(".pet-card").forEach((card) => {
