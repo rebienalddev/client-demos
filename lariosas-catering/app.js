@@ -1,359 +1,208 @@
 (function () {
-  const PACKAGE_OPTIONS = {
-    Wedding: [
-      "Wedding · 50 pax",
-      "Wedding · 100 pax",
-      "Wedding · 150 pax"
-    ],
-    Debut: [
-      "Debut · 50 pax",
-      "Debut · 100 pax",
-      "Debut · 150 pax"
-    ],
-    "Kiddie Party": [
-      "Kiddie & Family · 50 pax",
-      "Kiddie & Family · 100 pax",
-      "Kiddie & Family · 150 pax"
-    ],
-    Corporate: [
-      "Venue-Only · up to 100 pax",
-      "Corporate · 50 pax",
-      "Corporate · 100 pax",
-      "Corporate · 150 pax"
-    ],
-    Other: [
-      "Custom celebration · 50 pax",
-      "Custom celebration · 100 pax",
-      "Custom celebration · 150 pax"
-    ]
+  const PACKAGES = {
+    Wedding: {
+      50: { label: "Wedding · 50 pax", rate: 58000 },
+      100: { label: "Wedding · 100 pax", rate: 98000 },
+      150: { label: "Wedding · 150 pax", rate: 138000 },
+    },
+    Debut: {
+      50: { label: "Debut · 50 pax", rate: 48000 },
+      100: { label: "Debut · 100 pax", rate: 82000 },
+      150: { label: "Debut · 150 pax", rate: 115000 },
+    },
+    "Kiddie Party": {
+      50: { label: "Kiddie & Family · 50 pax", rate: 32000 },
+      100: { label: "Kiddie & Family · 100 pax", rate: 54000 },
+      150: { label: "Kiddie & Family · 150 pax", rate: 76000 },
+    },
+    Corporate: {
+      50: { label: "Corporate · 50 pax", rate: 28000 },
+      100: { label: "Corporate · 100 pax", rate: 48000 },
+      150: { label: "Corporate · 150 pax", rate: 68000 },
+      venue: { label: "Venue-Only · up to 100 pax", rate: 5000 },
+    },
   };
+  const peso = (n) => "₱" + n.toLocaleString("en-PH");
 
-  const BASE_RATES = {
-    Wedding: { 50: 58000, 100: 98000, 150: 138000 },
-    Debut: { 50: 48000, 100: 82000, 150: 115000 },
-    "Kiddie Party": { 50: 32000, 100: 54000, 150: 76000 },
-    Corporate: { 50: 28000, 100: 48000, 150: 68000 },
-    Other: { 50: 36000, 100: 62000, 150: 88000 }
-  };
-
-  const header = document.querySelector(".site-header");
-  const menuToggle = document.querySelector(".menu-toggle");
+  const toggle = document.querySelector(".menu-toggle");
   const drawer = document.getElementById("mobile-drawer");
   const backdrop = document.getElementById("drawer-backdrop");
-  const drawerClose = document.querySelector(".drawer-close");
+  function setDrawer(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    drawer.hidden = !open;
+    backdrop.hidden = !open;
+  }
+  toggle.addEventListener("click", () => setDrawer(drawer.hidden));
+  document.querySelector(".drawer-close").addEventListener("click", () => setDrawer(false));
+  backdrop.addEventListener("click", () => setDrawer(false));
+  drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
+
+  document.querySelectorAll("[data-package-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("[data-package-tab]").forEach((t) => {
+        t.classList.toggle("is-active", t === tab);
+        t.setAttribute("aria-selected", String(t === tab));
+      });
+      document.querySelectorAll("[data-package-panel]").forEach((panel) => {
+        const on = panel.dataset.packagePanel === tab.dataset.packageTab;
+        panel.hidden = !on;
+        panel.classList.toggle("is-active", on);
+      });
+    });
+  });
+  document.querySelectorAll("[data-menu-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("[data-menu-tab]").forEach((t) => {
+        t.classList.toggle("is-active", t === tab);
+        t.setAttribute("aria-selected", String(t === tab));
+      });
+      document.querySelectorAll("[data-menu-panel]").forEach((panel) => {
+        panel.hidden = panel.dataset.menuPanel !== tab.dataset.menuTab;
+        panel.classList.toggle("is-active", panel.dataset.menuPanel === tab.dataset.menuTab);
+      });
+    });
+  });
+
+  function lookup(type, tier) {
+    if (tier === "venue") return PACKAGES.Corporate.venue;
+    const group = PACKAGES[type] || PACKAGES.Wedding;
+    return group[tier] || group[100];
+  }
+  function updateCalc() {
+    const type = document.getElementById("calc-type").value;
+    let tier = document.getElementById("calc-tier").value;
+    if (tier === "venue" && type !== "Corporate") {
+      document.getElementById("calc-tier").value = "100";
+      tier = "100";
+    }
+    const pack = lookup(type, tier);
+    const venue = document.getElementById("calc-venue").value === "offsite" ? "Off-site Catering" : "Lariosa's Events Place";
+    document.getElementById("calc-total").textContent = peso(pack.rate);
+    document.getElementById("calc-note").textContent = pack.label + " · " + venue + " · sample rate";
+    return pack;
+  }
+  ["calc-type", "calc-tier", "calc-venue"].forEach((id) => document.getElementById(id).addEventListener("change", updateCalc));
+
   const eventType = document.getElementById("event-type");
   const packageSelect = document.getElementById("package-select");
-  const eventDate = document.getElementById("event-date");
-  const guestCount = document.getElementById("guest-count");
-  const estimateValue = document.getElementById("estimate-value");
-  const estimateNote = document.getElementById("estimate-note");
-  const form = document.getElementById("inquiry-form");
-  const formError = document.getElementById("form-error");
-  const confirmPanel = document.getElementById("confirm-panel");
-  const confirmDetails = document.getElementById("confirm-details");
-  const resetInquiry = document.getElementById("reset-inquiry");
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImage = document.getElementById("lightbox-image");
-  const lightboxCaption = document.getElementById("lightbox-caption");
-  const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
-
-  let galleryIndex = 0;
-  let lastFocus = null;
-
-  function peso(value) {
-    return "₱" + Math.round(value).toLocaleString("en-PH");
-  }
-
-  function tomorrowISO() {
-    const date = new Date();
-    date.setDate(date.getDate() + 1);
-    return date.toISOString().slice(0, 10);
-  }
-
-  function interpolateRate(type, guests) {
-    const table = BASE_RATES[type] || BASE_RATES.Other;
-    const points = [50, 100, 150];
-    if (guests <= 50) {
-      return table[50] * (guests / 50);
-    }
-    if (guests >= 150) {
-      const extra = guests - 150;
-      const perGuest = (table[150] - table[100]) / 50;
-      return table[150] + extra * perGuest;
-    }
-    const lower = guests <= 100 ? 50 : 100;
-    const upper = guests <= 100 ? 100 : 150;
-    const ratio = (guests - lower) / (upper - lower);
-    return table[lower] + (table[upper] - table[lower]) * ratio;
-  }
-
-  function currentVenue() {
-    const selected = form.querySelector('input[name="venue"]:checked');
-    return selected ? selected.value : "Lariosa's Events Place";
-  }
-
-  function updateEstimate() {
-    const type = eventType.value || "Wedding";
-    const guests = Math.min(300, Math.max(30, Number(guestCount.value) || 100));
-    const venue = currentVenue();
-    const selectedPackage = packageSelect.value;
-    let total = interpolateRate(type, guests);
-    let note = "Sample figure in PHP for concept planning only.";
-
-    if (selectedPackage.indexOf("Venue-Only") === 0) {
-      total = 5000;
-      note = "Sample venue-only rate for up to 100 guests. Illustrative only.";
-    } else if (venue === "Off-site Catering") {
-      total += 4500;
-      note = "Includes a sample off-site setup allowance. Illustrative only.";
-    } else if (guests > 100) {
-      note = "The events place is described as holding up to 100 guests, so this sample treats larger counts as off-site catering.";
-      total += 4500;
-    }
-
-    estimateValue.textContent = peso(total);
-    estimateNote.textContent = note;
-  }
-
-  function fillPackages(preferred) {
+  function fillPackages() {
     const type = eventType.value;
-    const options = PACKAGE_OPTIONS[type] || [];
     packageSelect.innerHTML = '<option value="">Select a package</option>';
-    options.forEach(function (label) {
-      const option = document.createElement("option");
-      option.value = label;
-      option.textContent = label;
-      packageSelect.appendChild(option);
-    });
-    if (preferred && options.indexOf(preferred) !== -1) {
-      packageSelect.value = preferred;
-    } else if (options.length) {
-      packageSelect.value = options[Math.min(1, options.length - 1)];
-    }
-    updateEstimate();
-  }
-
-  function setActiveTab(buttons, panels, attr, value) {
-    buttons.forEach(function (button) {
-      const active = button.getAttribute(attr) === value;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    panels.forEach(function (panel) {
-      const active = panel.getAttribute(attr.replace("-tab", "-panel")) === value;
-      panel.classList.toggle("is-active", active);
-      panel.hidden = !active;
+    const group = PACKAGES[type];
+    if (!group) return;
+    Object.keys(group).forEach((key) => {
+      const opt = document.createElement("option");
+      opt.value = group[key].label;
+      opt.textContent = group[key].label + " · " + peso(group[key].rate) + " sample";
+      opt.dataset.rate = String(group[key].rate);
+      packageSelect.appendChild(opt);
     });
   }
-
-  function openDrawer() {
-    drawer.hidden = false;
-    backdrop.hidden = false;
-    menuToggle.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
+  function updateInquiryEstimate() {
+    const selected = packageSelect.selectedOptions[0];
+    const rate = selected && selected.dataset.rate ? Number(selected.dataset.rate) : 0;
+    document.getElementById("estimate-value").textContent = rate ? peso(rate) : "Select a package";
   }
+  eventType.addEventListener("change", () => { fillPackages(); updateInquiryEstimate(); });
+  packageSelect.addEventListener("change", updateInquiryEstimate);
 
-  function closeDrawer() {
-    drawer.hidden = true;
-    backdrop.hidden = true;
-    menuToggle.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
-  }
-
-  function openLightbox(index) {
-    galleryIndex = index;
-    const item = galleryItems[galleryIndex];
-    const img = item.querySelector("img");
-    lastFocus = document.activeElement;
-    lightbox.hidden = false;
-    lightboxImage.src = img.src.replace("w=1000", "w=1600");
-    lightboxImage.alt = img.alt;
-    lightboxCaption.textContent = item.querySelector("span").textContent;
-    document.body.style.overflow = "hidden";
-    lightbox.querySelector(".lightbox-close").focus();
-  }
-
-  function closeLightbox() {
-    lightbox.hidden = true;
-    document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
-  }
-
-  function stepLightbox(delta) {
-    const next = (galleryIndex + delta + galleryItems.length) % galleryItems.length;
-    openLightbox(next);
-  }
-
-  document.querySelectorAll("[data-package-tab]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      setActiveTab(
-        document.querySelectorAll("[data-package-tab]"),
-        document.querySelectorAll("[data-package-panel]"),
-        "data-package-tab",
-        button.getAttribute("data-package-tab")
-      );
-    });
-  });
-
-  document.querySelectorAll("[data-menu-tab]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      setActiveTab(
-        document.querySelectorAll("[data-menu-tab]"),
-        document.querySelectorAll("[data-menu-panel]"),
-        "data-menu-tab",
-        button.getAttribute("data-menu-tab")
-      );
-    });
-  });
-
-  document.querySelectorAll(".select-package").forEach(function (button) {
-    button.addEventListener("click", function () {
-      const type = button.getAttribute("data-event-type");
-      const pack = button.getAttribute("data-package");
-      const guests = button.getAttribute("data-guests");
-      eventType.value = type;
-      fillPackages(pack);
-      guestCount.value = guests;
-      if (pack.indexOf("Venue-Only") === 0) {
-        form.querySelector('input[value="Lariosa\'s Events Place"]').checked = true;
-      }
-      updateEstimate();
+  document.querySelectorAll(".select-package").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      eventType.value = btn.dataset.eventType;
+      fillPackages();
+      packageSelect.value = btn.dataset.package;
+      document.getElementById("guest-count").value = btn.dataset.guests;
+      updateInquiryEstimate();
       document.getElementById("inquire").scrollIntoView({ behavior: "smooth" });
-      eventDate.focus();
     });
   });
 
-  menuToggle.addEventListener("click", openDrawer);
-  drawerClose.addEventListener("click", closeDrawer);
-  backdrop.addEventListener("click", closeDrawer);
-  drawer.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", closeDrawer);
-  });
-
-  eventDate.min = tomorrowISO();
-  eventType.value = "Wedding";
-  fillPackages("Wedding · 100 pax");
-
-  eventType.addEventListener("change", function () {
+  document.getElementById("calc-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const pack = updateCalc();
+    const type = document.getElementById("calc-type").value;
+    eventType.value = type;
     fillPackages();
-  });
-  packageSelect.addEventListener("change", updateEstimate);
-  guestCount.addEventListener("input", updateEstimate);
-  form.querySelectorAll('input[name="venue"]').forEach(function (input) {
-    input.addEventListener("change", updateEstimate);
+    packageSelect.value = pack.label;
+    document.getElementById("guest-count").value = document.getElementById("calc-tier").value === "venue" ? "100" : document.getElementById("calc-tier").value;
+    const venueValue = document.getElementById("calc-venue").value === "offsite" ? "Off-site Catering" : "Lariosa's Events Place";
+    const venueRadio = document.querySelector('input[name="venue"][value="' + venueValue + '"]');
+    if (venueRadio) venueRadio.checked = true;
+    updateInquiryEstimate();
+    document.getElementById("inquire").scrollIntoView({ behavior: "smooth" });
   });
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    formError.hidden = true;
+  const form = document.getElementById("inquiry-form");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const err = document.getElementById("form-error");
+    err.hidden = true;
+    const type = eventType.value;
+    const pack = packageSelect.value;
+    const date = document.getElementById("event-date").value;
+    const guests = document.getElementById("guest-count").value;
     const name = document.getElementById("client-name").value.trim();
     const contact = document.getElementById("client-contact").value.trim();
-    const dateValue = eventDate.value;
-    const guests = Number(guestCount.value);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    if (!eventType.value || !packageSelect.value || !dateValue || !name || !contact) {
-      formError.textContent = "Please complete event type, package, date, name, and contact details.";
-      formError.hidden = false;
+    if (!type || !pack || !date || !guests || !name || !contact) {
+      err.hidden = false;
+      err.textContent = "Please complete event type, package, date, guest count, name, and contact.";
       return;
     }
-
-    const chosen = new Date(dateValue + "T00:00:00");
-    if (!(chosen > today)) {
-      formError.textContent = "Please choose a future event date.";
-      formError.hidden = false;
-      return;
-    }
-
-    if (guests < 30 || guests > 300) {
-      formError.textContent = "Guest count should be between 30 and 300 for this sample estimator.";
-      formError.hidden = false;
-      return;
-    }
-
-    const rows = [
-      ["Event type", eventType.value],
-      ["Package", packageSelect.value],
-      ["Preferred date", dateValue],
-      ["Guest count", String(guests)],
-      ["Venue preference", currentVenue()],
-      ["Client name", name],
-      ["Contact", contact],
-      ["Notes", document.getElementById("notes").value.trim() || "None"],
-      ["Illustrative estimate", estimateValue.textContent]
-    ];
-
-    confirmDetails.innerHTML = rows.map(function (row) {
-      return "<div><dt>" + row[0] + "</dt><dd>" + row[1] + "</dd></div>";
-    }).join("");
-
+    const details = document.getElementById("confirm-details");
+    details.innerHTML = "";
+    [["Event", type], ["Package", pack], ["Date", date], ["Guests", guests], ["Venue", form.querySelector('input[name="venue"]:checked').value], ["Name", name], ["Contact", contact], ["Sample budget", document.getElementById("estimate-value").textContent]].forEach(([k, v]) => {
+      details.insertAdjacentHTML("beforeend", "<dt>" + k + "</dt><dd>" + v + "</dd>");
+    });
     form.hidden = true;
-    confirmPanel.hidden = false;
-    confirmPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("confirm-panel").hidden = false;
   });
-
-  resetInquiry.addEventListener("click", function () {
+  document.getElementById("reset-inquiry").addEventListener("click", () => {
     form.reset();
     form.hidden = false;
-    confirmPanel.hidden = true;
-    eventDate.min = tomorrowISO();
-    guestCount.value = 100;
+    document.getElementById("confirm-panel").hidden = true;
     fillPackages();
+    updateInquiryEstimate();
   });
 
-  galleryItems.forEach(function (item) {
-    item.addEventListener("click", function () {
-      openLightbox(Number(item.getAttribute("data-index")));
+  document.querySelectorAll(".faq-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const panel = btn.nextElementSibling;
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      panel.hidden = open;
     });
   });
 
-  document.getElementById("lightbox-prev").addEventListener("click", function () {
-    stepLightbox(-1);
-  });
-  document.getElementById("lightbox-next").addEventListener("click", function () {
-    stepLightbox(1);
-  });
-  lightbox.querySelectorAll("[data-lightbox-close]").forEach(function (el) {
-    el.addEventListener("click", closeLightbox);
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (!lightbox.hidden) {
-      if (event.key === "Escape") closeLightbox();
-      if (event.key === "ArrowRight") stepLightbox(1);
-      if (event.key === "ArrowLeft") stepLightbox(-1);
-    } else if (!drawer.hidden && event.key === "Escape") {
-      closeDrawer();
-    }
-  });
-
-  document.querySelectorAll(".faq-toggle").forEach(function (button) {
-    button.addEventListener("click", function () {
-      const expanded = button.getAttribute("aria-expanded") === "true";
-      document.querySelectorAll(".faq-toggle").forEach(function (other) {
-        other.setAttribute("aria-expanded", "false");
-        other.nextElementSibling.hidden = true;
-      });
-      if (!expanded) {
-        button.setAttribute("aria-expanded", "true");
-        button.nextElementSibling.hidden = false;
-      }
-    });
+  const items = Array.from(document.querySelectorAll(".gallery-item")).map((btn) => ({
+    src: btn.querySelector("img").src.replace(/w=\d+/, "w=1600"),
+    alt: btn.querySelector("img").alt,
+    caption: btn.querySelector("span").textContent + " — illustrative concept photography",
+  }));
+  const lightbox = document.getElementById("lightbox");
+  let index = 0;
+  function show(i) {
+    index = (i + items.length) % items.length;
+    document.getElementById("lightbox-image").src = items[index].src;
+    document.getElementById("lightbox-image").alt = items[index].alt;
+    document.getElementById("lightbox-caption").textContent = items[index].caption;
+  }
+  document.querySelectorAll(".gallery-item").forEach((btn) => btn.addEventListener("click", () => {
+    show(Number(btn.dataset.index));
+    lightbox.hidden = false;
+  }));
+  document.querySelector(".lightbox-close").addEventListener("click", () => { lightbox.hidden = true; });
+  document.getElementById("lightbox-prev").addEventListener("click", () => show(index - 1));
+  document.getElementById("lightbox-next").addEventListener("click", () => show(index + 1));
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") lightbox.hidden = true;
+    if (e.key === "ArrowLeft") show(index - 1);
+    if (e.key === "ArrowRight") show(index + 1);
   });
 
-  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      const id = link.getAttribute("href");
-      if (id.length > 1) {
-        const target = document.querySelector(id);
-        if (target) {
-          event.preventDefault();
-          const offset = header.offsetHeight + 12;
-          const top = target.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top: top, behavior: "smooth" });
-        }
-      }
-    });
-  });
+  eventType.value = "Wedding";
+  fillPackages();
+  packageSelect.value = "Wedding · 100 pax";
+  updateInquiryEstimate();
+  updateCalc();
 })();

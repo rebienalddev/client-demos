@@ -1,5 +1,5 @@
 (function () {
-  const PRODUCTS = {
+  const MENU = {
     pandesal: { name: "Wheat Pandesal Pack", price: 120 },
     "morning-loaf": { name: "Classic Morning Loaf", price: 85 },
     "seeded-loaf": { name: "Seeded Country Loaf", price: 95 },
@@ -13,249 +13,108 @@
     breakfast: { name: "Morning Breakfast Plate", price: 195 },
     coffee: { name: "House Brewed Coffee", price: 90 },
   };
+  const tray = {};
+  const peso = (n) => "₱" + n.toLocaleString("en-PH");
 
-  const cart = {};
-  const trayList = document.getElementById("tray-list");
-  const trayCount = document.getElementById("tray-count");
-  const traySubtotal = document.getElementById("tray-subtotal");
-  const trayEmptyNote = document.getElementById("tray-empty-note");
-  const form = document.getElementById("preorder-form");
-  const formError = document.getElementById("form-error");
-  const confirmPanel = document.getElementById("confirm-panel");
-  const confirmList = document.getElementById("confirm-list");
-  const pickupDate = document.getElementById("pickup-date");
-
-  function peso(amount) {
-    return "₱" + amount.toLocaleString("en-PH");
-  }
-
-  function cartCount() {
-    return Object.values(cart).reduce(function (sum, qty) {
-      return sum + qty;
-    }, 0);
-  }
-
-  function cartSubtotal() {
-    return Object.keys(cart).reduce(function (sum, id) {
-      return sum + PRODUCTS[id].price * cart[id];
-    }, 0);
-  }
-
-  function renderTray() {
-    const ids = Object.keys(cart);
-    trayList.innerHTML = "";
-    trayEmptyNote.hidden = ids.length > 0;
-    ids.forEach(function (id) {
-      const item = PRODUCTS[id];
-      const li = document.createElement("li");
-      li.className = "tray-item";
-      li.innerHTML =
-        "<div><h4>" +
-        item.name +
-        "</h4><p>Sample price · " +
-        peso(item.price) +
-        " each</p></div>" +
-        '<div class="qty-controls">' +
-        '<button type="button" data-qty="' +
-        id +
-        '" data-delta="-1" aria-label="Decrease ' +
-        item.name +
-        '">−</button>' +
-        "<span>" +
-        cart[id] +
-        "</span>" +
-        '<button type="button" data-qty="' +
-        id +
-        '" data-delta="1" aria-label="Increase ' +
-        item.name +
-        '">+</button>' +
-        "</div>";
-      trayList.appendChild(li);
-    });
-    trayCount.textContent = String(cartCount());
-    traySubtotal.textContent = peso(cartSubtotal());
-  }
-
-  function addItem(id) {
-    if (!PRODUCTS[id]) return;
-    cart[id] = (cart[id] || 0) + 1;
-    renderTray();
-  }
-
-  function changeQty(id, delta) {
-    if (!cart[id]) return;
-    cart[id] += delta;
-    if (cart[id] <= 0) delete cart[id];
-    renderTray();
-  }
-
-  document.querySelectorAll("[data-add]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      addItem(button.getAttribute("data-add"));
-    });
-  });
-
-  trayList.addEventListener("click", function (event) {
-    const button = event.target.closest("[data-qty]");
-    if (!button) return;
-    changeQty(button.getAttribute("data-qty"), Number(button.getAttribute("data-delta")));
-  });
-
-  document.querySelectorAll(".filter-tab").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      const filter = tab.getAttribute("data-filter");
-      document.querySelectorAll(".filter-tab").forEach(function (other) {
-        const active = other === tab;
-        other.classList.toggle("is-active", active);
-        other.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      document.querySelectorAll(".menu-card").forEach(function (card) {
-        const show = filter === "all" || card.getAttribute("data-category") === filter;
-        card.classList.toggle("is-hidden", !show);
-      });
-    });
-  });
-
-  const navToggle = document.getElementById("nav-toggle");
+  const toggle = document.getElementById("nav-toggle");
   const drawer = document.getElementById("mobile-drawer");
   const backdrop = document.getElementById("drawer-backdrop");
-  const drawerClose = document.getElementById("drawer-close");
-
   function setDrawer(open) {
+    toggle.setAttribute("aria-expanded", String(open));
     drawer.hidden = !open;
     backdrop.hidden = !open;
-    drawer.setAttribute("aria-hidden", open ? "false" : "true");
-    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    document.body.style.overflow = open ? "hidden" : "";
   }
+  toggle.addEventListener("click", () => setDrawer(drawer.hidden));
+  document.getElementById("drawer-close").addEventListener("click", () => setDrawer(false));
+  backdrop.addEventListener("click", () => setDrawer(false));
+  drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
 
-  navToggle.addEventListener("click", function () {
-    setDrawer(drawer.hidden);
-  });
-  drawerClose.addEventListener("click", function () {
-    setDrawer(false);
-  });
-  backdrop.addEventListener("click", function () {
-    setDrawer(false);
-  });
-  drawer.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      setDrawer(false);
-    });
-  });
-
-  document.querySelectorAll(".faq-q").forEach(function (button) {
-    button.addEventListener("click", function () {
-      const expanded = button.getAttribute("aria-expanded") === "true";
-      const panel = document.getElementById(button.getAttribute("aria-controls"));
-      document.querySelectorAll(".faq-q").forEach(function (other) {
-        other.setAttribute("aria-expanded", "false");
-        document.getElementById(other.getAttribute("aria-controls")).hidden = true;
+  document.querySelectorAll(".filter-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".filter-tab").forEach((t) => {
+        t.classList.toggle("is-active", t === tab);
+        t.setAttribute("aria-selected", String(t === tab));
       });
-      if (!expanded) {
-        button.setAttribute("aria-expanded", "true");
-        panel.hidden = false;
-      }
+      document.querySelectorAll(".menu-card").forEach((card) => {
+        card.hidden = !(tab.dataset.filter === "all" || card.dataset.category === tab.dataset.filter);
+      });
     });
   });
 
-  const today = new Date();
-  const iso = today.toISOString().slice(0, 10);
-  pickupDate.min = iso;
-
-  function showError(message) {
-    formError.hidden = false;
-    formError.textContent = message;
+  function renderTray() {
+    const list = document.getElementById("tray-list");
+    const ids = Object.keys(tray);
+    list.innerHTML = "";
+    let count = 0;
+    let total = 0;
+    ids.forEach((id) => {
+      const qty = tray[id];
+      count += qty;
+      total += MENU[id].price * qty;
+      const li = document.createElement("li");
+      li.innerHTML = "<span>" + MENU[id].name + "</span><span class='qty'><button type='button' data-dec='" + id + "'>−</button><strong>" + qty + "</strong><button type='button' data-inc='" + id + "'>+</button></span>";
+      list.appendChild(li);
+    });
+    document.getElementById("tray-count").textContent = String(count);
+    document.getElementById("tray-subtotal").textContent = peso(total);
+    document.getElementById("tray-empty-note").hidden = ids.length > 0;
+    list.querySelectorAll("[data-inc]").forEach((btn) => btn.addEventListener("click", () => { tray[btn.dataset.inc] += 1; renderTray(); }));
+    list.querySelectorAll("[data-dec]").forEach((btn) => btn.addEventListener("click", () => {
+      tray[btn.dataset.dec] -= 1;
+      if (tray[btn.dataset.dec] <= 0) delete tray[btn.dataset.dec];
+      renderTray();
+    }));
   }
 
-  function validMobile(value) {
-    const digits = value.replace(/\D/g, "");
-    return /^(09\d{9}|639\d{9})$/.test(digits);
-  }
+  document.querySelectorAll("[data-add]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tray[btn.dataset.add] = (tray[btn.dataset.add] || 0) + 1;
+      renderTray();
+    });
+  });
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    formError.hidden = true;
-
-    if (cartCount() === 0) {
-      showError("Add at least one item to the pre-order tray before sending the inquiry.");
-      return;
-    }
-
-    const date = pickupDate.value;
+  const form = document.getElementById("preorder-form");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const err = document.getElementById("form-error");
+    err.hidden = true;
+    const date = document.getElementById("pickup-date").value;
     const time = document.getElementById("pickup-time").value;
-    const typeInput = form.querySelector('input[name="orderType"]:checked');
+    const type = form.querySelector('input[name="orderType"]:checked');
     const name = document.getElementById("customer-name").value.trim();
     const mobile = document.getElementById("mobile-number").value.trim();
-    const notes = document.getElementById("order-notes").value.trim();
-
-    if (!date) {
-      showError("Choose a pickup date.");
+    if (!Object.keys(tray).length || !date || !time || !type || !name || !mobile) {
+      err.hidden = false;
+      err.textContent = "Add at least one tray item and complete pickup date, window, order type, name, and mobile.";
       return;
     }
-    if (!time) {
-      showError("Choose a pickup time window.");
-      return;
-    }
-    if (!typeInput) {
-      showError("Choose an order type.");
-      return;
-    }
-    if (name.length < 2) {
-      showError("Enter the customer name.");
-      return;
-    }
-    if (!validMobile(mobile)) {
-      showError("Enter a valid Philippine mobile number, such as 09171234567.");
-      return;
-    }
-
-    const items = Object.keys(cart)
-      .map(function (id) {
-        return cart[id] + " × " + PRODUCTS[id].name + " (" + peso(PRODUCTS[id].price * cart[id]) + ")";
-      })
-      .join("<br>");
-
-    confirmList.innerHTML =
-      "<div><dt>Customer</dt><dd>" +
-      name +
-      "</dd></div>" +
-      "<div><dt>Mobile</dt><dd>" +
-      mobile +
-      "</dd></div>" +
-      "<div><dt>Order type</dt><dd>" +
-      typeInput.value +
-      "</dd></div>" +
-      "<div><dt>Pickup</dt><dd>" +
-      date +
-      " · " +
-      time +
-      "</dd></div>" +
-      "<div><dt>Tray</dt><dd>" +
-      items +
-      "</dd></div>" +
-      "<div><dt>Illustrative subtotal</dt><dd>" +
-      peso(cartSubtotal()) +
-      "</dd></div>" +
-      "<div><dt>Notes</dt><dd>" +
-      (notes || "None") +
-      "</dd></div>";
-
-    confirmPanel.hidden = false;
-    confirmPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    const items = Object.keys(tray).map((id) => MENU[id].name + " × " + tray[id]).join(", ");
+    const total = Object.keys(tray).reduce((sum, id) => sum + MENU[id].price * tray[id], 0);
+    const list = document.getElementById("confirm-list");
+    list.innerHTML = "";
+    [["Tray", items], ["Pickup", date + " · " + time], ["Order type", type.value], ["Name", name], ["Mobile", mobile], ["Sample subtotal", peso(total)]].forEach(([k, v]) => {
+      list.insertAdjacentHTML("beforeend", "<dt>" + k + "</dt><dd>" + v + "</dd>");
+    });
+    form.hidden = true;
+    document.querySelector(".tray-panel").hidden = true;
+    document.getElementById("confirm-panel").hidden = false;
+  });
+  document.getElementById("confirm-reset").addEventListener("click", () => {
+    Object.keys(tray).forEach((id) => delete tray[id]);
+    form.reset();
+    form.hidden = false;
+    document.querySelector(".tray-panel").hidden = false;
+    document.getElementById("confirm-panel").hidden = true;
+    renderTray();
   });
 
-  document.getElementById("confirm-reset").addEventListener("click", function () {
-    Object.keys(cart).forEach(function (id) {
-      delete cart[id];
+  document.querySelectorAll(".faq-q").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.getAttribute("aria-controls"));
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      panel.hidden = open;
     });
-    form.reset();
-    pickupDate.min = iso;
-    confirmPanel.hidden = true;
-    formError.hidden = true;
-    renderTray();
-    document.getElementById("preorder").scrollIntoView({ behavior: "smooth" });
   });
 
   renderTray();
