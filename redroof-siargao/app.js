@@ -1,499 +1,232 @@
 (function () {
   const VILLAS = {
-    "palm-garden": { name: "Palm Garden Room", capacity: 2, low: 3800, peak: 4900 },
-    "coconut-shade": { name: "Coconut Shade Bungalow", capacity: 3, low: 4600, peak: 5800 },
-    "redroof-pool": { name: "Redroof Pool Villa", capacity: 4, low: 7400, peak: 9200 },
-    "terrace-pool": { name: "Terrace Pool Suite", capacity: 3, low: 6200, peak: 7800 },
-    "family-wing": { name: "Family Wing", capacity: 8, low: 12500, peak: 15800 },
-    "entire-villa": { name: "Entire Redroof Villa", capacity: 16, low: 28000, peak: 36500 },
+    "palm-garden": { name: "Palm Garden Room", peak: 4900, low: 3900, capacity: 2 },
+    "coconut-shade": { name: "Coconut Shade Bungalow", peak: 5800, low: 4600, capacity: 3 },
+    "redroof-pool": { name: "Redroof Pool Villa", peak: 9200, low: 7400, capacity: 4 },
+    "terrace-pool": { name: "Terrace Pool Suite", peak: 7800, low: 6200, capacity: 3 },
+    "family-wing": { name: "Family Wing", peak: 15800, low: 12600, capacity: 8 },
+    "entire-villa": { name: "Entire Redroof Villa", peak: 36500, low: 29200, capacity: 16 },
   };
-
   const ADDONS = {
-    "airport-van": { name: "Sayak Airport Van Transfer", price: 1800, unit: "flat" },
-    motorbike: { name: "Motorbike Rental", price: 450, unit: "night" },
-    "surf-lesson": { name: "Surf Lesson", price: 1500, unit: "guest" },
+    "airport-van": { name: "Sayak Airport Van Transfer", amount: 1800, perNight: false, perGuest: false },
+    motorbike: { name: "Motorbike Rental", amount: 450, perNight: true, perGuest: false },
+    "surf-lesson": { name: "Surf Lesson", amount: 1500, perNight: false, perGuest: true },
+  };
+  const FORECAST = {
+    today: { swell: "4–6 ft · mid tide rising", tide: "High 6:40 AM · Low 12:55 PM", wind: "ENE 8 kt · offshore sample", window: "Dawn patrol looks cleaner" },
+    tomorrow: { swell: "3–5 ft · high tide morning", tide: "High 7:25 AM · Low 1:40 PM", wind: "E 10 kt · light sample", window: "Late morning still rideable" },
+    weekend: { swell: "5–7 ft · dropping tide", tide: "High 8:10 AM · Low 2:20 PM", wind: "NE 12 kt · sample gusts", window: "Experienced surfers only" },
   };
 
-  const galleryItems = [
-    {
-      src: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=2000&q=80",
-      alt: "Illustrative oceanfront infinity pool with palms",
-      caption: "Palm pool and ocean — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative tropical pool and pavilion roofs",
-      caption: "Poolside villas — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative sunlit wooden island bedroom",
-      caption: "Sunlit bedroom — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative wooden suite interior",
-      caption: "Garden suite — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative dusk pool with cabanas and palms",
-      caption: "Pool at dusk — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative island pavilion with a red roof",
-      caption: "Red-roof pavilion — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1565565978731-f9e8cd35a317?auto=format&fit=crop&w=1800&q=80",
-      alt: "Aerial view of a palm-lined road on Siargao",
-      caption: "Siargao palm road — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1530870110042-98b2cb110834?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative surfer riding a tropical wave",
-      caption: "Island surf — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative palm trees on a pale tropical beach",
-      caption: "Beach palms — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative aerial view of boats in clear island water",
-      caption: "Island boats — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative wooden deck beside a tropical pool",
-      caption: "Pool deck — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative tropical shoreline with palm fronds",
-      caption: "Clear shallows — illustrative concept photography",
-    },
-  ];
+  const peso = (n) => "₱" + Math.round(n).toLocaleString("en-PH");
+  let season = "peak";
 
-  const peso = new Intl.NumberFormat("en-PH", {
-    style: "currency",
-    currency: "PHP",
-    maximumFractionDigits: 0,
-  });
-
-  const navToggle = document.querySelector(".nav-toggle");
+  const toggle = document.querySelector(".nav-toggle");
   const drawer = document.getElementById("mobile-drawer");
   const backdrop = document.getElementById("drawer-backdrop");
-  const drawerClose = document.querySelector(".drawer-close");
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const seasonButtons = document.querySelectorAll(".season-btn");
-  const villaCards = document.querySelectorAll(".villa-card");
-  const filterEmpty = document.getElementById("filter-empty");
-  const villaSelect = document.getElementById("villa-select");
-  const seasonSelect = document.getElementById("season-select");
-  const checkInInput = document.getElementById("check-in");
-  const checkOutInput = document.getElementById("check-out");
-  const guestsInput = document.getElementById("guests");
-  const form = document.getElementById("booking-form");
-  const formError = document.getElementById("form-error");
-  const nightsValue = document.getElementById("nights-value");
-  const totalValue = document.getElementById("total-value");
-  const savingsValue = document.getElementById("savings-value");
-  const confirmCard = document.getElementById("confirm-card");
-  const confirmDetails = document.getElementById("confirm-details");
-  const resetForm = document.getElementById("reset-form");
-  const galleryButtons = document.querySelectorAll(".gallery-item");
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImage = document.getElementById("lightbox-image");
-  const lightboxCaption = document.getElementById("lightbox-caption");
-  const faqButtons = document.querySelectorAll(".faq-btn");
-
-  let catalogSeason = "peak";
-  let seasonManual = false;
-  let lightboxIndex = 0;
-  let lastFocus = null;
-
-  const today = startOfDay(new Date());
-
-  function startOfDay(date) {
-    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  }
-
-  function toISO(date) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    const d = String(date.getDate()).padStart(2, "0");
-    return y + "-" + m + "-" + d;
-  }
-
-  function parseISO(value) {
-    if (!value) return null;
-    const parts = value.split("-").map(Number);
-    if (parts.length !== 3) return null;
-    return new Date(parts[0], parts[1] - 1, parts[2]);
-  }
-
-  function nightsBetween(start, end) {
-    return Math.round((end - start) / 86400000);
-  }
-
-  function seasonFromDate(value) {
-    const date = parseISO(value);
-    if (!date) return catalogSeason;
-    const month = date.getMonth() + 1;
-    return month >= 6 && month <= 11 ? "low" : "peak";
-  }
-
-  function villaRate(villaKey, season) {
-    const villa = VILLAS[villaKey];
-    if (!villa) return 0;
-    return season === "low" ? villa.low : villa.peak;
-  }
-
   function setDrawer(open) {
-    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    toggle.setAttribute("aria-expanded", String(open));
     drawer.hidden = !open;
-    drawer.setAttribute("aria-hidden", open ? "false" : "true");
     backdrop.hidden = !open;
     document.body.style.overflow = open ? "hidden" : "";
-    if (open) drawerClose.focus();
-    else navToggle.focus();
   }
+  toggle.addEventListener("click", () => setDrawer(drawer.hidden));
+  document.querySelector(".drawer-close").addEventListener("click", () => setDrawer(false));
+  backdrop.addEventListener("click", () => setDrawer(false));
+  drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
 
-  function applyCatalogSeason(season) {
-    catalogSeason = season;
-    seasonButtons.forEach(function (button) {
-      const active = button.dataset.season === season;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", active ? "true" : "false");
+  document.querySelectorAll(".surf-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".surf-tab").forEach((t) => {
+        t.classList.toggle("is-active", t === tab);
+        t.setAttribute("aria-selected", String(t === tab));
+      });
+      const data = FORECAST[tab.dataset.day];
+      document.getElementById("surf-swell").textContent = data.swell;
+      document.getElementById("surf-tide").textContent = data.tide;
+      document.getElementById("surf-wind").textContent = data.wind;
+      document.getElementById("surf-window").textContent = data.window;
     });
-    villaCards.forEach(function (card) {
-      const rateEl = card.querySelector("[data-rate]");
-      rateEl.textContent = peso.format(villaRate(card.dataset.villa, season));
+  });
+
+  function applySeason(next) {
+    season = next;
+    document.querySelectorAll(".season-btn").forEach((btn) => {
+      const on = btn.dataset.season === season;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", String(on));
     });
-    Array.prototype.forEach.call(villaSelect.options, function (option) {
-      if (!option.value) return;
-      option.textContent = VILLAS[option.value].name + " — " + peso.format(villaRate(option.value, seasonSelect.value || season)) + " sample / night";
+    document.getElementById("season-select").value = season;
+    document.querySelectorAll(".villa-card").forEach((card) => {
+      const villa = VILLAS[card.dataset.villa];
+      card.querySelector("[data-rate]").textContent = peso(villa[season]);
     });
+    updateEstimate();
   }
+  document.querySelectorAll(".season-btn").forEach((btn) => btn.addEventListener("click", () => applySeason(btn.dataset.season)));
 
-  function applyFilter(filter) {
-    let visible = 0;
-    filterButtons.forEach(function (button) {
-      const active = button.dataset.filter === filter;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", active ? "true" : "false");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      let shown = 0;
+      document.querySelectorAll(".villa-card").forEach((card) => {
+        const match = btn.dataset.filter === "all" || card.dataset.category === btn.dataset.filter;
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+      document.getElementById("filter-empty").hidden = shown > 0;
     });
-    villaCards.forEach(function (card) {
-      const show = filter === "all" || card.dataset.category === filter;
-      card.hidden = !show;
-      if (show) visible += 1;
+  });
+
+  document.querySelectorAll(".select-villa").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById("villa-select").value = btn.dataset.villa;
+      updateEstimate();
+      document.getElementById("book").scrollIntoView({ behavior: "smooth" });
     });
-    filterEmpty.hidden = visible !== 0;
+  });
+
+  function nightsBetween(a, b) {
+    return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
   }
-
-  function selectedAddons() {
-    return Array.prototype.map.call(form.querySelectorAll('input[name="addon"]:checked'), function (input) {
-      return input.value;
-    });
-  }
-
-  function addonTotal(nights, guests) {
-    return selectedAddons().reduce(function (sum, key) {
-      const addon = ADDONS[key];
-      if (!addon) return sum;
-      if (addon.unit === "night") return sum + addon.price * nights;
-      if (addon.unit === "guest") return sum + addon.price * guests;
-      return sum + addon.price;
-    }, 0);
+  function seasonFromDate(value) {
+    if (!value) return season;
+    const month = Number(value.slice(5, 7));
+    return month === 12 || month <= 5 ? "peak" : "low";
   }
 
   function updateEstimate() {
-    const villaKey = villaSelect.value;
-    const season = seasonSelect.value;
-    const start = parseISO(checkInInput.value);
-    const end = parseISO(checkOutInput.value);
-    const guests = Number(guestsInput.value) || 0;
-
-    Array.prototype.forEach.call(villaSelect.options, function (option) {
-      if (!option.value) return;
-      option.textContent = VILLAS[option.value].name + " — " + peso.format(villaRate(option.value, season)) + " sample / night";
-    });
-
-    if (!villaKey || !start || !end || end <= start) {
-      nightsValue.textContent = "—";
-      totalValue.textContent = "Select dates and a villa";
-      savingsValue.textContent = "Direct-booking savings appear after a villa and dates are set.";
-      return;
+    const villaId = document.getElementById("villa-select").value;
+    const cin = document.getElementById("check-in").value;
+    const cout = document.getElementById("check-out").value;
+    const guests = Number(document.getElementById("guests").value) || 1;
+    const nightsEl = document.getElementById("nights-value");
+    const totalEl = document.getElementById("total-value");
+    const saveEl = document.getElementById("savings-value");
+    if (!villaId || !cin || !cout) {
+      nightsEl.textContent = "—";
+      totalEl.textContent = "Select dates and a villa";
+      saveEl.textContent = "Direct-booking savings appear after a villa and dates are set.";
+      return 0;
     }
-
-    const nights = nightsBetween(start, end);
-    const stay = villaRate(villaKey, season) * nights;
-    const extras = addonTotal(nights, guests);
+    const nights = nightsBetween(cin, cout);
+    if (nights < 1) {
+      nightsEl.textContent = "—";
+      totalEl.textContent = "Check-out must be after check-in";
+      return 0;
+    }
+    const stay = VILLAS[villaId][season] * nights;
+    let extras = 0;
+    document.querySelectorAll("[data-addon]").forEach((box) => {
+      if (!box.checked) return;
+      const add = ADDONS[box.dataset.addon];
+      extras += add.amount * (add.perNight ? nights : 1) * (add.perGuest ? guests : 1);
+    });
     const total = stay + extras;
-    const savings = Math.round(stay * 0.12);
-
-    nightsValue.textContent = String(nights);
-    totalValue.textContent = peso.format(total);
-    savingsValue.textContent = "Illustrative direct-booking savings: " + peso.format(savings) + " on the villa stay, skipping typical Airbnb guest service fees.";
+    nightsEl.textContent = String(nights);
+    totalEl.textContent = peso(total) + " sample";
+    saveEl.textContent = "Illustrative 12% direct-booking savings on the villa stay: " + peso(stay * 0.12);
+    return total;
   }
 
-  function showError(message) {
-    formError.hidden = !message;
-    formError.textContent = message || "";
-  }
-
-  function selectVilla(villaKey) {
-    villaSelect.value = villaKey;
-    const villa = VILLAS[villaKey];
-    if (villa) {
-      guestsInput.max = String(villa.capacity);
-      if (Number(guestsInput.value) > villa.capacity) guestsInput.value = String(villa.capacity);
-    }
-    seasonSelect.value = catalogSeason;
-    seasonManual = false;
-    updateEstimate();
-    document.getElementById("book").scrollIntoView({ behavior: "smooth", block: "start" });
-    villaSelect.focus();
-  }
-
-  function openLightbox(index) {
-    lightboxIndex = index;
-    const item = galleryItems[index];
-    lightboxImage.src = item.src;
-    lightboxImage.alt = item.alt;
-    lightboxCaption.textContent = item.caption;
-    lastFocus = document.activeElement;
-    lightbox.hidden = false;
-    lightbox.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    lightbox.querySelector(".lightbox-close").focus();
-  }
-
-  function closeLightbox() {
-    lightbox.hidden = true;
-    lightbox.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
-  }
-
-  function stepLightbox(delta) {
-    const next = (lightboxIndex + delta + galleryItems.length) % galleryItems.length;
-    openLightbox(next);
-  }
-
-  navToggle.addEventListener("click", function () {
-    setDrawer(drawer.hidden);
+  document.getElementById("check-in").addEventListener("change", () => {
+    applySeason(seasonFromDate(document.getElementById("check-in").value));
   });
-  drawerClose.addEventListener("click", function () {
-    setDrawer(false);
-  });
-  backdrop.addEventListener("click", function () {
-    setDrawer(false);
-  });
-  drawer.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      setDrawer(false);
+  ["villa-select", "season-select", "check-out", "guests"].forEach((id) => {
+    document.getElementById(id).addEventListener("change", () => {
+      if (id === "season-select") applySeason(document.getElementById("season-select").value);
+      else updateEstimate();
     });
   });
+  document.querySelectorAll("[data-addon]").forEach((box) => box.addEventListener("change", updateEstimate));
 
-  filterButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      applyFilter(button.dataset.filter);
-    });
-  });
-
-  seasonButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      applyCatalogSeason(button.dataset.season);
-      if (!seasonManual) seasonSelect.value = button.dataset.season;
-      updateEstimate();
-    });
-  });
-
-  document.querySelectorAll(".select-villa").forEach(function (button) {
-    button.addEventListener("click", function () {
-      selectVilla(button.dataset.villa);
-    });
-  });
-
-  villaSelect.addEventListener("change", function () {
-    const villa = VILLAS[villaSelect.value];
-    guestsInput.max = villa ? String(villa.capacity) : "16";
-    updateEstimate();
-  });
-
-  seasonSelect.addEventListener("change", function () {
-    seasonManual = true;
-    updateEstimate();
-  });
-
-  checkInInput.min = toISO(today);
-  checkOutInput.min = toISO(today);
-
-  checkInInput.addEventListener("change", function () {
-    if (!seasonManual && checkInInput.value) {
-      seasonSelect.value = seasonFromDate(checkInInput.value);
-    }
-    if (checkInInput.value) {
-      const nextDay = parseISO(checkInInput.value);
-      nextDay.setDate(nextDay.getDate() + 1);
-      checkOutInput.min = toISO(nextDay);
-    }
-    updateEstimate();
-  });
-
-  checkOutInput.addEventListener("change", updateEstimate);
-  guestsInput.addEventListener("input", updateEstimate);
-  form.querySelectorAll('input[name="addon"]').forEach(function (input) {
-    input.addEventListener("change", updateEstimate);
-  });
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    showError("");
-
-    const villaKey = villaSelect.value;
-    const villa = VILLAS[villaKey];
-    const start = parseISO(checkInInput.value);
-    const end = parseISO(checkOutInput.value);
-    const guests = Number(guestsInput.value);
+  const form = document.getElementById("booking-form");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const err = document.getElementById("form-error");
+    err.hidden = true;
+    const villaId = document.getElementById("villa-select").value;
+    const cin = document.getElementById("check-in").value;
+    const cout = document.getElementById("check-out").value;
     const name = document.getElementById("guest-name").value.trim();
     const contact = document.getElementById("contact").value.trim();
-    const notes = document.getElementById("notes").value.trim();
-
-    if (!villa) {
-      showError("Select a villa to continue.");
-      villaSelect.focus();
+    const guests = Number(document.getElementById("guests").value);
+    if (!villaId || !cin || !cout || !name || !contact) {
+      err.hidden = false;
+      err.textContent = "Please complete villa, dates, name, and contact.";
       return;
     }
-    if (!start || !end) {
-      showError("Choose both a check-in and a check-out date.");
+    if (nightsBetween(cin, cout) < 1) {
+      err.hidden = false;
+      err.textContent = "Check-out must be after check-in.";
       return;
     }
-    if (start < today) {
-      showError("Check-in cannot be in the past.");
-      checkInInput.focus();
+    if (guests > VILLAS[villaId].capacity) {
+      err.hidden = false;
+      err.textContent = "Guest count exceeds the sample occupancy for this villa.";
       return;
     }
-    if (end <= start) {
-      showError("Check-out must be after check-in.");
-      checkOutInput.focus();
-      return;
-    }
-    if (!guests || guests < 1 || guests > villa.capacity) {
-      showError("Guest count must fit the selected villa, up to " + villa.capacity + ".");
-      guestsInput.focus();
-      return;
-    }
-    if (!name) {
-      showError("Enter the guest name.");
-      document.getElementById("guest-name").focus();
-      return;
-    }
-    if (!contact) {
-      showError("Enter an email or WhatsApp number.");
-      document.getElementById("contact").focus();
-      return;
-    }
-
-    const nights = nightsBetween(start, end);
-    const season = seasonSelect.value;
-    const stay = villaRate(villaKey, season) * nights;
-    const extras = addonTotal(nights, guests);
-    const addons = selectedAddons().map(function (key) {
-      return ADDONS[key].name;
+    const total = updateEstimate();
+    const details = document.getElementById("confirm-details");
+    details.innerHTML = "";
+    [["Villa", VILLAS[villaId].name], ["Season", season], ["Dates", cin + " to " + cout], ["Guests", String(guests)], ["Name", name], ["Contact", contact], ["Sample total", peso(total)]].forEach(([k, v]) => {
+      details.insertAdjacentHTML("beforeend", "<dt>" + k + "</dt><dd>" + v + "</dd>");
     });
-
-    confirmDetails.innerHTML = "";
-    [
-      ["Villa", villa.name],
-      ["Season", season === "low" ? "Low Season sample rates" : "Peak Season sample rates"],
-      ["Check-in", checkInInput.value],
-      ["Check-out", checkOutInput.value],
-      ["Nights", String(nights)],
-      ["Guests", String(guests)],
-      ["Add-ons", addons.length ? addons.join(", ") : "None"],
-      ["Guest", name],
-      ["Contact", contact],
-      ["Notes", notes || "None"],
-      ["Illustrative total", peso.format(stay + extras)],
-      ["Direct-booking savings", peso.format(Math.round(stay * 0.12)) + " illustrative"],
-    ].forEach(function (row) {
-      const wrap = document.createElement("div");
-      const dt = document.createElement("dt");
-      const dd = document.createElement("dd");
-      dt.textContent = row[0];
-      dd.textContent = row[1];
-      wrap.appendChild(dt);
-      wrap.appendChild(dd);
-      confirmDetails.appendChild(wrap);
-    });
-
     form.hidden = true;
-    confirmCard.hidden = false;
-    confirmCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("confirm-card").hidden = false;
   });
-
-  resetForm.addEventListener("click", function () {
+  document.getElementById("reset-form").addEventListener("click", () => {
     form.reset();
     form.hidden = false;
-    confirmCard.hidden = true;
-    seasonManual = false;
-    seasonSelect.value = catalogSeason;
-    guestsInput.max = "16";
-    showError("");
-    updateEstimate();
+    document.getElementById("confirm-card").hidden = true;
+    applySeason("peak");
   });
 
-  galleryButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      openLightbox(Number(button.dataset.index));
+  document.querySelectorAll(".faq-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.getAttribute("aria-controls"));
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      panel.hidden = open;
     });
   });
 
-  lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
-  lightbox.querySelector(".lightbox-prev").addEventListener("click", function () {
-    stepLightbox(-1);
-  });
-  lightbox.querySelector(".lightbox-next").addEventListener("click", function () {
-    stepLightbox(1);
-  });
-  lightbox.addEventListener("click", function (event) {
-    if (event.target === lightbox) closeLightbox();
-  });
-
-  faqButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      const expanded = button.getAttribute("aria-expanded") === "true";
-      faqButtons.forEach(function (other) {
-        other.setAttribute("aria-expanded", "false");
-        document.getElementById(other.getAttribute("aria-controls")).hidden = true;
-      });
-      if (!expanded) {
-        button.setAttribute("aria-expanded", "true");
-        document.getElementById(button.getAttribute("aria-controls")).hidden = false;
-      }
-    });
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && !drawer.hidden) {
-      setDrawer(false);
-    }
+  const items = Array.from(document.querySelectorAll(".gallery-item")).map((btn) => ({
+    src: btn.querySelector("img").src.replace(/w=\d+/, "w=1600"),
+    alt: btn.querySelector("img").alt,
+    caption: btn.querySelector("span").textContent + " — illustrative concept photography",
+  }));
+  const lightbox = document.getElementById("lightbox");
+  let index = 0;
+  function show(i) {
+    index = (i + items.length) % items.length;
+    document.getElementById("lightbox-image").src = items[index].src;
+    document.getElementById("lightbox-image").alt = items[index].alt;
+    document.getElementById("lightbox-caption").textContent = items[index].caption;
+  }
+  function openBox(i) {
+    show(i);
+    lightbox.hidden = false;
+    lightbox.setAttribute("aria-hidden", "false");
+  }
+  function closeBox() {
+    lightbox.hidden = true;
+    lightbox.setAttribute("aria-hidden", "true");
+  }
+  document.querySelectorAll(".gallery-item").forEach((btn) => btn.addEventListener("click", () => openBox(Number(btn.dataset.index))));
+  document.querySelector(".lightbox-close").addEventListener("click", closeBox);
+  document.querySelector(".lightbox-prev").addEventListener("click", () => show(index - 1));
+  document.querySelector(".lightbox-next").addEventListener("click", () => show(index + 1));
+  document.addEventListener("keydown", (e) => {
     if (lightbox.hidden) return;
-    if (event.key === "Escape") closeLightbox();
-    if (event.key === "ArrowRight") stepLightbox(1);
-    if (event.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "Escape") closeBox();
+    if (e.key === "ArrowLeft") show(index - 1);
+    if (e.key === "ArrowRight") show(index + 1);
   });
 
-  applyCatalogSeason("peak");
-  applyFilter("all");
-  seasonSelect.value = seasonFromDate(toISO(today));
-  catalogSeason = seasonSelect.value;
-  applyCatalogSeason(catalogSeason);
-  updateEstimate();
+  applySeason("peak");
 })();

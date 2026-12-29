@@ -1,212 +1,143 @@
 (function () {
+  const REGIONS = {
+    front: {
+      cat: "Alignment & restoration",
+      title: "Front teeth",
+      copy: "Cosmetic and restorative conversations often start with color, shape, and everyday comfort. The clinic’s published principle is to conserve natural tooth structure whenever treatment allows.",
+      services: ["Cosmetic Dentistry", "Restorative Dentistry", "Orthodontics"],
+    },
+    bite: {
+      cat: "Alignment & Bite",
+      title: "Bite and jaw",
+      copy: "Bite alignment and jaw-joint comfort are listed as coordinated specialties. This explorer only helps you name the visit; the clinic confirms the plan in person.",
+      services: ["Orthodontics", "TMJ Disorder Management"],
+    },
+    molars: {
+      cat: "Implants & Restoration",
+      title: "Molars and missing teeth",
+      copy: "Chewing comfort, replacement of missing teeth, and surgical care when a tooth cannot be kept are grouped here as sample visit types.",
+      services: ["Oral Implantology", "Prosthodontics", "Oral Surgery", "Endodontics"],
+    },
+    gums: {
+      cat: "Preventive & Family",
+      title: "Gums and supporting bone",
+      copy: "Periodontal care covers the gums and supporting bone, from early inflammation to more involved treatment.",
+      services: ["Periodontics"],
+    },
+    kids: {
+      cat: "Preventive & Family",
+      title: "Children’s visits",
+      copy: "Pedodontics covers gentle first visits, prevention, and treatment paced to a young patient’s comfort. A parent or guardian should accompany a child.",
+      services: ["Pedodontics"],
+    },
+  };
+
   const navToggle = document.getElementById("nav-toggle");
-  const siteNav = document.getElementById("site-nav");
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const services = document.querySelectorAll(".service");
-  const filterEmpty = document.getElementById("filter-empty");
-  const form = document.getElementById("booking-form");
-  const confirmCard = document.getElementById("confirm-card");
-  const confirmSummary = document.getElementById("confirm-summary");
-  const bookAnother = document.getElementById("book-another");
-  const serviceSelect = document.getElementById("service");
-  const dateInput = document.getElementById("date");
-
-  const today = new Date();
-  const yyyy = today.getFullYear();
-  const mm = String(today.getMonth() + 1).padStart(2, "0");
-  const dd = String(today.getDate()).padStart(2, "0");
-  dateInput.min = yyyy + "-" + mm + "-" + dd;
-
-  function closeMenu() {
-    siteNav.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
-  }
-
-  navToggle.addEventListener("click", function () {
-    const open = siteNav.classList.toggle("is-open");
+  const sideNav = document.getElementById("site-nav");
+  navToggle.addEventListener("click", () => {
+    const open = !sideNav.classList.contains("is-open");
+    sideNav.classList.toggle("is-open", open);
     navToggle.setAttribute("aria-expanded", String(open));
   });
+  sideNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+    sideNav.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+  }));
 
-  siteNav.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", closeMenu);
+  function fillService(name) {
+    document.getElementById("service").value = name;
+    document.getElementById("hero-service").value = name;
+    document.getElementById("appointment").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function renderRegion(key) {
+    const region = REGIONS[key];
+    document.getElementById("tooth-cat").textContent = region.cat;
+    document.getElementById("tooth-title").textContent = region.title;
+    document.getElementById("tooth-copy").textContent = region.copy;
+    const wrap = document.getElementById("tooth-services");
+    wrap.innerHTML = "";
+    region.services.forEach((name) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "text-link";
+      btn.textContent = "Book " + name;
+      btn.addEventListener("click", () => fillService(name));
+      wrap.appendChild(btn);
+    });
+  }
+  document.querySelectorAll(".tooth-hotspots button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tooth-hotspots button").forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderRegion(btn.dataset.region);
+    });
   });
+  renderRegion("front");
 
-  filterButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      const filter = button.getAttribute("data-filter");
-      filterButtons.forEach(function (other) {
-        const active = other === button;
-        other.classList.toggle("is-active", active);
-        other.setAttribute("aria-pressed", String(active));
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
       });
-
-      let visible = 0;
-      services.forEach(function (card) {
-        const match = filter === "all" || card.getAttribute("data-category") === filter;
+      let shown = 0;
+      document.querySelectorAll(".service").forEach((card) => {
+        const match = btn.dataset.filter === "all" || card.dataset.category === btn.dataset.filter;
         card.hidden = !match;
-        if (match) visible += 1;
+        if (match) shown += 1;
       });
-      filterEmpty.hidden = visible !== 0;
+      document.getElementById("filter-empty").hidden = shown > 0;
     });
   });
+  document.querySelectorAll(".book-service").forEach((btn) => btn.addEventListener("click", () => fillService(btn.dataset.service)));
 
-  document.querySelectorAll(".book-service").forEach(function (button) {
-    button.addEventListener("click", function () {
-      const service = button.getAttribute("data-service");
-      serviceSelect.value = service;
-      clearError("service");
-      document.getElementById("appointment").scrollIntoView({ behavior: "smooth", block: "start" });
-      serviceSelect.focus({ preventScroll: true });
-    });
+  document.getElementById("hero-book").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const value = document.getElementById("hero-service").value;
+    if (value) document.getElementById("service").value = value;
+    document.getElementById("appointment").scrollIntoView({ behavior: "smooth" });
   });
 
-  function setError(field, message) {
-    const error = document.getElementById("error-" + field);
-    if (!error) return;
-    error.hidden = !message;
-    error.textContent = message || "";
+  const form = document.getElementById("booking-form");
+  function setError(id, message) {
+    const el = document.getElementById(id);
+    el.hidden = !message;
+    el.textContent = message || "";
   }
-
-  function clearError(field) {
-    setError(field, "");
-  }
-
-  function isValidEmail(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  }
-
-  function isValidMobile(value) {
-    const digits = value.replace(/[^\d+]/g, "");
-    return /^(09\d{9}|\+639\d{9}|639\d{9})$/.test(digits);
-  }
-
-  function validate() {
-    let valid = true;
-    const name = form.name.value.trim();
-    const mobile = form.mobile.value.trim();
-    const email = form.email.value.trim();
-    const service = form.service.value;
-    const date = form.date.value;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const service = document.getElementById("service").value;
+    const date = document.getElementById("date").value;
     const time = form.querySelector('input[name="time"]:checked');
-
-    if (!service) {
-      setError("service", "Please choose a specialty.");
-      valid = false;
-    } else {
-      clearError("service");
-    }
-
-    if (!date) {
-      setError("date", "Please choose a preferred date.");
-      valid = false;
-    } else if (date < dateInput.min) {
-      setError("date", "Please choose today or a future date.");
-      valid = false;
-    } else {
-      clearError("date");
-    }
-
-    if (!time) {
-      setError("time", "Please choose a time slot.");
-      valid = false;
-    } else {
-      clearError("time");
-    }
-
-    if (name.length < 2) {
-      setError("name", "Please enter the patient’s name.");
-      valid = false;
-    } else {
-      clearError("name");
-    }
-
-    if (!isValidMobile(mobile)) {
-      setError("mobile", "Enter a Philippine mobile number, such as 09171234567.");
-      valid = false;
-    } else {
-      clearError("mobile");
-    }
-
-    if (!isValidEmail(email)) {
-      setError("email", "Please enter a valid email address.");
-      valid = false;
-    } else {
-      clearError("email");
-    }
-
-    return valid;
-  }
-
-  function formatDate(value) {
-    const parts = value.split("-");
-    const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    return date.toLocaleDateString("en-PH", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    });
-  }
-
-  function addSummaryRow(label, value) {
-    const row = document.createElement("div");
-    const dt = document.createElement("dt");
-    const dd = document.createElement("dd");
-    dt.textContent = label;
-    dd.textContent = value;
-    row.appendChild(dt);
-    row.appendChild(dd);
-    confirmSummary.appendChild(row);
-  }
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    if (!validate()) {
-      const firstError = form.querySelector(".field-error:not([hidden])");
-      if (firstError) firstError.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
-
-    const time = form.querySelector('input[name="time"]:checked').value;
-    const patientType = form.querySelector('input[name="patientType"]:checked').value;
-    const notes = form.notes.value.trim();
-
-    confirmSummary.innerHTML = "";
-    addSummaryRow("Patient", form.name.value.trim());
-    addSummaryRow("Patient type", patientType);
-    addSummaryRow("Specialty", form.service.value);
-    addSummaryRow("Preferred date", formatDate(form.date.value));
-    addSummaryRow("Time slot", time);
-    addSummaryRow("Mobile", form.mobile.value.trim());
-    addSummaryRow("Email", form.email.value.trim());
-    addSummaryRow("Notes", notes || "None provided");
-
+    const name = document.getElementById("name").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const email = document.getElementById("email").value.trim();
+    setError("error-service", service ? "" : "Select a specialty.");
+    setError("error-date", date ? "" : "Choose a preferred date.");
+    setError("error-time", time ? "" : "Choose a time slot.");
+    setError("error-name", name ? "" : "Enter the patient name.");
+    setError("error-mobile", mobile ? "" : "Enter a mobile number.");
+    setError("error-email", email ? "" : "Enter an email.");
+    if (!service || !date || !time || !name || !mobile || !email) return;
+    const summary = document.getElementById("confirm-summary");
+    summary.innerHTML = "";
+    [
+      ["Specialty", service],
+      ["Date", date],
+      ["Time", time.value],
+      ["Patient type", form.querySelector('input[name="patientType"]:checked').value],
+      ["Name", name],
+      ["Mobile", mobile],
+      ["Email", email],
+    ].forEach(([k, v]) => summary.insertAdjacentHTML("beforeend", "<dt>" + k + "</dt><dd>" + v + "</dd>"));
     form.hidden = true;
-    confirmCard.hidden = false;
-    confirmCard.focus();
+    const card = document.getElementById("confirm-card");
+    card.hidden = false;
+    card.focus();
   });
-
-  bookAnother.addEventListener("click", function () {
+  document.getElementById("book-another").addEventListener("click", () => {
     form.reset();
     form.hidden = false;
-    confirmCard.hidden = true;
-    dateInput.min = yyyy + "-" + mm + "-" + dd;
-    serviceSelect.focus();
-  });
-
-  ["service", "date", "name", "mobile", "email"].forEach(function (id) {
-    const field = document.getElementById(id);
-    field.addEventListener("input", function () {
-      clearError(id);
-    });
-    field.addEventListener("change", function () {
-      clearError(id);
-    });
-  });
-
-  form.querySelectorAll('input[name="time"]').forEach(function (input) {
-    input.addEventListener("change", function () {
-      clearError("time");
-    });
+    document.getElementById("confirm-card").hidden = true;
   });
 })();

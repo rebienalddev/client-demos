@@ -11,335 +11,244 @@
     "silvina-villa": { name: "Silvina Family Villa", rate: 18800, capacity: 14 },
   };
 
-  const ADDONS = {
-    bed: { name: "Extra bed", amount: 900, perNight: true },
-    breakfast: { name: "Breakfast for two", amount: 700, perNight: true },
-    transfer: { name: "Tagaytay airport / city transfer", amount: 2200, perNight: false },
-  };
-
-  const galleryItems = [
-    {
-      src: "https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=2000&q=80",
-      alt: "Illustrative timber cabin on a pine ridge",
-      caption: "Ridge cabin at dusk — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative mist moving through a pine forest",
-      caption: "Mist in the pines — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative wooden suite with garden doors",
-      caption: "Wooden suite — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative pine ridge and mountain path at sunrise",
-      caption: "Cool ridge path — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative garden pool lounge",
-      caption: "Pool lounge — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative bedroom with balcony doors",
-      caption: "Balcony room — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative terrace dining",
-      caption: "Terrace hour — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80",
-      alt: "Illustrative villa exterior at dusk",
-      caption: "Family villa — illustrative concept photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1800&q=80",
-      alt: "Illustrative cabin in the woods",
-      caption: "Timber cabin — illustrative concept photography",
-    },
-  ];
-
-  const peso = new Intl.NumberFormat("en-PH", {
-    style: "currency",
-    currency: "PHP",
-    maximumFractionDigits: 0,
+  const galleryItems = Array.from(document.querySelectorAll(".gallery-item")).map((btn) => {
+    const img = btn.querySelector("img");
+    return {
+      src: img.src.replace(/w=\d+/, "w=1600"),
+      alt: img.alt,
+      caption: (btn.querySelector("span") || {}).textContent + " — illustrative concept photography",
+    };
   });
 
-  const navToggle = document.querySelector(".nav-toggle");
+  const peso = (n) => "₱" + n.toLocaleString("en-PH");
+  const iso = (d) => d.toISOString().slice(0, 10);
+
+  const toggle = document.querySelector(".nav-toggle");
   const drawer = document.getElementById("mobile-drawer");
   const backdrop = document.querySelector(".drawer-backdrop");
-  const drawerClose = document.querySelector(".drawer-close");
-
   function setDrawer(open) {
+    toggle.setAttribute("aria-expanded", String(open));
     drawer.hidden = !open;
     backdrop.hidden = !open;
-    navToggle.setAttribute("aria-expanded", String(open));
-    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.style.overflow = open ? "hidden" : "";
   }
+  toggle.addEventListener("click", () => setDrawer(drawer.hidden));
+  document.querySelector(".drawer-close").addEventListener("click", () => setDrawer(false));
+  backdrop.addEventListener("click", () => setDrawer(false));
+  drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
 
-  navToggle.addEventListener("click", function () {
-    setDrawer(drawer.hidden);
-  });
-  drawerClose.addEventListener("click", function () {
-    setDrawer(false);
-  });
-  backdrop.addEventListener("click", function () {
-    setDrawer(false);
-  });
-  drawer.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      setDrawer(false);
-    });
-  });
-
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const roomCards = document.querySelectorAll(".room-card");
-  const filterEmpty = document.getElementById("filter-empty");
-
-  filterButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      const filter = button.dataset.filter;
-      filterButtons.forEach(function (item) {
-        const active = item === button;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-pressed", String(active));
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll(".room-card");
+  const empty = document.getElementById("filter-empty");
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
       });
-
-      let visible = 0;
-      roomCards.forEach(function (card) {
-        const match = filter === "all" || card.dataset.category === filter;
+      const key = btn.dataset.filter;
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = key === "all" || card.dataset.category === key;
         card.hidden = !match;
-        if (match) visible += 1;
+        if (match) shown += 1;
       });
-      filterEmpty.hidden = visible !== 0;
+      empty.hidden = shown > 0;
     });
   });
 
-  const roomSelect = document.getElementById("room-select");
-  const checkIn = document.getElementById("check-in");
-  const checkOut = document.getElementById("check-out");
-  const adults = document.getElementById("adults");
-  const kids = document.getElementById("kids");
-  const addonBed = document.getElementById("addon-bed");
-  const addonBreakfast = document.getElementById("addon-breakfast");
-  const addonTransfer = document.getElementById("addon-transfer");
-  const nightsValue = document.getElementById("nights-value");
-  const totalValue = document.getElementById("total-value");
-  const form = document.getElementById("booking-form");
-  const formError = document.getElementById("form-error");
-  const confirmCard = document.getElementById("confirm-card");
-  const confirmDetails = document.getElementById("confirm-details");
-  const resetForm = document.getElementById("reset-form");
-
-  function isoDate(date) {
-    const offset = date.getTimezoneOffset();
-    const local = new Date(date.getTime() - offset * 60000);
-    return local.toISOString().slice(0, 10);
-  }
-
-  const today = new Date();
-  const tomorrow = new Date();
-  tomorrow.setDate(today.getDate() + 1);
-  checkIn.min = isoDate(today);
-  checkOut.min = isoDate(tomorrow);
-
-  function parseDate(value) {
-    if (!value) return null;
-    const parts = value.split("-").map(Number);
-    return new Date(parts[0], parts[1] - 1, parts[2]);
-  }
-
-  function nightCount() {
-    const start = parseDate(checkIn.value);
-    const end = parseDate(checkOut.value);
-    if (!start || !end) return 0;
-    const diff = Math.round((end - start) / 86400000);
-    return diff > 0 ? diff : 0;
-  }
-
-  function guestCount() {
-    return Number(adults.value || 0) + Number(kids.value || 0);
-  }
-
-  function selectedAddons() {
-    const list = [];
-    if (addonBed.checked) list.push(ADDONS.bed);
-    if (addonBreakfast.checked) list.push(ADDONS.breakfast);
-    if (addonTransfer.checked) list.push(ADDONS.transfer);
-    return list;
-  }
-
-  function estimateTotal() {
-    const room = ROOMS[roomSelect.value];
-    const nights = nightCount();
-    if (!room || !nights) return null;
-    let total = room.rate * nights;
-    selectedAddons().forEach(function (addon) {
-      total += addon.perNight ? addon.amount * nights : addon.amount;
+  document.querySelectorAll(".select-room").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById("room-select").value = btn.dataset.room;
+      document.getElementById("avail-room").value = btn.dataset.room;
+      renderAvailability();
+      updateEstimate();
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
     });
-    return total;
+  });
+
+  const availRoom = document.getElementById("avail-room");
+  const availGrid = document.getElementById("avail-grid");
+  const availStatus = document.getElementById("avail-status");
+  let selectedNights = [];
+
+  function hashHeld(room, dayIndex) {
+    let h = 0;
+    const s = room + ":" + dayIndex;
+    for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return h % 5 === 0;
+  }
+
+  function nightsFromToday() {
+    const days = [];
+    const start = new Date();
+    start.setHours(12, 0, 0, 0);
+    for (let i = 1; i <= 14; i += 1) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      days.push(d);
+    }
+    return days;
+  }
+
+  function renderAvailability() {
+    const room = availRoom.value;
+    selectedNights = [];
+    availGrid.innerHTML = "";
+    nightsFromToday().forEach((date, index) => {
+      const held = hashHeld(room, index);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "avail-day " + (held ? "is-held" : "is-open");
+      btn.disabled = held;
+      btn.dataset.date = iso(date);
+      btn.innerHTML = "<small>" + date.toLocaleDateString("en-PH", { weekday: "short" }) + "</small><strong>" + date.getDate() + "</strong><span>" + (held ? "Held" : "Open") + "</span>";
+      btn.addEventListener("click", () => onPickNight(btn.dataset.date));
+      availGrid.appendChild(btn);
+    });
+    availStatus.textContent = "Sample calendar for " + ROOMS[room].name + ". Held nights are illustrative only.";
+  }
+
+  function onPickNight(dateStr) {
+    if (selectedNights.includes(dateStr)) {
+      selectedNights = selectedNights.filter((d) => d !== dateStr);
+    } else if (selectedNights.length === 0) {
+      selectedNights = [dateStr];
+    } else {
+      const all = nightsFromToday().map(iso);
+      const a = all.indexOf(selectedNights[0]);
+      const b = all.indexOf(dateStr);
+      const [from, to] = a < b ? [a, b] : [b, a];
+      selectedNights = all.slice(from, to + 1).filter((d, i) => {
+        const btn = availGrid.querySelector('[data-date="' + d + '"]');
+        return btn && !btn.disabled;
+      });
+    }
+    availGrid.querySelectorAll(".avail-day").forEach((btn) => {
+      btn.classList.toggle("is-selected", selectedNights.includes(btn.dataset.date));
+    });
+    if (!selectedNights.length) {
+      availStatus.textContent = "Select an open night to start a sample stay.";
+    } else {
+      availStatus.textContent = selectedNights.length + " sample night(s) selected, from " + selectedNights[0] + ".";
+    }
+  }
+
+  availRoom.addEventListener("change", renderAvailability);
+  document.getElementById("avail-apply").addEventListener("click", () => {
+    document.getElementById("room-select").value = availRoom.value;
+    if (selectedNights.length) {
+      document.getElementById("check-in").value = selectedNights[0];
+      const last = new Date(selectedNights[selectedNights.length - 1] + "T12:00:00");
+      last.setDate(last.getDate() + 1);
+      document.getElementById("check-out").value = iso(last);
+    }
+    updateEstimate();
+    document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+  });
+  renderAvailability();
+
+  const form = document.getElementById("booking-form");
+  const confirmCard = document.getElementById("confirm-card");
+  const formError = document.getElementById("form-error");
+
+  function nightsBetween(a, b) {
+    const start = new Date(a + "T12:00:00");
+    const end = new Date(b + "T12:00:00");
+    return Math.round((end - start) / 86400000);
   }
 
   function updateEstimate() {
-    if (checkIn.value) {
-      const next = parseDate(checkIn.value);
-      next.setDate(next.getDate() + 1);
-      checkOut.min = isoDate(next);
+    const roomId = document.getElementById("room-select").value;
+    const cin = document.getElementById("check-in").value;
+    const cout = document.getElementById("check-out").value;
+    const nightsEl = document.getElementById("nights-value");
+    const totalEl = document.getElementById("total-value");
+    if (!roomId || !cin || !cout) {
+      nightsEl.textContent = "—";
+      totalEl.textContent = "Select dates and a room";
+      return 0;
     }
-
-    const nights = nightCount();
-    nightsValue.textContent = nights ? String(nights) : "—";
-
-    const total = estimateTotal();
-    if (total === null) {
-      totalValue.textContent = "Select dates and a room";
-      return;
+    const nights = nightsBetween(cin, cout);
+    if (nights < 1) {
+      nightsEl.textContent = "—";
+      totalEl.textContent = "Check-out must be after check-in";
+      return 0;
     }
-    totalValue.textContent = peso.format(total);
+    let total = ROOMS[roomId].rate * nights;
+    if (document.getElementById("addon-bed").checked) total += 900 * nights;
+    if (document.getElementById("addon-breakfast").checked) total += 700 * nights;
+    if (document.getElementById("addon-transfer").checked) total += 2200;
+    nightsEl.textContent = String(nights);
+    totalEl.textContent = peso(total) + " sample";
+    return total;
   }
 
-  ["change", "input"].forEach(function (eventName) {
-    roomSelect.addEventListener(eventName, updateEstimate);
-    checkIn.addEventListener(eventName, updateEstimate);
-    checkOut.addEventListener(eventName, updateEstimate);
-    adults.addEventListener(eventName, updateEstimate);
-    kids.addEventListener(eventName, updateEstimate);
-    addonBed.addEventListener(eventName, updateEstimate);
-    addonBreakfast.addEventListener(eventName, updateEstimate);
-    addonTransfer.addEventListener(eventName, updateEstimate);
+  ["room-select", "check-in", "check-out", "addon-bed", "addon-breakfast", "addon-transfer"].forEach((id) => {
+    document.getElementById(id).addEventListener("change", updateEstimate);
   });
 
-  document.querySelectorAll(".select-room").forEach(function (button) {
-    button.addEventListener("click", function () {
-      roomSelect.value = button.dataset.room;
-      updateEstimate();
-      document.getElementById("booking").scrollIntoView({ behavior: "smooth", block: "start" });
-      roomSelect.focus();
-    });
-  });
-
-  function showError(message) {
-    formError.hidden = false;
-    formError.textContent = message;
-  }
-
-  function isContactValid(value) {
-    const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const phone = /^[+\d][\d\s()-]{7,}$/;
-    return email.test(value) || phone.test(value);
-  }
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
     formError.hidden = true;
-
-    const room = ROOMS[roomSelect.value];
-    const nights = nightCount();
+    const roomId = document.getElementById("room-select").value;
+    const cin = document.getElementById("check-in").value;
+    const cout = document.getElementById("check-out").value;
     const name = document.getElementById("guest-name").value.trim();
     const contact = document.getElementById("contact").value.trim();
-    const notes = document.getElementById("requests").value.trim();
-    const adultCount = Number(adults.value);
-    const kidCount = Number(kids.value);
-
-    if (!room) {
-      showError("Please choose a room or cabin for this inquiry.");
-      roomSelect.focus();
+    const adults = Number(document.getElementById("adults").value);
+    if (!roomId || !cin || !cout || !name || !contact) {
+      formError.hidden = false;
+      formError.textContent = "Please complete room, dates, name, and contact.";
       return;
     }
-    if (!checkIn.value || !checkOut.value) {
-      showError("Please choose both check-in and check-out dates.");
-      return;
-    }
+    const nights = nightsBetween(cin, cout);
     if (nights < 1) {
-      showError("Check-out must be after check-in.");
-      checkOut.focus();
+      formError.hidden = false;
+      formError.textContent = "Check-out must be after check-in.";
       return;
     }
-    if (!adultCount || adultCount < 1) {
-      showError("Please enter at least one adult.");
-      adults.focus();
+    if (adults + Number(document.getElementById("kids").value) > ROOMS[roomId].capacity) {
+      formError.hidden = false;
+      formError.textContent = "Guest count exceeds the sample occupancy for this room.";
       return;
     }
-    if (guestCount() > room.capacity) {
-      showError(room.name + " hosts up to " + room.capacity + " guests in this sample catalog.");
-      adults.focus();
-      return;
-    }
-    if (!name) {
-      showError("Please enter the guest name.");
-      document.getElementById("guest-name").focus();
-      return;
-    }
-    if (!isContactValid(contact)) {
-      showError("Please enter a valid mobile number or email address.");
-      document.getElementById("contact").focus();
-      return;
-    }
-
-    const addons = selectedAddons();
-    const reference = "SCR-" + isoDate(new Date()).replace(/-/g, "") + "-" + String(Math.floor(Math.random() * 9000) + 1000);
-    const rows = [
-      ["Reference", reference],
-      ["Room", room.name],
-      ["Check-in", checkIn.value],
-      ["Check-out", checkOut.value],
-      ["Nights", String(nights)],
-      ["Adults", String(adultCount)],
-      ["Kids", String(kidCount)],
-      ["Add-ons", addons.length ? addons.map(function (item) { return item.name; }).join(", ") : "None"],
-      ["Guest", name],
+    const total = updateEstimate();
+    const details = document.getElementById("confirm-details");
+    details.innerHTML = "";
+    [
+      ["Room", ROOMS[roomId].name],
+      ["Check-in", cin],
+      ["Check-out", cout],
+      ["Guests", adults + " adults, " + document.getElementById("kids").value + " kids"],
+      ["Name", name],
       ["Contact", contact],
-      ["Sample total", peso.format(estimateTotal())],
-    ];
-    if (notes) rows.push(["Requests", notes]);
-
-    confirmDetails.innerHTML = rows
-      .map(function (row) {
-        return "<div><dt>" + row[0] + "</dt><dd>" + escapeHtml(row[1]) + "</dd></div>";
-      })
-      .join("");
-
+      ["Sample total", peso(total)],
+    ].forEach(([k, v]) => {
+      const dt = document.createElement("dt");
+      const dd = document.createElement("dd");
+      dt.textContent = k;
+      dd.textContent = v;
+      details.appendChild(dt);
+      details.appendChild(dd);
+    });
     form.hidden = true;
     confirmCard.hidden = false;
-    confirmCard.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
-  resetForm.addEventListener("click", function () {
+  document.getElementById("reset-form").addEventListener("click", () => {
     form.reset();
     form.hidden = false;
     confirmCard.hidden = true;
-    formError.hidden = true;
-    adults.value = "2";
-    kids.value = "0";
     updateEstimate();
   });
 
-  function escapeHtml(value) {
-    return String(value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  document.querySelectorAll(".faq-btn").forEach(function (button) {
-    button.addEventListener("click", function () {
-      const expanded = button.getAttribute("aria-expanded") === "true";
-      document.querySelectorAll(".faq-btn").forEach(function (other) {
-        other.setAttribute("aria-expanded", "false");
-        document.getElementById(other.getAttribute("aria-controls")).hidden = true;
-      });
-      if (!expanded) {
-        button.setAttribute("aria-expanded", "true");
-        document.getElementById(button.getAttribute("aria-controls")).hidden = false;
-      }
+  document.querySelectorAll(".faq-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.getAttribute("aria-controls"));
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      panel.hidden = open;
     });
   });
 
@@ -347,80 +256,28 @@
   const lightboxImage = document.getElementById("lightbox-image");
   const lightboxCaption = document.getElementById("lightbox-caption");
   let galleryIndex = 0;
-  let lastFocus = null;
-
-  function renderLightbox() {
+  function showGallery(i) {
+    galleryIndex = (i + galleryItems.length) % galleryItems.length;
     const item = galleryItems[galleryIndex];
     lightboxImage.src = item.src;
     lightboxImage.alt = item.alt;
     lightboxCaption.textContent = item.caption;
   }
-
-  function openLightbox(index) {
-    galleryIndex = index;
-    lastFocus = document.activeElement;
-    renderLightbox();
-    if (typeof lightbox.showModal === "function") {
+  document.querySelectorAll(".gallery-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      showGallery(Number(btn.dataset.index));
       lightbox.showModal();
-    } else {
-      lightbox.setAttribute("open", "");
-    }
-  }
-
-  function closeLightbox() {
-    if (typeof lightbox.close === "function") {
-      lightbox.close();
-    } else {
-      lightbox.removeAttribute("open");
-    }
-    if (lastFocus) lastFocus.focus();
-  }
-
-  function stepLightbox(delta) {
-    galleryIndex = (galleryIndex + delta + galleryItems.length) % galleryItems.length;
-    renderLightbox();
-  }
-
-  document.querySelectorAll(".gallery-item").forEach(function (button) {
-    button.addEventListener("click", function () {
-      openLightbox(Number(button.dataset.index));
     });
   });
-
-  document.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
-  document.querySelector(".lightbox-prev").addEventListener("click", function () {
-    stepLightbox(-1);
+  document.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+  document.querySelector(".lightbox-prev").addEventListener("click", () => showGallery(galleryIndex - 1));
+  document.querySelector(".lightbox-next").addEventListener("click", () => showGallery(galleryIndex + 1));
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.close();
   });
-  document.querySelector(".lightbox-next").addEventListener("click", function () {
-    stepLightbox(1);
-  });
-
-  lightbox.addEventListener("click", function (event) {
-    if (event.target === lightbox) closeLightbox();
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (drawer.hidden === false && event.key === "Escape") {
-      setDrawer(false);
-    }
+  document.addEventListener("keydown", (e) => {
     if (!lightbox.open) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeLightbox();
-    }
-    if (event.key === "ArrowRight") stepLightbox(1);
-    if (event.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowLeft") showGallery(galleryIndex - 1);
+    if (e.key === "ArrowRight") showGallery(galleryIndex + 1);
   });
-
-  document.querySelectorAll("a[href^='#']").forEach(function (link) {
-    link.addEventListener("click", function () {
-      const id = link.getAttribute("href").slice(1);
-      const target = document.getElementById(id);
-      if (target) {
-        target.setAttribute("tabindex", "-1");
-      }
-    });
-  });
-
-  updateEstimate();
 })();
