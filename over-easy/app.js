@@ -1,336 +1,127 @@
 (function () {
-  const navToggle = document.getElementById("nav-toggle");
-  const siteNav = document.getElementById("site-nav");
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const cards = document.querySelectorAll(".menu-card");
-  const filterEmpty = document.getElementById("filter-empty");
-  const form = document.getElementById("booking-form");
-  const confirmCard = document.getElementById("confirm-card");
-  const confirmSummary = document.getElementById("confirm-summary");
-  const confirmTitle = document.getElementById("confirm-title");
-  const bookAnother = document.getElementById("book-another");
-  const modeButtons = document.querySelectorAll(".mode-btn");
-  const panelTable = document.getElementById("panel-table");
-  const panelPickup = document.getElementById("panel-pickup");
-  const submitBtn = document.getElementById("submit-btn");
-  const reviewPreorder = document.getElementById("review-preorder");
+  const tray = [];
+  const peso = (n) => "₱" + n.toLocaleString("en-PH");
 
-  const tray = {};
-  let mode = "table";
+  function plateState() {
+    const form = document.getElementById("plate-form");
+    const picks = ["base", "eggs", "side", "drink"].map((name) => form.querySelector(`input[name="${name}"]:checked`));
+    const lines = picks.map((input) => ({
+      label: input.parentElement.textContent.trim(),
+      price: Number(input.dataset.price)
+    }));
+    const total = lines.reduce((sum, line) => sum + line.price, 0);
+    document.getElementById("plate-lines").innerHTML = lines.map((line) => `<li>${line.label}</li>`).join("");
+    document.getElementById("plate-total").textContent = peso(total) + " sample";
+  }
+  document.getElementById("plate-form").addEventListener("change", plateState);
+  plateState();
 
-  const today = new Date();
-  const yyyy = today.getFullYear();
-  const mm = String(today.getMonth() + 1).padStart(2, "0");
-  const dd = String(today.getDate()).padStart(2, "0");
-  const minDate = yyyy + "-" + mm + "-" + dd;
-  document.getElementById("reserve-date").min = minDate;
-  document.getElementById("pickup-date").min = minDate;
-
-  function peso(amount) {
-    return "₱" + amount.toLocaleString("en-PH");
+  function renderTray() {
+    const count = tray.reduce((sum, item) => sum + item.qty, 0);
+    const subtotal = tray.reduce((sum, item) => sum + item.qty * item.price, 0);
+    document.getElementById("tray-count").textContent = String(count);
+    document.getElementById("tray-subtotal").textContent = peso(subtotal);
+    document.getElementById("tray-empty").hidden = tray.length > 0;
+    document.getElementById("tray-list").innerHTML = tray.map((item) => `<li>${item.name} × ${item.qty} · ${peso(item.price * item.qty)} sample</li>`).join("");
+    const pickupNote = document.getElementById("pickup-note");
+    if (pickupNote) pickupNote.textContent = tray.length ? `Tray holds ${count} item(s), ${peso(subtotal)} sample.` : "Add items from the featured menu. The tray stays in sync with your selections.";
   }
 
-  function closeMenu() {
-    siteNav.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
-  }
-
-  navToggle.addEventListener("click", function () {
-    const open = siteNav.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", String(open));
+  document.querySelectorAll(".add-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".dish");
+      const existing = tray.find((item) => item.id === card.dataset.id);
+      if (existing) existing.qty += 1;
+      else tray.push({ id: card.dataset.id, name: card.dataset.name, price: Number(card.dataset.price), qty: 1 });
+      renderTray();
+    });
   });
 
-  siteNav.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", closeMenu);
-  });
-
-  filterButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      const filter = button.getAttribute("data-filter");
-      filterButtons.forEach(function (other) {
-        const active = other === button;
-        other.classList.toggle("is-active", active);
-        other.setAttribute("aria-pressed", String(active));
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((item) => {
+        item.classList.toggle("is-active", item === btn);
+        item.setAttribute("aria-pressed", item === btn ? "true" : "false");
       });
-
       let visible = 0;
-      cards.forEach(function (card) {
-        const match = filter === "all" || card.getAttribute("data-category") === filter;
-        card.hidden = !match;
-        if (match) visible += 1;
+      document.querySelectorAll(".dish").forEach((dish) => {
+        const show = btn.dataset.filter === "all" || dish.dataset.category === btn.dataset.filter;
+        dish.hidden = !show;
+        if (show) visible += 1;
       });
-      filterEmpty.hidden = visible !== 0;
+      document.getElementById("filter-empty").hidden = visible > 0;
     });
   });
 
-  function trayItems() {
-    return Object.keys(tray).map(function (id) {
-      return tray[id];
-    });
-  }
-
-  function trayCount() {
-    return trayItems().reduce(function (sum, item) {
-      return sum + item.qty;
-    }, 0);
-  }
-
-  function traySubtotal() {
-    return trayItems().reduce(function (sum, item) {
-      return sum + item.qty * item.price;
-    }, 0);
-  }
-
-  function renderTrayList(listEl) {
-    listEl.innerHTML = "";
-    trayItems().forEach(function (item) {
-      const li = document.createElement("li");
-      li.innerHTML =
-        '<div class="tray-row"><strong></strong><span class="tray-unit"></span></div>' +
-        '<div class="tray-row"><div class="qty-controls">' +
-        '<button type="button" data-qty="-1" aria-label="Decrease quantity">−</button>' +
-        '<span class="tray-qty"></span>' +
-        '<button type="button" data-qty="1" aria-label="Increase quantity">+</button>' +
-        '</div><span class="tray-line"></span></div>';
-      li.querySelector("strong").textContent = item.name;
-      li.querySelector(".tray-unit").textContent = peso(item.price);
-      li.querySelector(".tray-qty").textContent = String(item.qty);
-      li.querySelector(".tray-line").textContent = peso(item.qty * item.price);
-      li.querySelectorAll("[data-qty]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          changeQty(item.id, Number(btn.getAttribute("data-qty")));
-        });
+  let mode = "table";
+  document.querySelectorAll(".mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      mode = btn.dataset.mode;
+      document.querySelectorAll(".mode-btn").forEach((item) => {
+        item.classList.toggle("is-active", item === btn);
+        item.setAttribute("aria-selected", item === btn ? "true" : "false");
       });
-      listEl.appendChild(li);
-    });
-  }
-
-  function renderTrays() {
-    const count = trayCount();
-    const subtotal = traySubtotal();
-    const empty = count === 0;
-
-    document.getElementById("header-tray-count").textContent = String(count);
-    document.getElementById("menu-tray-count").textContent = String(count);
-    document.getElementById("pickup-tray-count").textContent = String(count);
-    document.getElementById("menu-tray-subtotal").textContent = peso(subtotal);
-    document.getElementById("pickup-tray-subtotal").textContent = peso(subtotal);
-    document.getElementById("menu-tray-empty").hidden = !empty;
-    document.getElementById("pickup-tray-empty").hidden = !empty;
-    renderTrayList(document.getElementById("menu-tray-list"));
-    renderTrayList(document.getElementById("pickup-tray-list"));
-
-    cards.forEach(function (card) {
-      const button = card.querySelector(".add-item");
-      const id = card.getAttribute("data-id");
-      if (tray[id]) {
-        button.textContent = "Added · " + tray[id].qty;
-        button.classList.add("is-added");
-      } else {
-        button.textContent = "+ Add to Pre-Order";
-        button.classList.remove("is-added");
-      }
-    });
-  }
-
-  function changeQty(id, delta) {
-    if (!tray[id]) return;
-    tray[id].qty += delta;
-    if (tray[id].qty <= 0) delete tray[id];
-    renderTrays();
-  }
-
-  document.querySelectorAll(".add-item").forEach(function (button) {
-    button.addEventListener("click", function () {
-      const card = button.closest(".menu-card");
-      const id = card.getAttribute("data-id");
-      if (!tray[id]) {
-        tray[id] = {
-          id: id,
-          name: card.getAttribute("data-name"),
-          price: Number(card.getAttribute("data-price")),
-          qty: 1,
-        };
-      } else {
-        tray[id].qty += 1;
-      }
-      renderTrays();
+      document.getElementById("panel-table").hidden = mode !== "table";
+      document.getElementById("panel-pickup").hidden = mode !== "pickup";
+      document.getElementById("submit-btn").textContent = mode === "table" ? "Submit table reservation" : "Submit pickup pre-order";
     });
   });
 
-  function setMode(nextMode) {
-    mode = nextMode;
-    const isTable = mode === "table";
-    panelTable.hidden = !isTable;
-    panelPickup.hidden = isTable;
-    modeButtons.forEach(function (button) {
-      const active = button.getAttribute("data-mode") === mode;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-selected", String(active));
-    });
-    submitBtn.textContent = isTable ? "Submit table reservation" : "Submit pickup pre-order";
+  const toggle = document.querySelector(".nav-toggle");
+  const drawer = document.getElementById("mobile-drawer");
+  const backdrop = document.querySelector(".drawer-backdrop");
+  function setDrawer(open) {
+    drawer.hidden = !open;
+    backdrop.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
   }
+  toggle.addEventListener("click", () => setDrawer(drawer.hidden));
+  backdrop.addEventListener("click", () => setDrawer(false));
+  document.querySelector(".drawer-close").addEventListener("click", () => setDrawer(false));
+  drawer.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setDrawer(false)));
 
-  modeButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      setMode(button.getAttribute("data-mode"));
-    });
-  });
-
-  reviewPreorder.addEventListener("click", function () {
-    setMode("pickup");
-  });
-
-  function showError(id, message) {
-    const el = document.getElementById(id);
-    el.hidden = !message;
-    el.textContent = message || "";
-  }
-
-  function validEmail(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  }
-
-  function validMobile(value) {
-    const digits = value.replace(/\D/g, "");
-    return /^(09\d{9}|639\d{9})$/.test(digits);
-  }
-
-  function clearErrors() {
-    [
-      "error-reserve-date",
-      "error-reserve-time",
-      "error-party-size",
-      "error-seating",
-      "error-tray",
-      "error-pickup-date",
-      "error-pickup-time",
-      "error-guest-name",
-      "error-guest-mobile",
-      "error-guest-email",
-    ].forEach(function (id) {
-      showError(id, "");
-    });
-  }
-
-  function addSummaryRow(label, value) {
-    const wrap = document.createElement("div");
-    const dt = document.createElement("dt");
-    const dd = document.createElement("dd");
-    dt.textContent = label;
-    dd.textContent = value;
-    wrap.appendChild(dt);
-    wrap.appendChild(dd);
-    confirmSummary.appendChild(wrap);
-  }
-
-  form.addEventListener("submit", function (event) {
+  const form = document.getElementById("booking-form");
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
-    clearErrors();
-    let valid = true;
-
+    const error = document.getElementById("form-error");
+    error.hidden = true;
     const name = document.getElementById("guest-name").value.trim();
     const mobile = document.getElementById("guest-mobile").value.trim();
     const email = document.getElementById("guest-email").value.trim();
-    const notes = document.getElementById("guest-notes").value.trim();
-
+    if (!name || !mobile || !email) {
+      error.hidden = false;
+      error.textContent = "Please add your name, mobile number, and email.";
+      return;
+    }
     if (mode === "table") {
-      const date = document.getElementById("reserve-date").value;
-      const time = document.getElementById("reserve-time").value;
-      const party = document.getElementById("party-size").value;
-      const seating = document.getElementById("seating").value;
-      if (!date) {
-        showError("error-reserve-date", "Choose a reservation date.");
-        valid = false;
+      if (!document.getElementById("reserve-date").value || !document.getElementById("reserve-time").value || !document.getElementById("party-size").value || !document.getElementById("seating").value) {
+        error.hidden = false;
+        error.textContent = "Please complete the table reservation fields.";
+        return;
       }
-      if (!time) {
-        showError("error-reserve-time", "Choose a time slot.");
-        valid = false;
-      }
-      if (!party) {
-        showError("error-party-size", "Choose a party size.");
-        valid = false;
-      }
-      if (!seating) {
-        showError("error-seating", "Choose a seating preference.");
-        valid = false;
-      }
-    } else {
-      const date = document.getElementById("pickup-date").value;
-      const time = document.getElementById("pickup-time").value;
-      if (trayCount() === 0) {
-        showError("error-tray", "Add at least one item to the pickup tray.");
-        valid = false;
-      }
-      if (!date) {
-        showError("error-pickup-date", "Choose a pickup date.");
-        valid = false;
-      }
-      if (!time) {
-        showError("error-pickup-time", "Choose a pickup time.");
-        valid = false;
-      }
+    } else if (!tray.length || !document.getElementById("pickup-date").value || !document.getElementById("pickup-time").value) {
+      error.hidden = false;
+      error.textContent = "Add tray items and choose a pickup date and time.";
+      return;
     }
-
-    if (!name) {
-      showError("error-guest-name", "Enter the guest name.");
-      valid = false;
-    }
-    if (!validMobile(mobile)) {
-      showError("error-guest-mobile", "Enter a Philippine mobile number, such as 0917 123 4567.");
-      valid = false;
-    }
-    if (!validEmail(email)) {
-      showError("error-guest-email", "Enter a valid email address.");
-      valid = false;
-    }
-
-    if (!valid) return;
-
-    confirmSummary.innerHTML = "";
-    if (mode === "table") {
-      confirmTitle.textContent = "Thank you. Your sample table request is ready to review.";
-      addSummaryRow("Request", "Table reservation");
-      addSummaryRow("Date", document.getElementById("reserve-date").value);
-      addSummaryRow("Time slot", document.getElementById("reserve-time").value);
-      addSummaryRow("Party size", document.getElementById("party-size").value);
-      addSummaryRow("Seating", document.getElementById("seating").value);
-    } else {
-      confirmTitle.textContent = "Thank you. Your sample pickup pre-order is ready to review.";
-      addSummaryRow("Request", "Pickup pre-order");
-      addSummaryRow(
-        "Items",
-        trayItems()
-          .map(function (item) {
-            return item.qty + " × " + item.name;
-          })
-          .join(", ")
-      );
-      addSummaryRow("Illustrative subtotal", peso(traySubtotal()));
-      addSummaryRow("Pickup date", document.getElementById("pickup-date").value);
-      addSummaryRow("Pickup time", document.getElementById("pickup-time").value);
-    }
-    addSummaryRow("Guest", name);
-    addSummaryRow("Mobile", mobile);
-    addSummaryRow("Email", email);
-    if (notes) addSummaryRow("Notes", notes);
-
+    const summary = document.getElementById("confirm-summary");
+    summary.innerHTML = "";
+    const rows = mode === "table"
+      ? [["Type", "Table reservation"], ["Date", document.getElementById("reserve-date").value], ["Time", document.getElementById("reserve-time").value], ["Party", document.getElementById("party-size").value], ["Name", name]]
+      : [["Type", "Pickup pre-order"], ["Date", document.getElementById("pickup-date").value], ["Time", document.getElementById("pickup-time").value], ["Tray", tray.map((item) => item.name + " × " + item.qty).join(", ")], ["Name", name]];
+    rows.forEach(([label, value]) => {
+      const dt = document.createElement("dt");
+      const dd = document.createElement("dd");
+      dt.textContent = label;
+      dd.textContent = value;
+      summary.append(dt, dd);
+    });
     form.hidden = true;
-    document.querySelector(".mode-toggle").hidden = true;
-    confirmCard.hidden = false;
-    confirmCard.focus();
+    document.getElementById("confirm-card").hidden = false;
   });
-
-  bookAnother.addEventListener("click", function () {
-    confirmCard.hidden = true;
-    form.hidden = false;
-    document.querySelector(".mode-toggle").hidden = false;
+  document.getElementById("book-another").addEventListener("click", () => {
     form.reset();
-    setMode("table");
-    clearErrors();
-    document.getElementById("reserve-date").min = minDate;
-    document.getElementById("pickup-date").min = minDate;
+    form.hidden = false;
+    document.getElementById("confirm-card").hidden = true;
   });
-
-  renderTrays();
 })();
