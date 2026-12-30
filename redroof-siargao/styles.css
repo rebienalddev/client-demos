@@ -1,9 +1,9 @@
 :root {
   --night: #3b1d14;
-  --tide: #c2410c;
-  --coral: #ff6b35;
-  --sand: #ffe0b8;
-  --foam: #fff4e8;
+  --tide: #8f4328;
+  --coral: #9a4d32;
+  --sand: #efe0cc;
+  --foam: #f7f1e8;
   --ink: #1b2428;
   --muted: #5c675f;
   --line: rgba(18, 32, 42, 0.14);
@@ -35,7 +35,7 @@ a { color: inherit; }
   position: sticky; top: 0; z-index: 40;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 12px 20px;
-  background: #fff4e8;
+  background: #f7f1e8;
   color: #3b1d14;
 }
 .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -46,7 +46,7 @@ a { color: inherit; }
   padding: 8px 14px;
   font-weight: 700;
 }
-.nav-pills .pill-cta { background: #ff6b35; border-color: #ff6b35; color: #fff; }
+.nav-pills .pill-cta { background: #9a4d32; border-color: #9a4d32; color: #fff; }
 .brand { display: flex; gap: 10px; align-items: center; text-decoration: none; }
 .brand strong { display: block; font-family: var(--display); letter-spacing: 0.08em; font-size: 1.4rem; line-height: 1; }
 .brand small { display: block; opacity: 0.75; font-size: 0.72rem; }
@@ -61,7 +61,7 @@ a { color: inherit; }
 .btn-sm { min-height: 38px; }
 .btn-block { width: 100%; }
 
-.hero { padding: 28px 0 12px; background: linear-gradient(180deg, #ffb703, #fb8500 42%, #fff4e8); color: #3b1d14; }
+.hero { padding: 28px 0 12px; background: linear-gradient(180deg, #e4d0b4, #d2b48c 42%, #f7f1e8); color: #3b1d14; }
 .hero .eyebrow, .hero-lede { width: min(1100px, calc(100% - 32px)); margin-left: auto; margin-right: auto; }
 .hero h1 {
   margin: 8px 0 12px;
@@ -92,7 +92,7 @@ a { color: inherit; }
   z-index: 2;
 }
 .eyebrow { margin: 0 0 8px; letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.72rem; color: var(--coral); font-weight: 700; }
-.hero .eyebrow { color: #ffd2cb; }
+.hero .eyebrow { color: #6b3a28; }
 h1, h2, h3 { font-family: var(--display); letter-spacing: 0.03em; font-weight: 400; line-height: 0.95; }
 h1 { font-size: clamp(3.4rem, 10vw, 7.2rem); margin: 0 0 16px; }
 h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 12px; }
@@ -157,7 +157,7 @@ h3 { font-size: 1.8rem; margin: 0 0 8px; }
 .guide-grid { grid-template-columns: 1fr 1fr; }
 
 .book { background: var(--night); color: #fff; padding: 72px 0; }
-.book .eyebrow { color: #ffd2cb; }
+.book .eyebrow { color: #e4c4b4; }
 .book-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; }
 .savings-callout { border: 1px solid rgba(255,255,255,.2); padding: 14px; margin-top: 16px; }
 .book-panel, .confirm-card { background: #fff; color: var(--ink); padding: 22px; }

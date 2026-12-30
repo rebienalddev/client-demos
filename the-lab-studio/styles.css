@@ -1,11 +1,11 @@
 :root {
   --bg: #090909;
   --panel: #121212;
-  --neon: #c8ff3d;
-  --pink: #ff3d8a;
+  --neon: #c5c07a;
+  --pink: #c45d78;
   --ink: #f4f4f0;
   --muted: #b7b7b0;
-  --line: rgba(200, 255, 61, 0.22);
+  --line: rgba(197, 192, 122, 0.22);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
